@@ -2,7 +2,7 @@
 """Decode DOS LoL CMZ/WLL/XXX maps and export bilingual geometry and map previews.
 
 The static preview is NOT a simulation of script-driven wall changes or fog of war.
-See docs/MAPS_0.7.0.md and docs/MAPS_0.7.1.md.
+See docs/MAPS.md (versions 0.7.0 and 0.7.1).
 """
 import argparse
 import csv
