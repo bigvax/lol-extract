@@ -442,40 +442,21 @@ python3 src/level_maps.py output/extracted output/maps --lang ru --raster
 
 Первичная документация о CMZ/WLL/XXX, статической классификации клеток и проверке обеих floppy-редакций сохранена в [MAPS.md — 0.7.0](MAPS.md#v0-7-0).
 
-## 0.6.82 - looping reference monster previews
+## 0.6.82 — зацикленные анимированные предпросмотры монстров по эталонам
 
-Added `monster_animation.py`, integrated into root `run.sh`, with one lossless animated WebP per compatible reference profile. Default frame duration 150 ms; configurable via `--duration` or `MONSTER_FRAME_MS` for the full pipeline. No changes to C++ decoding or reference profiles. Frame order is a preview, not the original gameplay animation state machine.
+Добавлен `monster_animation.py`, интегрированный в корневой `run.sh`: для каждого совместимого эталонного профиля создаётся один анимированный WebP без потерь. Длительность кадра по умолчанию — 150 мс; настраивается через `--duration` или `MONSTER_FRAME_MS` для полного цикла экспорта. Декодирование на C++ и эталонные профили не изменены. Порядок кадров предназначен для предпросмотра и не воспроизводит оригинальный автомат состояний игровой анимации.
 
-## 0.6.81 - verified Russian floppy compatibility
+## 0.6.81 — проверенная совместимость с русской дискетной версией
 
-BANDIT: accept the verified Russian SHP SHA-256 as an explicit alternative,
-without weakening palette or unknown-resource validation. Both editions
-render all 16 reference frames exactly. HAG: only for LEVEL29, use the
-confirmed GENERAL/ITEM.INF monster-shapes call if the direct level call
-is absent; inherit its FX flag if no local flag is known. Record the
-association in catalog status. No change to SHP decoding or run.sh.
+BANDIT: проверенная контрольная сумма SHA-256 русского SHP принимается как явная альтернатива без ослабления проверки палитр и неизвестных ресурсов. Обе редакции точно воспроизводят все 16 эталонных кадров. HAG: только для LEVEL29 при отсутствии прямого вызова уровня используется подтверждённый вызов monster-shapes из GENERAL/ITEM.INF; если локальный флаг FX неизвестен, он наследуется из этого вызова. Связь отражается в статусе каталога. Декодирование SHP и run.sh не изменены.
 
-Re-tested game and reference exports, equipment and full catalog from
-the English extracted tree and the user's Russian output.zip. English:
-65 game exports, 45 reference profiles, 300 sets, 5439 pairs. Russian:
-65 game exports, 45 reference profiles, 307 sets, 5599 pairs. All prior
-game/reference image files unchanged. Both editions: 718/720 exact
-reference frames, 16/16 BANDIT. Russian HAG matches English HAG.
-The remaining level/palette, equipment and edition-detection questions
-are not resolved by these two changes.
+Повторно проверены игровой и эталонный экспорт, экипировка и полный каталог на извлечённых английских ресурсах и русском архиве пользователя output.zip. Английская версия: 65 игровых экспортов, 45 эталонных профилей, 300 наборов, 5439 пар. Русская версия: 65 игровых экспортов, 45 эталонных профилей, 307 наборов, 5599 пар. Все ранее экспортированные игровые и эталонные изображения остались неизменными. В обеих редакциях: 718/720 точных эталонных кадров, 16/16 для BANDIT. Русский HAG совпадает с английским. Оставшиеся вопросы о палитрах уровней, экипировке и определении редакции этими изменениями не решены.
 
-## 0.6.80 - complete named graphics catalog
+## 0.6.80 — полный каталог именованной графики
 
-`monster_full_catalog.py` combines a fresh level-by-level ordinary graphics
-export, the existing empirical reference profiles, and optionally the
-provisional equipment compositions. It copies native PNG/WebP, encodes
-missing equipment WebP losslessly, checks alpha and visible RGB equality,
-and writes a separate catalog of all sets and a resource inventory. No
-C++ rendering changes. Reference fits and ordinary level palettes are
-explicitly separate; there is no claim of 300 distinct species or runtime
-accuracy. All level and variant sets are retained, including duplicates.
+`monster_full_catalog.py` объединяет новый обычный экспорт графики по уровням, существующие эмпирические эталонные профили и, опционально, предварительные композиции с экипировкой. Утилита копирует PNG/WebP в исходных размерах, кодирует недостающие WebP экипировки без потерь, проверяет совпадение альфа-канала и видимого RGB, записывает отдельный каталог всех наборов и перечень ресурсов. Отрисовка на C++ не изменена. Подгонка по эталонам явно отделена от обычных палитр уровней; не утверждается, что существует 300 различных видов монстров или что экспорт точно соответствует игре во время выполнения. Все наборы уровней и вариантов, включая дубликаты, сохранены.
 
-Example (with extracted resources, derived level palettes and EMC analysis):
+Пример (при наличии извлечённых ресурсов, восстановленных палитр уровней и результатов анализа EMC):
 
 ```sh
 make lol-monsters lol-monster-probe
@@ -486,80 +467,31 @@ python3 monster_compose.py game-monsters monster-equipment-floppy.tsv monster-ca
 python3 monster_full_catalog.py game-monsters reference-monsters full-monsters --equipment equipment
 ```
 
-`monster-names-cluebook.tsv` records 46 resource-family names plus the
-Amazon Queen reference-profile name, taken from the card headings (and
-Keep Guard table entry) of the user's `cluebook-upd-spell-scroll.zip`,
-`lol-cluebook.html`. The cluebook is not an original game text dump.
-The original SHP resource identifiers are preserved. Spelling follows the
-card headings (Hachuck, Hurzell, Rockling), rather than inconsistent table
-spellings. A resource-family label does not identify every runtime variant.
-SCO_TOAD, TOADSERP and SERP_EXE have no separate verified display name;
-the names remain blank. All three appear in the level 29 static load calls.
+В `monster-names-cluebook.tsv` записаны названия 46 семейств ресурсов и название эталонного профиля Amazon Queen, взятые из заголовков карточек (а также строки таблицы Keep Guard) файла `lol-cluebook.html` из предоставленного пользователем архива `cluebook-upd-spell-scroll.zip`. Справочник не является оригинальной выгрузкой игровых текстов. Исходные идентификаторы ресурсов SHP сохранены. Написание соответствует заголовкам карточек (Hachuck, Hurzell, Rockling), а не противоречивым вариантам в таблицах. Название семейства ресурсов не идентифицирует каждый игровой вариант. Для SCO_TOAD, TOADSERP и SERP_EXE отдельные отображаемые названия не подтверждены; соответствующие поля оставлены пустыми. Все три ресурса встречаются в статических вызовах загрузки уровня 29.
 
-Verified floppy export: 65 level/resource pairs, 49 distinct SHP names,
-177 recolor sets, 13 provisional equipment compositions (208 frames), 45
-reference profiles (720 frames, 718 exact according to existing audit).
-Five SHP names not represented by reference profiles: CABAL, GUARD,
-SCO_TOAD, TOADSERP, SERP_EXE. All 49 filenames also exist in the previously
-extracted CD DATA resources; no full CD render comparison was performed in
-this stage. 5439 PNG/WebP pairs passed alpha and visible RGB checks.
-All 1440 reference images are byte-identical to 0.6.79. Nine attempted
-equipment compositions remain unresolved; see equipment-audit.tsv for
-specific failures. Frame 16 metadata is omitted by the existing decoder;
-base directories retain the available extra frames numbered 17 and higher.
-Source frame role labels are provisional, including those for transitions.
+Проверенный экспорт дискетной версии: 65 пар «уровень/ресурс», 49 различных имён SHP, 177 наборов перекраски, 13 предварительных композиций с экипировкой (208 кадров), 45 эталонных профилей (720 кадров, из них 718 точных по существующему отчёту). Пять имён SHP не представлены в эталонных профилях: CABAL, GUARD, SCO_TOAD, TOADSERP, SERP_EXE. Все 49 имён файлов присутствуют и в ранее извлечённых ресурсах DATA CD-версии; полная сверка отрисовки CD на этом этапе не выполнялась. 5439 пар PNG/WebP прошли проверку альфа-канала и видимого RGB. Все 1440 эталонных изображений побайтно совпадают с 0.6.79. Девять попыток композиции с экипировкой остаются нерешёнными; конкретные ошибки описаны в equipment-audit.tsv. Метаданные кадра 16 пропускаются существующим декодером; базовые каталоги сохраняют доступные дополнительные кадры с номерами 17 и выше. Назначения исходных кадров, включая переходные, остаются предварительными.
 
-## 0.6.79: edition comparison and two fitted atlas cells
+## 0.6.79 — сравнение редакций и подгонка двух ячеек атласа
 
-Build `lol-extract` and `lol-monster-probe`. After extracting the floppy
-resources and the CD DATA PAKs separately, run:
+Соберите `lol-extract` и `lol-monster-probe`. После раздельного извлечения ресурсов дискетной версии и архивов PAK из DATA CD-версии выполните:
 
 ```bash
 python3 monster_reference_edition_audit.py FLOPPY_EXTRACTED CD_DATA_EXTRACTED edition.tsv
 python3 monster_reference_export.py FLOPPY_EXTRACTED OUTPUT --verify monsters-full.zip
 ```
 
-The supplied CD-ISO.zip passed ZIP CRC verification. The ISO DATA directory
-contained 81 PAKs, from which 1163 resources were extracted without errors.
-NECROSAP and TCABAL SHPs are byte-identical between the editions. ORC has
-different container bytes, but all 80 graphical frames agree in dimensions,
-RLE coverage and mapped indices at covered pixels. Both NECROSAP and TCABAL
-also agree on all 16 frames each. The edition audit uses the same checked
-floppy palette for both probes; it does not verify CD runtime palettes or
-recolor matrices.
+Предоставленный CD-ISO.zip прошёл проверку CRC ZIP. Каталог DATA образа ISO содержал 81 PAK, из которых без ошибок извлечено 1163 ресурса. SHP NECROSAP и TCABAL побайтно совпадают в обеих редакциях. Контейнер ORC отличается на уровне байтов, но все 80 графических кадров совпадают по размерам, маске покрытия RLE и индексам после преобразования в закрашенных пикселях. У NECROSAP и TCABAL также совпадают все 16 кадров каждого ресурса. При сравнении редакций для обеих проверок используется одна и та же проверенная палитра дискетной версии; игровые палитры CD и матрицы перекраски не проверяются.
 
-Two empirical rules are isolated in the reference profile exporter:
+В экспортёре эталонных профилей обособлены два эмпирических правила:
 
-* `background_result_by_frame` replaces the default zero background result
-  for mapped sentinel 255 only, after recolor and before equipment. ORC
-  cell 14 uses result index 16 (158 pixels). With the fitted LEVEL10 palette
-  (special color 1, weight 12), overlay 4 maps background index 14 to 16.
-  The actual background of the reference atlas is not known.
-* `base_frame_by_frame` substitutes an existing source frame and translates
-  it on its native canvas, clipping at the edges. NECROSAP cell 0 uses source
-  frame 15 at (-2,+3), matching all 71 visible RGBA pixels. Its actual source
-  frame 0 contains one drawn pixel and is preserved in the ordinary decoder.
+* `background_result_by_frame` заменяет нулевой результат обработки фона по умолчанию только для преобразованного служебного индекса 255, после перекраски и до добавления экипировки. Для ячейки ORC 14 используется результирующий индекс 16 (158 пикселей). При подобранной палитре LEVEL10 (специальный цвет 1, вес 12) наложение 4 преобразует индекс фона 14 в 16. Реальный фон эталонного атласа неизвестен.
+* `base_frame_by_frame` подставляет существующий исходный кадр и смещает его на исходном холсте с обрезкой по краям. Ячейка NECROSAP 0 использует исходный кадр 15 со смещением (-2,+3), совпадая по всем 71 видимым пикселям RGBA. Фактический исходный кадр 0 содержит один нарисованный пиксель и сохраняется в обычном декодере.
 
-The fresh 45-profile comparison gives 44/45 fully exact profiles and
-718/720 exact frames. All 720 PNG/WebP pairs match. There are zero RGBA
-mismatches on common visible pixels. TCABAL cell 6 has one extra pixel at
-(55,92); cell 15 lacks four pixels at x=49..52, y=92. These are all bottom-row
-mask differences, unresolved and not manually patched. Of 1440 previously
-exported image files, 1436 are byte-identical and only the two fitted cells
-changed (each in PNG and WebP). `--exact-only` selects 44 profiles.
-No C++ decoder changes; no arbitrary CD input support added to the fitted
-profiles, whose SHA-256 guards remain in force. The scope is the first 16
-atlas cells, not all animation/equipment frames or in-game rendering.
+Новая сверка 45 профилей даёт 44/45 полностью точных профилей и 718/720 точных кадров. Все 720 пар PNG/WebP совпадают. Расхождений RGBA на общих видимых пикселях нет. В ячейке TCABAL 6 присутствует один лишний пиксель (55,92); в ячейке 15 отсутствуют четыре пикселя при x=49..52, y=92. Все они относятся к нижней строке маски; расхождения не устранены и не исправлены вручную. Из 1440 ранее экспортированных файлов изображений 1436 побайтно идентичны, изменены только две подобранные ячейки (каждая в PNG и WebP). `--exact-only` выбирает 44 профиля. Декодер C++ не изменён; поддержка произвольных входных данных CD для подобранных профилей не добавлена, проверки SHA-256 продолжают действовать. Область проверки — первые 16 ячеек атласа, а не все кадры анимации, экипировки или игровой отрисовки.
 
-## 0.6.78: residual palette and uniform alpha search
+## 0.6.78 — поиск остаточных различий палитры и общей непрозрачности
 
-`monster_reference_residual_search.py` fits the nine previously approximate
-profiles using every distinct native 768-byte six-bit PAL/COL palette, fixed
-geometry/recolor/background, brightness factors 256/224, and uniform alpha
-255/204. It minimizes mismatched RGBA pixels on common visible pixels, then
-absolute RGBA error; ties prefer the existing configuration and canonical
-numbered level palettes. No reference pixel patches are applied. Profiles
-with complex layer/override rules are deliberately excluded from this search.
+`monster_reference_residual_search.py` подбирает параметры девяти ранее приблизительных профилей, перебирая все различные исходные 768-байтовые шестибитные палитры PAL/COL при фиксированных геометрии, перекраске и фоне, коэффициентах яркости 256/224 и едином альфа-значении 255/204. Сначала минимизируется число несовпадающих RGBA-пикселей среди общих видимых пикселей, затем абсолютная ошибка RGBA; при равенстве предпочтение отдаётся существующей конфигурации и каноническим нумерованным палитрам уровней. Пиксели эталона не исправляются. Профили со сложными правилами слоёв или переопределений намеренно исключены из этого поиска.
 
 ```bash
 make lol-monster-probe
@@ -567,32 +499,13 @@ python3 monster_reference_residual_search.py EXTRACTED previous-profiles.json \
   monsters-full.zip fitted-profiles.json residual-search.tsv
 ```
 
-The fitted JSON removes stale fit metadata from changed profiles; verify the
-export against the reference before updating the stored audit. `alpha` is an
-optional profile-wide opacity (default 255), applied before any per-index
-RGBA overrides. It represents empirical reference appearance, not engine TLC
-blending. The stock C++ resource decoder is unchanged.
+В JSON с подобранными параметрами удаляются устаревшие метаданные подгонки изменённых профилей; перед обновлением сохранённого отчёта проверьте экспорт по эталону. `alpha` — необязательная непрозрачность всего профиля (по умолчанию 255), применяемая до переопределений RGBA отдельных индексов. Она описывает эмпирическое соответствие внешнему виду эталона, а не смешивание TLC игрового движка. Штатный декодер ресурсов на C++ не изменён.
 
-Measured on the same floppy inputs: 31 distinct palettes, 1116 candidates,
-42/45 complete profiles and 716/720 exact RGBA frames. 1,614,456 target visible
-pixels; 74 missing, 1 extra, 159 common visible RGBA/RGB mismatches, 0 common
-visible alpha mismatches. All 720 PNG/WebP pairs match; all 1152 files for the
-36 previously exact profiles are byte-identical. Remaining profiles:
-necrosap (frame 0, 70 missing pixels and 1 RGB mismatch), orc (frame 14,
-158 RGB mismatches on index 255), tcabalt (frames 6/15, 1 extra and 4 missing
-pixels). Frame numbers are zero-based. No pixel-level fixes were introduced.
-The two uniform-alpha reference profiles use alpha 204; it is not evidence
-of a uniform game-engine opacity. Alternative palettes are empirical fits
-and need not be used by the game on those levels. `--exact-only` now selects
-42 profiles. The scope remains the first 16 atlas cells only.
+Измерения на тех же ресурсах дискетной версии: 31 различная палитра, 1116 кандидатов, 42/45 полностью точных профилей и 716/720 точных кадров RGBA. В эталоне 1 614 456 видимых пикселей; 74 отсутствуют, 1 лишний, 159 несовпадений RGBA/RGB на общих видимых пикселях, 0 несовпадений альфа-канала на общих видимых пикселях. Все 720 пар PNG/WebP совпадают; все 1152 файла 36 ранее точных профилей побайтно идентичны. Оставшиеся профили: necrosap (кадр 0, 70 отсутствующих пикселей и 1 несовпадение RGB), orc (кадр 14, 158 несовпадений RGB на индексе 255), tcabalt (кадры 6/15, 1 лишний и 4 отсутствующих пикселя). Нумерация кадров начинается с нуля. Попиксельные исправления не вносились. Два эталонных профиля с общей непрозрачностью используют alpha 204; это не доказывает наличие единого значения непрозрачности в игровом движке. Альтернативные палитры — эмпирически подобранные варианты, не обязательно используемые игрой на соответствующих уровнях. `--exact-only` теперь выбирает 42 профиля. Область проверки по-прежнему ограничена первыми 16 ячейками атласа.
 
-## 0.6.77: reference catalog (45 atlases)
+## 0.6.77 — эталонный каталог (45 атласов)
 
-The empirical reference exporter now covers all 45 PNG atlases in the supplied
-`monsters-full.zip`, first 16 cells only. Original C++ shape decoding and
-normal game-resource exports are unchanged. All profiles retain the SHA-256
-checks of their SHP and palette inputs. No reference images are necessary
-for rendering.
+Эмпирический экспортёр эталонов теперь охватывает все 45 PNG-атласов из предоставленного `monsters-full.zip`, только первые 16 ячеек. Исходное декодирование графики на C++ и обычный экспорт игровых ресурсов не изменены. Все профили сохраняют проверку SHA-256 входных SHP и палитр. Для отрисовки эталонные изображения не требуются.
 
 ```bash
 make lol-monster-probe
@@ -601,50 +514,22 @@ python3 monster_reference_export.py EXTRACTED reference-exact --exact-only
 python3 monster_reference_export.py EXTRACTED reference-audit --verify monsters-full.zip
 ```
 
-The default includes approximate profiles; `--exact-only` selects the 36
-profiles with 16 exact frames in the stored audit. Every export writes a
-`catalog.tsv` with resource, palette, recolor, layer count and fit status.
-Without `--verify` the assessment is explicitly labeled `stored-audit`;
-with it, the report uses the supplied reference ZIP. The per-frame audit
-now reports RGB and alpha errors separately. A shape with no matrix frame
-uses the identity recolor; a partially missing matrix still raises an error.
+По умолчанию экспорт включает приблизительные профили; `--exact-only` выбирает 36 профилей с 16 точными кадрами по сохранённому отчёту. Каждый экспорт записывает `catalog.tsv` с ресурсом, палитрой, перекраской, количеством слоёв и статусом подгонки. Без `--verify` оценка явно помечается как `stored-audit`; при наличии этого флага отчёт использует предоставленный эталонный ZIP. Покадровый отчёт теперь отдельно учитывает ошибки RGB и альфа-канала. Если у ресурса нет кадра матрицы, используется перекраска без изменения индексов; частично отсутствующая матрица по-прежнему вызывает ошибку.
 
-`monster_reference_profile_search.py` can extend a base profile JSON from a
-`lol-monsters` catalog and reference ZIP. For each atlas it chooses one
-catalog palette, one variant (0..7), brightness (256 or 224), and literal or
-zero background, and at most one unshifted same-index equipment layer from
-slots 1..3. It ranks geometry errors before RGBA absolute error. These are
-empirical fits; no inferred runtime rule is implied.
+`monster_reference_profile_search.py` может расширить исходный JSON профилей на основе каталога `lol-monsters` и эталонного ZIP. Для каждого атласа выбираются одна палитра каталога, один вариант (0..7), яркость (256 или 224), исходный либо нулевой фон и не более одного слоя экипировки из слотов 1..3 с тем же индексом кадра, без смещения. Ошибки геометрии имеют приоритет при ранжировании перед абсолютной ошибкой RGBA. Это эмпирическая подгонка; наличие аналогичного правила в игре не подразумевается.
 
 ```bash
 python3 monster_reference_profile_search.py EXTRACTED MONSTERS/catalog.tsv \
   monsters-full.zip base-profiles.json fitted-profiles.json
 ```
 
-Measured on the verified floppy inputs: 45 profiles, 720 frames, 627 exact
-RGBA frames, 36 fully exact profiles. 1,614,456 target visible pixels;
-74 missing, 1 extra, 70,032 RGBA mismatches among common visible pixels.
-All 720 PNG/WebP pairs match. Nine approximate profiles: aparitint, cavedwlr,
-irongrzr, minotaur, necrosap, orc, orcldr, scavngr, tcabalt. APARITIN and
-TCABAL have exact RGB on common visible pixels but mismatched alpha;
-their reference transparency has not been established as a game rule.
-The search only covers the first 16 cells and does not validate runtime
-rendering or other game editions.
+Измерения на проверенных ресурсах дискетной версии: 45 профилей, 720 кадров, 627 точных кадров RGBA, 36 полностью точных профилей. В эталоне 1 614 456 видимых пикселей; 74 отсутствуют, 1 лишний, 70 032 несовпадения RGBA среди общих видимых пикселей. Все 720 пар PNG/WebP совпадают. Девять приблизительных профилей: aparitint, cavedwlr, irongrzr, minotaur, necrosap, orc, orcldr, scavngr, tcabalt. У APARITIN и TCABAL RGB общих видимых пикселей совпадает точно, но альфа-канал отличается; прозрачность их эталонов не подтверждена в качестве игрового правила. Поиск охватывает только первые 16 ячеек и не проверяет игровую отрисовку или другие редакции игры.
 
-## 0.6.76 — separate empirical reference-profile export
+## 0.6.76 — отдельный экспорт эмпирических эталонных профилей
 
-This is a presentation-oriented export, not the native game renderer.
-The fixed profiles in `monster-reference-profiles.json` reproduce the
-first 16 reference cells of FLSPIDER, RATMAN, BANDIT, DRKCMNDR, AMAZON,
-AMAZONQ and WRAITH (`wraitht`). Input paths and SHA-256 hashes identify
-the tested floppy extraction and generated level palettes. Different
-resource revisions or palettes are rejected rather than silently applying
-a profile to unrelated inputs. Profiles do not support arbitrary CD
-layouts or unverified resource revisions.
+Этот экспорт предназначен для представления изображений, а не воспроизводит родной механизм игровой отрисовки. Фиксированные профили в `monster-reference-profiles.json` воспроизводят первые 16 эталонных ячеек FLSPIDER, RATMAN, BANDIT, DRKCMNDR, AMAZON, AMAZONQ и WRAITH (`wraitht`). Входные пути и контрольные суммы SHA-256 идентифицируют проверенные извлечённые ресурсы дискетной версии и созданные палитры уровней. Другие редакции ресурсов или палитры отклоняются, а не обрабатываются с применением неподходящего профиля. Профили не поддерживают произвольную структуру ресурсов CD или непроверенные редакции ресурсов.
 
-Requires Python 3, NumPy, Pillow with WebP support, and the built
-`lol-monster-probe` (GCC, libpng, libwebp). First extract the game and
-generate its level palettes using the existing commands, then:
+Требуются Python 3, NumPy, Pillow с поддержкой WebP и собранный `lol-monster-probe` (GCC, libpng, libwebp). Сначала извлеките ресурсы игры и создайте палитры её уровней существующими командами, затем выполните:
 
 ```
 make lol-monster-probe
@@ -654,41 +539,15 @@ python3 monster_reference_export.py EXTRACTED reference-check --verify monsters-
 python3 tests/test_monster_reference_export.py
 ```
 
-The output directory must not exist. Each selected profile generates 16
-native-size PNG and 16 lossless WebP frames (numbered 00..15), with
-transparent RGB normalized to zero, plus a copy of the selected profile
-manifest. The optional reference ZIP is read only *after* rendering and
-produces `reference-audit.tsv`; it is not needed for generation. This
-report counts missing/extra silhouette pixels, differences in visible
-RGBA and decoded PNG/WebP pixel differences. Inspect the `exact` column;
-comparison is diagnostic, not a command-exit-status assertion. Fully
-transparent reference RGB values are deliberately excluded from comparison.
+Выходной каталог не должен существовать. Каждый выбранный профиль создаёт 16 PNG исходного размера и 16 кадров WebP без потерь (с номерами 00..15), с обнулением RGB прозрачных пикселей, а также копию манифеста выбранных профилей. Необязательный эталонный ZIP читается только *после* отрисовки для создания `reference-audit.tsv`; для генерации он не нужен. Отчёт учитывает отсутствующие и лишние пиксели силуэта, различия видимого RGBA и различия пикселей декодированных PNG/WebP. Проверяйте столбец `exact`: сравнение носит диагностический характер, его результат не определяется кодом завершения команды. RGB полностью прозрачных пикселей эталона намеренно исключается из сравнения.
 
-FLSPIDER uses LEVEL1, RATMAN LEVEL12, AMAZON LEVEL18, all neutral light,
-shift2 and zero background for base index 255. BANDIT and DRKCMNDR use
-LEVEL23 and multiply the first 128 VGA entries by 224/256 before shift2;
-BANDIT keeps literal base indices, DRKCMNDR uses zero background. AMAZONQ
-uses the hybrid LUT, decoration offsets and one frame-3 exception
-identified in 0.6.75. WRAITH uses the empirical RGBA profile and equipment
-geometry identified in 0.6.73, not native TLC alpha blending. These are
-fixed fits to existing reference material, not evidence that the game
-uses the same palettes or performs these exceptions. No reference pixels
-are copied during export.
+FLSPIDER использует LEVEL1, RATMAN — LEVEL12, AMAZON — LEVEL18; для всех применяется нейтральное освещение, shift2 и нулевой фон для исходного индекса 255. BANDIT и DRKCMNDR используют LEVEL23 и умножают первые 128 элементов палитры VGA на 224/256 до shift2; BANDIT сохраняет исходные индексы, DRKCMNDR использует нулевой фон. AMAZONQ использует гибридную таблицу LUT, смещения дополнительных слоёв и одно исключение кадра 3, выявленные в 0.6.75. WRAITH использует эмпирический профиль RGBA и геометрию экипировки, выявленные в 0.6.73, а не родное альфа-смешивание TLC. Это фиксированная подгонка по существующим эталонам, а не доказательство применения игрой тех же палитр и исключений. При экспорте пиксели эталонов не копируются.
 
-Real floppy data test: 7 profiles, 112 frames, 229,967 visible pixels;
-all silhouettes and visible RGBA values matched. PNG vs decoded WebP:
-zero differing pixels including transparent RGB. A second export without
-`--verify` produced all 224 image files byte-identical. Synthetic tests
-cover checksum rejection, brightness boundary, base/layer remapping,
-per-index alpha and excluded equipment pixels. Existing AMAZONQ,
-background and legacy-palette tests passed; GCC built `lol-monster-probe`
-and `lol-monsters`. The C++ implementation and default options are
-unchanged. This stage covers only these seven profiles and their first
-16 cells, not all 45 atlases or later animation frames.
+Проверка на реальных ресурсах дискетной версии: 7 профилей, 112 кадров, 229 967 видимых пикселей; все силуэты и видимые значения RGBA совпали. PNG и декодированный WebP: ноль отличающихся пикселей, включая RGB прозрачных областей. Повторный экспорт без `--verify` создал все 224 файла изображений, побайтно идентичные первому экспорту. Синтетические тесты проверяют отклонение при несовпадении контрольной суммы, границу яркости, преобразование индексов основы и слоёв, альфа-значения отдельных индексов и исключённые пиксели экипировки. Существующие тесты AMAZONQ, фона и прежней палитры пройдены; GCC собрал `lol-monster-probe` и `lol-monsters`. Реализация на C++ и параметры по умолчанию не изменены. Этап охватывает только эти семь профилей и их первые 16 ячеек, а не все 45 атласов или последующие кадры анимации.
 
-## 0.6.75 — AMAZONQ hybrid recolor and equipment geometry audit
+## 0.6.75 — гибридная перекраска AMAZONQ и проверка геометрии экипировки
 
-Diagnostic only; no production renderer changes. Reproduce with:
+Только диагностика; рабочий механизм отрисовки не изменён. Для воспроизведения:
 
 ```
 make lol-monster-probe
@@ -697,50 +556,17 @@ python3 monster_amazonq_reference_audit.py PROBE EXTRACTED/level-palettes/LEVEL1
 python3 tests/test_monster_amazonq.py
 ```
 
-Use the 16 first cells of amazonq.png, same-index base frames, native
-LEVEL18 palette with shift2, neutral light and zero background for base
-index 255. Empirical hybrid LUT: variant 3 except original indices
-66..70 use variant 2. This is not one of the eight engine recolors.
-For each cell the audit searches no equipment or same-index decoration
-frame i+17 over integer translations -12..12 in both axes. Rank by
-binary mask symmetric difference, RGB absolute error on the shared mask,
-and Manhattan shift distance. The geometry was selected using the hybrid
-and the same atlas, not independent ground truth. Hold this geometry fixed
-when comparing all eight standard recolors and the hybrid.
+Используются первые 16 ячеек amazonq.png, базовые кадры с соответствующими индексами, исходная палитра LEVEL18 с shift2, нейтральное освещение и нулевой фон для исходного индекса 255. Эмпирическая гибридная LUT: вариант 3, за исключением исходных индексов 66..70, для которых используется вариант 2. Это не одна из восьми игровых перекрасок. Для каждой ячейки проверяется вариант без экипировки или с дополнительным слоем из кадра i+17 с целочисленными смещениями -12..12 по обеим осям. Ранжирование выполняется по симметрической разности бинарных масок, абсолютной ошибке RGB на общей маске и манхэттенскому расстоянию смещения. Геометрия подобрана с использованием гибридной таблицы и того же атласа, а не независимого эталона. При сравнении всех восьми стандартных перекрасок и гибрида геометрия остаётся фиксированной.
 
-Results: all 16 masks match; 25,323 visible pixels. Equipment offsets
-(+1,+1) for cells 0..9, (+1,+2) for cells 10..11, none for cells 12..15.
-Best standard variant 3 has RGB MAE 4.568231779 on this expanded sample
-(previous stage used only eight matching cells; not directly comparable).
-Hybrid MAE 0.029643670, 15/16 exact frames, 11 differing visible pixels
-in cell 3. All 11 are index 69 of decoration frame 20; excluding that
-index in this one layer/cell reveals the correct underlying base colors.
-A separate diagnostic row applies this exception and reproduces all 16
-cells exactly in RGB and binary alpha masks. Do not generalize the
-exception, the hybrid, or the offsets to the runtime engine. Neither the
-atlas provenance nor its editing history is established.
+Результаты: совпадают все 16 масок, 25 323 видимых пикселя. Смещения экипировки: (+1,+1) для ячеек 0..9, (+1,+2) для 10..11, без экипировки для 12..15. Лучший стандартный вариант 3 имеет среднюю абсолютную ошибку RGB 4,568231779 на этой расширенной выборке (на предыдущем этапе использовались только восемь совпадающих ячеек, поэтому результаты напрямую несопоставимы). Ошибка гибрида — 0,029643670, 15/16 точных кадров, 11 отличающихся видимых пикселей в ячейке 3. Все 11 имеют индекс 69 дополнительного слоя кадра 20; исключение этого индекса только в данном слое/ячейке открывает правильные цвета базового изображения. Отдельная диагностическая строка применяет это исключение и точно воспроизводит все 16 ячеек по RGB и бинарным альфа-маскам. Не следует обобщать исключение, гибрид или смещения на работу игрового движка. Происхождение атласа и история его редактирования не установлены.
 
-Control: ordinary amazon.png matches all 25,286 visible pixels of the
-16 base frames using unmodified variant 0, neutral lighting, zero
-background, LEVEL18.PAL shift2. Applying the hybrid instead changes 8,640
-pixels; do not replace the normal recoloring algorithm.
-The prior monster-resource-comparison.tsv reports identical content sets
-for CHAPTER5/AMAZON.SHP and CD-patch L18/AMAZON.SHP. This is earlier
-comparison data, not a fresh CD extraction in this stage.
+Контроль: обычный amazon.png совпадает по всем 25 286 видимым пикселям 16 базовых кадров при неизменённом варианте 0, нейтральном освещении, нулевом фоне и LEVEL18.PAL с shift2. Применение гибрида вместо него изменяет 8640 пикселей; заменять обычный алгоритм перекраски не следует. В прежнем monster-resource-comparison.tsv указаны одинаковые наборы содержимого CHAPTER5/AMAZON.SHP и L18/AMAZON.SHP из CD-патча. Это данные предыдущего сравнения, а не новое извлечение CD на данном этапе.
 
-## 0.6.74 — legacy palette, display brightness and WRAITH FX audit
+## 0.6.74 — прежняя палитра, яркость экрана и проверка FX для WRAITH
 
-Diagnostic-only change to shapes.cpp: `lol-monster-probe` now writes
-`diagnostic/encoded-N.bin`, the per-pixel index before local palette lookup
-(RLE skips stay zero; use the raw PNG alpha mask to distinguish them).
-No production pixel calculations changed. WestPak2 0.68a PE32 disassembly
-at 0x004B860B..0x004B8654 shows a local substitution guarded by index < 16.
-The limited16 model leaves larger encoded indices unchanged. It models only
-that branch, not the full Windows application or its mode selection.
+Диагностическое изменение shapes.cpp: `lol-monster-probe` теперь записывает `diagnostic/encoded-N.bin` с индексами пикселей до обращения к локальной палитре (пропуски RLE остаются нулевыми; для их различения используйте исходную альфа-маску PNG). Рабочие вычисления цветов пикселей не изменены. Дизассемблирование WestPak2 0.68a PE32 в диапазоне 0x004B860B..0x004B8654 показывает локальную подстановку при индексе меньше 16. Модель limited16 оставляет большие закодированные индексы неизменными. Она моделирует только эту ветвь, а не всё приложение Windows или выбор его режимов.
 
-Build `make lol-monster-probe lol-effect-tables`. Generate fresh probes as
-in 0.6.73 for BANDIT, DRKCMNDR and AMAZON (use the same palette for a
-bytewise regression). Then:
+Выполните сборку `make lol-monster-probe lol-effect-tables`. Создайте новые диагностические выгрузки, как в 0.6.73, для BANDIT, DRKCMNDR и AMAZON (для побайтной проверки отсутствия регрессий используйте ту же палитру). Затем:
 
 ```
 python3 monster_legacy_palette_audit.py PROBE EXTRACTED monsters-full.zip legacy.tsv detail.tsv
@@ -749,115 +575,44 @@ python3 monster_display_brightness_audit.py EXTRACTED detail.tsv brightness.tsv
 python3 monster_wraith_tlc_audit.py wraith-profile.tsv EXTRACTED/level-palettes/LEVEL19.PAL EFFECTS wraith-tlc.tsv
 ```
 
-The legacy audit compares native lookup and limited16 with the same exact
-silhouette candidates, palette/variant/background search and optional
-same-index equipment as 0.6.73. 6,324 configurations total. Native vs
-limited16 best RGB MAE: BANDIT 7.181851 vs 19.870376; DRKCMNDR 7.988607 vs
-33.624002; AMAZONQ 3.273611 vs 38.967179. The limited lookup is not supported
-by these reference matches. Do not add it to the real decoder.
+Проверка прежней палитры сравнивает исходное преобразование индексов и limited16 на одинаковых кандидатах с точным силуэтом, при том же поиске палитр, вариантов и фона и необязательной экипировке с соответствующим индексом кадра, что и в 0.6.73. Всего 6324 конфигурации. Лучшие средние абсолютные ошибки RGB для исходного преобразования и limited16 соответственно: BANDIT — 7,181851 и 19,870376; DRKCMNDR — 7,988607 и 33,624002; AMAZONQ — 3,273611 и 38,967179. Эти совпадения с эталонами не подтверждают ограниченное преобразование. Не следует добавлять его в рабочий декодер.
 
-The display audit holds the best native geometry/index mappings fixed
-and tests 31 distinct palettes, 21 unique brightness factors and three
-VGA scales (5,859 configurations across three monsters). The factor model
-follows ScummVM LoLEngine::generateBrightnessPalette (lol.cpp), including
-the enabled lamp formula for even modifiers 0,2,4,6; brightness inputs
-0..8 are explored, without asserting these are all actual game settings.
-BANDIT (42,698 pixels) and DRKCMNDR (44,119 pixels), 16 cells each, match
-exactly with LEVEL23.PAL, factor 224/256, shift2. For BANDIT the mapping
-uses literal background, for DRKCMNDR zero background. BANDIT normally
-appears on level 6, so this is a reference fit, not an engine palette
-assignment. AMAZONQ retains MAE 3.273611 on eight matched cells. Seven
-mapped indices have multiple target RGB values in these fixed matches.
-The display audit is conditional on fixed matching geometry and does not
-exhaust all possible variant/layer/brightness combinations.
+При проверке яркости экрана фиксируются лучшие исходные геометрия и преобразования индексов; проверяются 31 различная палитра, 21 уникальный коэффициент яркости и три шкалы VGA (5859 конфигураций для трёх монстров). Модель коэффициентов основана на ScummVM LoLEngine::generateBrightnessPalette (lol.cpp), включая формулу включённого фонаря для чётных модификаторов 0, 2, 4, 6; исследуются входные значения яркости 0..8 без утверждения, что все они являются реальными игровыми настройками. BANDIT (42 698 пикселей) и DRKCMNDR (44 119 пикселей), по 16 ячеек каждого, точно совпадают при LEVEL23.PAL, коэффициенте 224/256 и shift2. Для BANDIT используется исходный фон, для DRKCMNDR — нулевой. BANDIT обычно встречается на уровне 6, поэтому это подгонка по эталону, а не установленное назначение игровой палитры. У AMAZONQ сохраняется средняя абсолютная ошибка 3,273611 на восьми совпавших ячейках. Семь преобразованных индексов имеют несколько целевых значений RGB в этих фиксированных совпадениях. Проверка яркости зависит от фиксированной совпадающей геометрии и не исчерпывает все возможные сочетания вариантов, слоёв и яркости.
 
-WRAITH: generated floppy FX table for unmodified LEVEL19.PAL, using
-ScummVM Screen_LoL::createTransparencyTablesIntern (screen_lol.cpp).
-Table 1 maps effect indices 0 and 2..20 to slots; all others are literal.
-The empirical profile from 0.6.73 assigns partial alpha to eight indices
-outside these slots (43,44,82..87), assigns alpha 255 to FX index 14, and
-excludes FX index 13. RGB (35,33,81) for index 14 is not even on the VGA
-shift2 grid. A TLC lookup returns a destination-dependent palette index,
-not an RGBA alpha value. The report enumerates all 256 background indices
-for each profile entry; this tests RGB reachability only, not compositing
-or a particular game scene. The reference profile is not explained by a
-single native effect alpha; its provenance remains unknown.
+WRAITH: создана таблица FX дискетной версии для неизменённой LEVEL19.PAL с использованием ScummVM Screen_LoL::createTransparencyTablesIntern (screen_lol.cpp). Таблица 1 сопоставляет индексы эффектов 0 и 2..20 со слотами; остальные индексы используются напрямую. Эмпирический профиль из 0.6.73 назначает частичную прозрачность восьми индексам вне этих слотов (43, 44, 82..87), назначает alpha 255 индексу FX 14 и исключает индекс FX 13. RGB (35,33,81) для индекса 14 даже не соответствует сетке VGA shift2. Таблица TLC возвращает индекс палитры, зависящий от цвета пикселя назначения, а не альфа-значение RGBA. Отчёт перебирает все 256 индексов фона для каждой записи профиля; это проверка только достижимости RGB, а не композиции слоёв или конкретной игровой сцены. Эталонный профиль не объясняется единой исходной непрозрачностью эффекта; его происхождение неизвестно.
 
-Tests: `make lol-shapes lol-monsters lol-monster-probe lol-effect-tables`,
-`python3 tests/test_monster_legacy_palette.py`, `python3 tests/test_shape_alpha.py`,
-`python3 tests/test_monster_background.py`, and `tests/test_monster_recolor.cpp`
-(compiled with `g++ -std=c++17 -O2 -I.`). Four real SHP probes compared to
-0.6.73 with identical LEVEL6.PAL: all 1,088 PNG/WebP files byte-identical.
-No changes to default palettes, alpha, brightness, or export options.
+Тесты: `make lol-shapes lol-monsters lol-monster-probe lol-effect-tables`, `python3 tests/test_monster_legacy_palette.py`, `python3 tests/test_shape_alpha.py`, `python3 tests/test_monster_background.py` и `tests/test_monster_recolor.cpp` (собран с `g++ -std=c++17 -O2 -I.`). Четыре диагностические выгрузки реальных SHP сравнены с 0.6.73 с одинаковой LEVEL6.PAL: все 1088 файлов PNG/WebP побайтно идентичны. Палитры, альфа-канал, яркость и параметры экспорта по умолчанию не изменены.
 
-## 0.6.73 — residual palette search and WRAITH reference audit
+## 0.6.73 — поиск остаточных различий палитры и проверка эталона WRAITH
 
-No production decoder or default export changes. Two diagnostic scripts
-use the original floppy SHP indices and the supplied `monsters-full.zip`.
+Рабочий декодер и экспорт по умолчанию не изменены. Два диагностических скрипта используют исходные индексы SHP дискетной версии и предоставленный `monsters-full.zip`.
 
-Build `make lol-monster-probe`. For each of FLSPIDER, BANDIT, RATMAN,
-DRKCMNDR, AMAZON and WRAITH, run `./lol-monster-probe EXTRACTED/.../NAME.SHP
-EXTRACTED/level-palettes/LEVEL6.PAL PROBE/NAME` (each output directory
-must be new). The palette used by the probe does not change its raw
-indexed diagnostic data. Then run:
+Выполните сборку `make lol-monster-probe`. Для каждого из FLSPIDER, BANDIT, RATMAN, DRKCMNDR, AMAZON и WRAITH запустите `./lol-monster-probe EXTRACTED/.../NAME.SHP EXTRACTED/level-palettes/LEVEL6.PAL PROBE/NAME` (каждый выходной каталог должен быть новым). Палитра диагностической утилиты не влияет на её исходные индексированные данные. Затем выполните:
 
 ```
 python3 monster_residual_palette_audit.py PROBE EXTRACTED monsters-full.zip residual.tsv
 python3 monster_wraith_reference_audit.py PROBE EXTRACTED/level-palettes/LEVEL19.PAL monsters-full.zip wraith.tsv wraith-profile.tsv
 ```
 
-Requires Pillow and NumPy. The residual search compares exact silhouettes
-in the first 16 cells, with all equivalent 768-byte six-bit PAL/COL files
-collapsed (31 distinct palettes in this extraction), 3 VGA scales, unique
-recolor LUTs, literal vs zero background mapping, and optional single
-same-index decoration. A single palette/recolor/background configuration
-is used across matched cells; frame/layer selection can vary by cell.
-4,650 configurations tested. Best results (pixel-weighted RGB MAE):
+Требуются Pillow и NumPy. При поиске остаточных различий сравниваются точные силуэты в первых 16 ячейках, с объединением всех эквивалентных 768-байтовых шестибитных файлов PAL/COL (31 различная палитра в этой выгрузке), тремя шкалами VGA, уникальными LUT перекраски, исходным и нулевым преобразованием фона и необязательным единственным дополнительным слоем с соответствующим индексом кадра. Для совпадающих ячеек используется одна конфигурация палитры, перекраски и фона; выбор кадра и слоя может различаться между ячейками. Проверено 4650 конфигураций. Лучшие результаты (средняя абсолютная ошибка RGB, взвешенная по пикселям):
 
-| Reference | Best palette | Variant | Background | Exact cells | MAE |
+| Эталон | Лучшая палитра | Вариант | Фон | Точные ячейки | MAE |
 |---|---|---:|---|---:|---:|
 | flspider | LEVEL1.PAL | 0 | zero | 16/16 | 0 |
 | bandit | GENERAL/CAV_PLT3.PAL | 0 | literal | 0/16 | 7.181851 |
 | ratman | LEVEL12.PAL | 0 | zero | 16/16 | 0 |
 | drkcmndr | LEVEL23.PAL | 0 | zero | 0/16 | 7.988607 |
-| amazonq | LEVEL18.PAL (identical to levels 19-21) | 3 | zero | 0/8 | 3.273611 |
+| amazonq | LEVEL18.PAL (идентична уровням 19–21) | 3 | zero | 0/8 | 3.273611 |
 
-All best configurations use shift2. LEVEL1 and LEVEL12 are not the
-native level assignments of FLSPIDER and RATMAN. The fit may indicate
-how the reference images were prepared; it does not establish runtime
-palette use. Do not automatically override native palettes.
+Все лучшие конфигурации используют shift2. LEVEL1 и LEVEL12 не являются исходными палитрами уровней FLSPIDER и RATMAN. Подгонка может указывать на способ подготовки эталонных изображений, но не устанавливает использование палитр во время игры. Не следует автоматически переопределять исходные палитры.
 
-WRAITH: using the same-index decoration frame i+17 for cells 0..12,
-no decoration for 13..15, and shifting the decoration by (-3,+10) in
-cells 10..12, then excluding mapped original index 13, reproduces all
-16 reference masks exactly. These geometry choices were discovered
-using the same atlas, not an independent test of the engine. A fixed
-RGBA profile learned only from cells 0..3 modifies RGB at indices
-14, 15 and 20 relative to LEVEL19.PAL (shift2), and alpha at indices
-8, 15, 20, 43, 44, 82..87 (plus index 13 excluded). Unseen indices use
-native palette RGB and alpha 255. All 12 remaining cells match RGBA
-on every visible pixel; transparent RGB is deliberately ignored.
-The profile is empirical and must not be interpreted as actual TLC
-blending or a general alpha rule. In particular the index-13 exclusion
-and decoration offsets are not applied to other monsters. No changes
-were made to `--fx-alpha`, `--background-zero`, or `--reference-palettes`.
+WRAITH: использование дополнительного слоя из кадра i+17 с соответствующим индексом для ячеек 0..12, отсутствие слоя для 13..15, смещение слоя на (-3,+10) в ячейках 10..12 и последующее исключение преобразованного исходного индекса 13 точно воспроизводят все 16 эталонных масок. Геометрия подобрана по тому же атласу, а не в независимой проверке движка. Фиксированный профиль RGBA, полученный только по ячейкам 0..3, изменяет RGB индексов 14, 15 и 20 относительно LEVEL19.PAL (shift2), а альфа-значения — для индексов 8, 15, 20, 43, 44, 82..87 (индекс 13 исключён). Для не встречавшихся индексов используются исходный RGB палитры и alpha 255. Во всех 12 остальных ячейках RGBA совпадает для каждого видимого пикселя; RGB прозрачных пикселей намеренно игнорируется. Профиль эмпирический, его нельзя трактовать как действительное смешивание TLC или общее правило альфа-канала. В частности, исключение индекса 13 и смещения слоя не применяются к другим монстрам. `--fx-alpha`, `--background-zero` и `--reference-palettes` не изменены.
 
-## 0.6.72 — optional cleared-background export
+## 0.6.72 — опциональный экспорт на очищенном фоне
 
-`--background-zero` models normal VGA PlotType37 at neutral distance
-(light 7) on a cleared index-0 buffer: after local palette and optional
-monster recolor, index 255 retains the background index 0. Index 0 also
-retains that background. Keep the source RLE silhouette opaque on these
-pixels, so the result is an isolated reference-style sprite, not a
-scene framebuffer or a recovered alpha channel. Additional equipment
-frames, level 22, translucent monsters and unresolved FX flags retain
-ordinary export semantics. `--fx-flags` is required in this mode to
-classify resources, including explicitly non-FX rows. Deduplication
-includes the effective background mode in its key. Do not combine with
-non-neutral `--light` (rejected). `--vga-shift2` independently requests
-VGA `v << 2` RGB conversion, with no new palette overrides.
+`--background-zero` моделирует обычный VGA PlotType37 на нейтральном расстоянии (light 7) в буфере, очищенном индексом 0: после применения локальной палитры и необязательной перекраски монстра индекс 255 сохраняет индекс фона 0. Индекс 0 также сохраняет этот фон. Исходный силуэт RLE для этих пикселей остаётся непрозрачным, поэтому результат представляет собой отдельный спрайт в стиле эталона, а не кадровый буфер сцены или восстановленный альфа-канал. Дополнительные кадры экипировки, уровень 22, полупрозрачные монстры и неустановленные флаги FX сохраняют обычную семантику экспорта. В этом режиме требуется `--fx-flags` для классификации ресурсов, включая строки с явно отсутствующим FX. Ключ дедупликации включает фактический режим фона. Не сочетайте с ненейтральным `--light` (такой запуск отклоняется). `--vga-shift2` независимо включает преобразование VGA в RGB по формуле `v << 2`, без новых переопределений палитр.
 
-Example (flags file generated using `monster_fx_flags.py`):
+Пример (файл флагов создан с помощью `monster_fx_flags.py`):
 
 ```
 ./lol-monsters --vga-shift2 --reference-palettes --all extracted baseline emc.tsv
@@ -865,290 +620,205 @@ Example (flags file generated using `monster_fx_flags.py`):
 python3 monster_background_compare.py baseline background monsters-full.zip comparison.tsv
 ```
 
-The comparison uses identical candidate pools of level, recolor variant,
-base frame and optional single same-index decoration layer. It compares
-only exact nonempty silhouette matches in the first 16 reference cells,
-with best RGB error independently selected per mode and a paired result
-on the old winning candidate. Missing/ambiguous grids and unmatched masks
-are reported rather than counted as matches. The 45 atlases give 44 with
-matches, 693 matched cells, 124 -> 561 exact RGB cells; pixel-weighted
-MAE 12.2234 -> 1.4578. 35 atlas errors improve, 8 unchanged, 1 worsens
-(BANDIT); WRAITH has no exact mask. 32 atlases match RGB exactly on their
-matched cells, not necessarily on every frame in the source atlas.
-65 exports per mode, no failures. 4511 paired PNGs, 3025 changed RGB
-images, no alpha changes or changed equipment frames. Legacy unique
-export (`--reference-palettes --unique`) produced all 7806 PNG/WebP files
-byte-identical to the saved 0.6.66 export. No automatic background mode
-or brightness adjustment is enabled; the references' actual rendering
-provenance remains unverified. Real scene compositing, PlotType52 TLC
-and full animation/gear combinations remain outside this mode.
+При сравнении используются одинаковые наборы кандидатов по уровню, варианту перекраски, базовому кадру и необязательному одному слою экипировки с соответствующим индексом. Сравниваются только точные непустые совпадения силуэтов в первых 16 ячейках эталона; лучший результат по ошибке RGB выбирается независимо для каждого режима, также приводится парное сравнение с прежним лучшим кандидатом. Отсутствующие или неоднозначные сетки и несовпадающие маски отражаются в отчёте, а не засчитываются как совпадения. Из 45 атласов совпадения найдены в 44, всего 693 совпавшие ячейки; число точных по RGB ячеек выросло со 124 до 561, взвешенная по пикселям MAE снизилась с 12,2234 до 1,4578. Ошибка уменьшилась для 35 атласов, не изменилась для 8, выросла для 1 (BANDIT); у WRAITH нет точных совпадений масок. Для 32 атласов RGB совпадает точно на совпавших ячейках, но не обязательно на каждом кадре исходного атласа. По 65 экспортов в каждом режиме, без ошибок. 4511 пар PNG, 3025 изображений с изменённым RGB; альфа-канал и кадры экипировки не изменились. Прежний уникальный экспорт (`--reference-palettes --unique`) создал все 7806 файлов PNG/WebP, побайтно идентичные сохранённому экспорту 0.6.66. Автоматический выбор режима фона или коррекция яркости не включены; действительный способ отрисовки эталонов не подтверждён. Композиция реальной сцены, PlotType52 TLC и полные сочетания анимаций и экипировки остаются за пределами режима.
 
-Tests: `python3 tests/test_shape_alpha.py` (including recolor before
-background mapping, PNG/WebP, and preservation of explicit opacity),
-`python3 tests/test_monster_background.py`, `g++ -std=c++17 -O2 tests/test_monster_recolor.cpp -o /tmp/test-monster-recolor && /tmp/test-monster-recolor`.
+Тесты: `python3 tests/test_shape_alpha.py` (включая перекраску до преобразования фона, PNG/WebP и сохранение явно заданной непрозрачности), `python3 tests/test_monster_background.py`, `g++ -std=c++17 -O2 tests/test_monster_recolor.cpp -o /tmp/test-monster-recolor && /tmp/test-monster-recolor`.
 
-## 0.6.71: background-dependent indexed rendering audit
+## 0.6.71 — проверка индексированной отрисовки, зависящей от фона
 
-Source: ScummVM `engines/kyra/engine/sprites_lol.cpp::drawItemOrMonster`
-and `engines/kyra/graphics/screen.cpp::drawShapePlotType37/52/5`.
-In ordinary VGA base-monster rendering outside level 22, compact SHPs
-select plot type 37. After local palette / recolor mapping, index 255
-uses overlay 4 on the existing destination pixel. Other indices use the
-selected distance overlay; a zero output leaves the destination intact.
-For translucent base monsters, fade count zero removes the fade flag,
-selecting type 52 for compact SHPs: table 1 selects an effect slot (high
-bit means literal index), table 2 maps slot and existing background to
-an output index. The latter mode is tested with synthetic tables only.
-Equipment uses different plot paths; do not apply type 37 to equipment
-indiscriminately. Level 22 and PC-98 are excluded.
+Источник: ScummVM `engines/kyra/engine/sprites_lol.cpp::drawItemOrMonster` и `engines/kyra/graphics/screen.cpp::drawShapePlotType37/52/5`. При обычной VGA-отрисовке базового изображения монстра вне уровня 22 компактные SHP выбирают тип отрисовки 37. После преобразования локальной палитры и перекраски индекс 255 применяет таблицу наложения 4 к существующему пикселю назначения. Остальные индексы используют выбранную таблицу наложения для расстояния; нулевой результат оставляет пиксель назначения неизменным. Для полупрозрачных базовых изображений монстров нулевой счётчик затухания снимает флаг затухания, выбирая тип 52 для компактных SHP: таблица 1 выбирает слот эффекта (старший бит означает прямой индекс), таблица 2 преобразует слот и существующий фон в выходной индекс. Последний режим проверен только на синтетических таблицах. Экипировка использует другие пути отрисовки; не следует без разбора применять к ней тип 37. Уровень 22 и PC-98 исключены.
 
-`monster_background_audit.py PROBE_ROOT EXTRACTED REFERENCES.zip LIGHTING.tsv REPORT.tsv`
-uses the rank-1 configurations from the 0.6.68 lighting search on the
-four ordinary-monster references. PROBE_ROOT must contain FLSPIDER,
-AVIANWRM and AMAZON (also used for amazonq) from `lol-monster-probe`.
-It compares base frames to exact silhouette matches in the first 16
-reference cells, using the same minimum-baseline-error frame selection
-as the lighting search. Two estimates are reported: an optimistic
-per-pixel choice among all 256 background indices, and a single shared
-background index for all matched frames. Ordinary pixels are fixed.
+`monster_background_audit.py PROBE_ROOT EXTRACTED REFERENCES.zip LIGHTING.tsv REPORT.tsv` использует конфигурации первого ранга из поиска освещения 0.6.68 на четырёх эталонах обычных монстров. PROBE_ROOT должен содержать FLSPIDER, AVIANWRM и AMAZON (также используется для amazonq), полученные из `lol-monster-probe`. Базовые кадры сравниваются с точными совпадениями силуэтов в первых 16 ячейках эталонов; выбор кадров по минимальной исходной ошибке такой же, как в поиске освещения. В отчёте две оценки: оптимистический попиксельный выбор из всех 256 индексов фона и один общий индекс фона для всех совпавших кадров. Обычные пиксели фиксированы.
 
-Observed on the supplied floppy resources and monsters-full.zip:
+Результаты на предоставленных ресурсах дискетной версии и monsters-full.zip:
 
-| Reference | Frames | Pixels | Index 255 | Baseline MAE | Uniform-background MAE |
+| Эталон | Кадры | Пиксели | Индекс 255 | Исходная MAE | MAE с единым фоном |
 |---|---:|---:|---:|---:|---:|
 | flspider | 16 | 25750 | 3915 | 45.988194 | 20.445670 |
 | avianwrm | 16 | 18149 | 3889 | 35.999339 | 0 |
 | amazon | 16 | 25286 | 1479 | 9.826465 | 0 |
 | amazonq | 8 | 12614 | 824 | 14.248084 | 3.273611 |
 
-Uniform background index 0 achieves the optimistic bound in all four
-cases. AVIANWRM and AMAZON match RGB exactly on these cells; FLSPIDER
-and AMAZONQ still have ordinary-colour differences. This suggests the
-reference atlases may represent rendering onto cleared index-0 buffers;
-it does not establish their actual provenance or reconstruct a scene.
-No mapped index-0 pixels occurred in this sample. Standalone PNG/WebP
-alpha and RGB export remain unchanged; no automatic palette override.
-Tests: `python3 tests/test_monster_background.py` (2048 synthetic plot
-checks) and the actual-reference audit above. Requires Pillow and NumPy.
+Единый индекс фона 0 достигает оптимистической границы во всех четырёх случаях. AVIANWRM и AMAZON точно совпадают по RGB на этих ячейках; у FLSPIDER и AMAZONQ остаются различия обычных цветов. Это позволяет предположить, что эталонные атласы могли быть отрисованы в буферы, очищенные индексом 0, но не устанавливает их реальное происхождение и не восстанавливает сцену. В этой выборке не встречалось преобразованных пикселей с индексом 0. Альфа-канал и RGB отдельного экспорта PNG/WebP не изменены; автоматического переопределения палитр нет. Тесты: `python3 tests/test_monster_background.py` (2048 синтетических проверок отрисовки) и описанная выше проверка по реальным эталонам. Требуются Pillow и NumPy.
 
-## 0.6.70: matrix padding and runtime variant numbering
+## 0.6.70 — заполнение матрицы и нумерация игровых вариантов
 
-ScummVM `engines/kyra/engine/sprites_lol.cpp` (`loadMonsterShapes`,
-`drawMonster`) builds eight remap tables from columns 1..8 of frame 16
-rendered to a cleared page with a 320-byte row stride. However,
-`d = m->flags & 7` selects the original palette for d=0 and table d-1
-(column d) for d=1..7. Column 8 is not selected by this path.
-Missing columns and rows contain zero; zero replacements preserve the
-original index. Only the first matching row, among the first 64, is used.
-No additional exported variant is required. Missing-column variants are
-identical to the base and remain omitted rather than duplicating images.
+ScummVM `engines/kyra/engine/sprites_lol.cpp` (`loadMonsterShapes`, `drawMonster`) строит восемь таблиц преобразования из столбцов 1..8 кадра 16, отрисованного на очищенную страницу с шагом строки 320 байт. Однако `d = m->flags & 7` выбирает исходную палитру при d=0 и таблицу d-1 (столбец d) при d=1..7. Столбец 8 этим путём не выбирается. Отсутствующие столбцы и строки заполнены нулями; нулевая замена сохраняет исходный индекс. Используется только первая совпадающая строка среди первых 64. Дополнительный экспортируемый вариант не нужен. Варианты с отсутствующими столбцами идентичны базовому и по-прежнему пропускаются, чтобы не дублировать изображения.
 
-`monster_recolor.hpp` computes a 256-entry lookup once per variant per
-frame rather than scanning the matrix for each opaque pixel.
-`tests/test_monster_recolor.cpp` covers duplicate rows, zero replacements,
-indices 0 and 255, absent columns, and the 64-row/7-variant limits.
+`monster_recolor.hpp` вычисляет таблицу преобразования из 256 элементов один раз для каждого варианта кадра вместо перебора матрицы для каждого непрозрачного пикселя. `tests/test_monster_recolor.cpp` проверяет повторяющиеся строки, нулевые замены, индексы 0 и 255, отсутствующие столбцы и ограничения в 64 строки и 7 вариантов.
 
-Run `python3 monster_matrix_audit.py PROBE_ROOT report.tsv` on directories
-created by `lol-monster-probe`. The diagnostic independently models zero
-padding with a 320-byte stride and compares the compact lookup for all
-256 indices and all local entries in frames 0..15. Column 8 is reported
-separately, not considered a runtime variant. Tested FLSPIDER (5x8),
-AVIANWRM (3x14), AMAZON (9x33): all 24 runtime tables match, including
-missing columns. The full floppy export (`--reference-palettes --unique`)
-produced 57 sets, reused 8, and had no failures. All output files matched
-the saved 0.6.66 export byte-for-byte (3903 PNG and 3903 WebP).
+Запустите `python3 monster_matrix_audit.py PROBE_ROOT report.tsv` на каталогах, созданных `lol-monster-probe`. Диагностическая утилита независимо моделирует заполнение нулями с шагом строки 320 байт и сравнивает компактную таблицу преобразования для всех 256 индексов и всех локальных элементов кадров 0..15. Столбец 8 отражается отдельно и не считается игровым вариантом. Проверены FLSPIDER (5×8), AVIANWRM (3×14), AMAZON (9×33): все 24 игровые таблицы совпадают, включая отсутствующие столбцы. Полный экспорт дискетной версии (`--reference-palettes --unique`) создал 57 наборов, повторно использовал 8, без ошибок. Все выходные файлы побайтно совпали с сохранённым экспортом 0.6.66 (3903 PNG и 3903 WebP).
 
-Tests: `make lol-shapes lol-monsters lol-monster-probe`,
-`g++ -std=c++17 -O2 tests/test_monster_recolor.cpp -o /tmp/test-recolor`,
-`/tmp/test-recolor`, `python3 tests/test_shape_alpha.py`.
+Тесты: `make lol-shapes lol-monsters lol-monster-probe`, `g++ -std=c++17 -O2 tests/test_monster_recolor.cpp -o /tmp/test-recolor`, `/tmp/test-recolor`, `python3 tests/test_shape_alpha.py`.
 
-This confirms matrix semantics, not exact scene rendering or the reference
-atlases' RGB correctness. ScummVM `screen.cpp::drawShapePlotType37` maps
-colour 255 through a background fading table before checking whether the
-result is nonzero. Raw standalone sprites deliberately retain explicit
-indices 0 and 255 to preserve reference-atlas silhouettes; a future
-scene-aware renderer must model those effects separately.
+Это подтверждает семантику матрицы, но не точность отрисовки сцены или корректность RGB эталонных атласов. ScummVM `screen.cpp::drawShapePlotType37` преобразует цвет 255 через таблицу затемнения фона до проверки ненулевого результата. Отдельные исходные спрайты намеренно сохраняют явно заданные индексы 0 и 255 для сохранения силуэтов эталонных атласов; будущий механизм отрисовки с учётом сцены должен моделировать эти эффекты отдельно.
 
-## 0.6.69: local palette equivalence audit
+## 0.6.69 — проверка эквивалентности локальной палитры
 
-`lol-monster-probe` now exports `diagnostic/local-N.bin` with the original local palette. Run `python3 monster_frame_palette_audit.py PROBE_ROOT report.tsv` after probing FLSPIDER, AVIANWRM and AMAZON into corresponding subdirectories. The audit compares first-match replacement of local entries against the equivalent global lookup for available nonzero matrix columns, retaining the original on zero replacement. This is not a full ScummVM renderer test: absent matrix columns, screen effects and variant numbering are not validated. Production rendering is unchanged.
+`lol-monster-probe` теперь экспортирует `diagnostic/local-N.bin` с исходной локальной палитрой. Выполните `python3 monster_frame_palette_audit.py PROBE_ROOT report.tsv` после создания диагностических выгрузок FLSPIDER, AVIANWRM и AMAZON в соответствующих подкаталогах. Сравнивается замена локальных элементов по первому совпадению с эквивалентной глобальной таблицей преобразования для доступных ненулевых столбцов матрицы; при нулевой замене сохраняется исходный индекс. Это не полная проверка отрисовки ScummVM: отсутствующие столбцы матрицы, экранные эффекты и нумерация вариантов не проверяются. Рабочая отрисовка не изменена.
 
-## 0.6.68: native level lighting search (diagnostic)
+## 0.6.68 — поиск параметров освещения исходных уровней (диагностика)
 
-`python3 monster_lighting_search.py PROBE_ROOT EXTRACTED REFERENCES.zip report.tsv`
-uses the same exact-mask base-frame matching and pre-remap indices as 0.6.67.
-It searches the native levels 8/9, 15 and 18, eight distance overlays, eight
-nominal display brightness settings (no lamp modifier), existing remap variants
-and three VGA expansion rules. Based on ScummVM scene_lol.cpp, sprites_lol.cpp,
-screen_v2.cpp and lol.cpp: distance overlay maps only indices 0..127; level 7
-is identity; display brightness scales the first 128 palette entries separately.
-The replicate rule is `(v << 2) | (v & 3)` as in Screen_LoL::copyColor.
-Special display colors 192..195, background-dependent index 255, lamp modifiers,
-and exact per-frame local palette remapping are not modeled. This is a color
-comparison on fixed silhouettes, not a complete scene renderer. No production
-changes. All four best matches use distance overlay 7; lighting alone does not
-resolve the remaining discrepancies. Native-level palette candidates only.
+`python3 monster_lighting_search.py PROBE_ROOT EXTRACTED REFERENCES.zip report.tsv` использует то же сопоставление базовых кадров по точным маскам и индексы до преобразования, что и 0.6.67. Перебираются исходные уровни 8/9, 15 и 18, восемь таблиц наложения для расстояния, восемь номинальных настроек яркости экрана (без модификатора фонаря), существующие варианты перекраски и три правила расширения VGA. На основе ScummVM scene_lol.cpp, sprites_lol.cpp, screen_v2.cpp и lol.cpp: таблица наложения для расстояния преобразует только индексы 0..127; уровень 7 не меняет их; яркость экрана отдельно масштабирует первые 128 элементов палитры. Правило повторения битов — `(v << 2) | (v & 3)`, как в Screen_LoL::copyColor. Специальные цвета экрана 192..195, зависящий от фона индекс 255, модификаторы фонаря и точное покадровое преобразование локальной палитры не моделируются. Это сравнение цветов на фиксированных силуэтах, а не полная отрисовка сцены. Рабочий код не изменён. Все четыре лучших совпадения используют таблицу наложения 7; одного освещения недостаточно для устранения оставшихся различий. Используются только палитры исходных уровней.
 
-## 0.6.67: palette and remap search
-`lol-monster-probe` now writes diagnostic matrix.bin and matrix-size.txt for frame 16. Production rendering is unchanged. Generate separate probe directories named FLSPIDER, AVIANWRM, AMAZON, then run:
+## 0.6.67 — поиск палитры и перекраски
+
+`lol-monster-probe` теперь записывает диагностические matrix.bin и matrix-size.txt для кадра 16. Рабочая отрисовка не изменена. Создайте отдельные каталоги диагностических выгрузок с именами FLSPIDER, AVIANWRM, AMAZON, затем выполните:
 
 ```
 python3 monster_rgb_palette_search.py PROBE EXTRACTED monsters-full.zip report.tsv
 ```
 
-Ranks distinct 768-byte VGA PAL/COL palettes, both RGB scaling rules and available remap columns, on exact silhouette matches of base frames only. Scores are pixel-weighted RGB MAE; each reference cell chooses the lowest-error matching frame. Candidate palettes are not proof of in-game palette selection. AMAZONQ has only eight matching cells; equipment and runtime lighting are not searched.
+Утилита ранжирует различные 768-байтовые палитры VGA PAL/COL, оба правила масштабирования RGB и доступные столбцы перекраски, используя только точные совпадения силуэтов базовых кадров. Оценка — взвешенная по пикселям средняя абсолютная ошибка RGB; для каждой эталонной ячейки выбирается совпадающий кадр с наименьшей ошибкой. Палитры-кандидаты не доказывают использование соответствующей палитры в игре. Для AMAZONQ совпадают только восемь ячеек; экипировка и игровое освещение не перебираются.
 
-## 0.6.66: RGB reference audit
+## 0.6.66 — сверка RGB с эталонами
 
-Run `python3 monster_rgb_audit.py monsters monsters-full.zip rgb.tsv` (Pillow, NumPy).
-The audit compares the first 16 reference cells against base frames and single equipment layers, requiring identical binary silhouettes. Frame 16 is excluded. Ties are resolved by minimum RGB mean absolute error, then exact RGB coverage. On the tested floppy export: 788 matches, 46 exact RGB matches. Reference palettes are not assumed authoritative. No production decoder changes.
+Выполните `python3 monster_rgb_audit.py monsters monsters-full.zip rgb.tsv` (Pillow, NumPy). Сравниваются первые 16 эталонных ячеек с базовыми кадрами и отдельными слоями экипировки при условии совпадения бинарных силуэтов. Кадр 16 исключён. При равенстве выбирается минимальная средняя абсолютная ошибка RGB, затем максимальное точное совпадение RGB. В проверенном экспорте дискетной версии: 788 совпадений, из них 46 точных по RGB. Эталонные палитры не считаются заведомо правильными. Рабочий декодер не изменён.
 
-## 0.6.65: preserve explicitly drawn SHP pixels (palette indices 0 and 255)
+## 0.6.65 — сохранение явно нарисованных пикселей SHP (индексы палитры 0 и 255)
 
-The SHP line-data format distinguishes transparent RLE skips (`0, count`) from explicit pixel values. In monster rendering, colour remapping may turn an explicit pixel into palette index 0 or 255; those pixels must remain opaque. Fixed `shapes.cpp` for both base monster frames and colour variants; special FX alpha remains supported. The non-variant `lol-shapes` renderer was already correct.
+Формат строчных данных SHP различает прозрачные пропуски RLE (`0, count`) и явные значения пикселей. При отрисовке монстров перекраска может преобразовать явно заданный пиксель в индекс палитры 0 или 255; такие пиксели должны оставаться непрозрачными. Исправлен `shapes.cpp` для базовых кадров монстров и цветовых вариантов; поддержка специального альфа-канала FX сохранена. Отрисовка в `lol-shapes` без вариантов уже была правильной.
 
-Rebuilt on the original English floppy game (15 PAK, 1213 entries); all 55 unique monster sets exported (10 reused, 0 failures). Among 3,679 PNG animation/variant files, 2,603 alpha masks changed, restoring 436,727 pixels (including experimental colour variants). For MOLDER, frame 0..15 combined with the corresponding `17+i` layer now exactly match 25,988 reference opaque pixels (16/16 perfect masks, previously 881 missing). In the broader reference-grid comparison, 755 of 1,363 cell comparisons improve, five worsen slightly **only on reference cell 16**, which is the special remap table, not a monster pose; 603 are unchanged. This is a silhouette-only test, not a colour or runtime-compositing verification.
+Выполнена повторная сборка и проверка на оригинальной английской дискетной игре (15 PAK, 1213 записей); экспортированы все 55 уникальных наборов монстров (10 повторных использований, 0 ошибок). Из 3679 PNG анимаций и вариантов изменились 2603 альфа-маски, восстановлено 436 727 пикселей (включая экспериментальные цветовые варианты). У MOLDER кадры 0..15 в сочетании с соответствующим слоем `17+i` теперь точно совпадают по 25 988 непрозрачным пикселям эталона (16/16 точных масок, ранее отсутствовал 881 пиксель). При более широкой сверке сеток эталонов 755 из 1363 сравнений ячеек улучшились, пять немного ухудшились **только в эталонной ячейке 16**, которая содержит специальную таблицу перекраски, а не позу монстра; 603 не изменились. Проверяются только силуэты, а не цвет или игровая композиция.
 
-Run `python3 tests/test_shape_alpha.py` after `make lol-shapes` for synthetic mapped-palette and FX-alpha regressions. Detailed rationale and caveats: `docs/SHAPE_ALPHA_0.6.65.md`.
+После `make lol-shapes` запустите `python3 tests/test_shape_alpha.py` для синтетических тестов преобразования палитры и альфа-канала FX. Подробное обоснование и ограничения: `docs/SHAPE_ALPHA_0.6.65.md`.
 
-## 0.6.64: raw SHP mask audit
+## 0.6.64 — проверка исходной маски SHP
 
-Build `make lol-monster-probe`, then run `./lol-monster-probe extracted/CHAPTER5/MOLDER.SHP extracted/level-palettes/LEVEL17.PAL probe` and `python3 monster_raw_mask_match.py probe monsters-full.zip report.tsv`. For the first 16 reference cells, the union of base and slot 1 raw masks matches all 25,988 reference pixels exactly. The existing filtered masks omit 881 pixels, all with mapped index 255, and none with index 0. This establishes the source of the MOLDER silhouette discrepancy, not RGB equivalence or a global transparency rule. Production decoding is unchanged pending comparison against other monsters and engine semantics.
+Соберите `make lol-monster-probe`, затем выполните `./lol-monster-probe extracted/CHAPTER5/MOLDER.SHP extracted/level-palettes/LEVEL17.PAL probe` и `python3 monster_raw_mask_match.py probe monsters-full.zip report.tsv`. Для первых 16 эталонных ячеек объединение исходных масок базового изображения и слота 1 точно совпадает по всем 25 988 пикселям эталона. Существующие отфильтрованные маски пропускают 881 пиксель, все с преобразованным индексом 255, ни одного с индексом 0. Установлена причина различия силуэта MOLDER, но не эквивалентность RGB или общее правило прозрачности. Рабочее декодирование не изменено до сравнения с другими монстрами и семантикой движка.
 
-## 0.6.63: cross-frame decoration audit
+## 0.6.63 — проверка дополнительных слоёв из разных кадров
 
-`python3 monster_cross_match.py monsters monsters-full.zip report.tsv` tests every exported MOLDER decoration frame as an additional unshifted layer over the same-index base and slot 1. No improvement in the first 16 cells; 881 missing pixels remain. Other SHP resources and shifted combinations are not tested.
+`python3 monster_cross_match.py monsters monsters-full.zip report.tsv` проверяет каждый экспортированный дополнительный кадр MOLDER в качестве слоя без смещения поверх базового изображения и слота 1 с соответствующим индексом. Улучшений в первых 16 ячейках нет; по-прежнему отсутствует 881 пиксель. Другие SHP и комбинации со смещением не проверялись.
 
-## 0.6.62: MOLDER alpha-mask audit
+## 0.6.62 — проверка альфа-маски MOLDER
 
-Run `python3 monster_mask_match.py monsters monsters-full.zip masks.tsv` (Pillow and NumPy). Tests all subsets of available same-frame decoration layers for the first 16 reference cells. All best masks are subsets of the reference, with no extra opaque pixels; reference alpha is binary. No production decoder changes. Cross-resource layers and frame mapping remain unresolved.
+Выполните `python3 monster_mask_match.py monsters monsters-full.zip masks.tsv` (Pillow и NumPy). Проверяются все подмножества доступных дополнительных слоёв с тем же индексом кадра для первых 16 эталонных ячеек. Все лучшие маски являются подмножествами эталона, без лишних непрозрачных пикселей; альфа-канал эталона бинарный. Рабочий декодер не изменён. Слои из других ресурсов и соответствие кадров остаются нерешёнными.
 
-## 0.6.61: MOLDER translation audit
+## 0.6.61 — проверка смещений MOLDER
 
-Run `python3 monster_offset_match.py monsters monsters-full.zip offsets.tsv` (Pillow and NumPy required). The diagnostic compares the first 16 MOLDER reference cells against same-frame base and individual decoration layers, testing translations of up to four pixels per axis. No improvement from translation was found. No changes to the production renderer.
+Выполните `python3 monster_offset_match.py monsters monsters-full.zip offsets.tsv` (требуются Pillow и NumPy). Диагностическая утилита сравнивает первые 16 эталонных ячеек MOLDER с базовым изображением и отдельными дополнительными слоями соответствующих кадров, перебирая смещения до четырёх пикселей по каждой оси. Улучшений от смещения не найдено. Рабочая отрисовка не изменена.
 
-## 0.6.60 equipment reference search
+## 0.6.60 — поиск экипировки по эталонам
 
-Run `python3 monster_layer_match.py combined monsters-full.zip match.tsv` to compare the first 16 reference cells against every available base animation frame and permutations of same-frame equipment layers 1..4. Rank by binary alpha IoU, then overlapping RGB mean absolute error and fewer layers. This is diagnostic only: reference order and palette may differ; no cross-resource layers or game-validity inference. Tested on retained 0.6.56 combined export: 80 cells, 31 improved silhouettes, 17 at IoU >= 0.99. SWAMPCITW matches layer 1 in all 16 cells; MOLDER improves in 15 cells but remains unresolved. No decoder changes.
+Выполните `python3 monster_layer_match.py combined monsters-full.zip match.tsv` для сравнения первых 16 эталонных ячеек со всеми доступными базовыми кадрами анимации и перестановками слоёв экипировки 1..4 соответствующего кадра. Ранжирование по IoU бинарных альфа-масок, затем по средней абсолютной ошибке RGB в области пересечения и меньшему числу слоёв. Только диагностика: порядок и палитра эталона могут отличаться; слои из других ресурсов и допустимость сочетаний в игре не исследуются. Проверено на сохранённом объединённом экспорте 0.6.56: 80 ячеек, 31 улучшенный силуэт, 17 с IoU >= 0.99. SWAMPCITW совпадает со слоем 1 во всех 16 ячейках; MOLDER улучшен в 15 ячейках, но остаётся нерешённым. Декодер не изменён.
 
-## 0.6.59 reference grid audit
+## 0.6.59 — проверка сетки эталонов
 
-`python3 monster_reference_grid.py combined monsters-full.zip grid.tsv` compares nonempty reference cells with all raw exported frame silhouettes using binary alpha intersection-over-union. Grid dimensions are inferred from exported frame dimensions; only divisible sheets are accepted. This is a diagnostic, not a colour or equipment equivalence test. Reference cells may contain composed sprites or reordered layers. No decoding changes.
+`python3 monster_reference_grid.py combined monsters-full.zip grid.tsv` сравнивает непустые ячейки эталонов со всеми силуэтами исходных экспортированных кадров по отношению пересечения к объединению бинарных альфа-масок (IoU). Размеры сетки выводятся из размеров экспортированных кадров; принимаются только атласы, делящиеся без остатка. Это диагностика, а не проверка эквивалентности цвета или экипировки. Эталонные ячейки могут содержать составные спрайты или слои в другом порядке. Декодирование не изменено.
 
-## Reference sheet audit (0.6.58)
+## 0.6.58 — проверка эталонных атласов
 
-Run `python3 monster_reference_audit.py combined monsters-full.zip audit` to create side-by-side candidate sheets and a TSV. Reference aliases are provisional; matching names do not prove visual identity. No decoding changes.
+Выполните `python3 monster_reference_audit.py combined monsters-full.zip audit` для создания сравнительных атласов кандидатов и TSV. Псевдонимы эталонов предварительные; совпадение имён не доказывает визуальную идентичность. Декодирование не изменено.
 
-## 0.6.57 equipment bounds audit
-Reject equipment slots outside 1..4 in the isolated SHP compositor. Explicitly audit MOLDER dynamic candidates 1+6 and 2+6; see molder-equipment-analysis.md. No palette changes.
+## 0.6.57 — проверка допустимых слотов экипировки
 
-## 0.6.56 combined FX and equipment preview
+В отдельном компоновщике SHP отклоняются слоты экипировки вне диапазона 1..4. Явно проверяются динамические кандидаты MOLDER 1+6 и 2+6; см. molder-equipment-analysis.md. Палитры не изменены.
 
-FX flag analysis now accepts multiple candidate links when every candidate call agrees on the FX bit. Verified against the retained Floppy catalog; fresh EMC disassembly not rerun. Combined the 0.6.55 export with equipment, including experimental MOLDER candidates: 15 compositions, 80 catalog rows, 65 visually unique sets. Missing layers remain excluded; MOLDER slot 6 remains unresolved. RGBA compositing approximates VGA blending.
+## 0.6.56 — объединённый предпросмотр FX и экипировки
 
-## 0.6.55 EMC-derived FX flags
+Анализ флага FX теперь допускает несколько возможных связей, если все вызовы-кандидаты имеют одинаковое значение бита FX. Проверено по сохранённому каталогу дискетной версии; новое дизассемблирование EMC не выполнялось. Объединены экспорт 0.6.55 и экипировка, включая экспериментальные кандидаты MOLDER: 15 композиций, 80 строк каталога, 65 визуально уникальных наборов. Недостающие слои по-прежнему исключаются; слот 6 MOLDER остаётся нерешённым. Композиция RGBA приблизительно воспроизводит смешивание VGA.
 
-Generate the flag table from the disassembly of the same edition being exported:
+## 0.6.55 — флаги FX из EMC
+
+Создайте таблицу флагов из дизассемблированных скриптов той же редакции, которая экспортируется:
 
 ```sh
 python3 monster_fx_flags.py emc fx.tsv
 ./lol-monsters --fx-alpha --fx-flags fx.tsv --reference-palettes --unique extracted monsters emc
 ```
 
-Only unambiguous flow-single flag evidence enables FX. Unknown or conflicting flags are reported and use ordinary rendering. The flag table must correspond to the input resources; the exporter does not authenticate edition identity. The RGBA approximation is unchanged. Floppy regression: 57 exports, 8 reused, zero failures.
+FX включается только при однозначном подтверждении флага со статусом flow-single. Неизвестные или противоречивые флаги отмечаются в отчёте и используют обычную отрисовку. Таблица флагов должна соответствовать входным ресурсам; экспортёр не проверяет подлинность редакции. Приближение RGBA не изменено. Проверка отсутствия регрессий дискетной версии: 57 экспортов, 8 повторных использований, ноль ошибок.
 
-## 0.6.54 experimental C++ FX alpha
+## 0.6.54 — экспериментальный альфа-канал FX на C++
 
-`lol-monsters --fx-alpha --reference-palettes --unique EXTRACTED OUTPUT EMC_ANALYSIS` enables approximate RGBA transparency for the five known floppy level/resource pairs (WRAITH, APARITIN, TCABAL). FX indices are read from FXPAL.SHP and colors from FXPAL.COL. Alpha 80 is applied after variant remapping; other pixels use the level palette. The pairs are explicitly listed in code, not dynamically resolved from EMC flags yet. Exact VGA background-dependent blending is not reproduced. Default behavior is unchanged.
+`lol-monsters --fx-alpha --reference-palettes --unique EXTRACTED OUTPUT EMC_ANALYSIS` включает приблизительную прозрачность RGBA для пяти известных пар «уровень/ресурс» дискетной версии (WRAITH, APARITIN, TCABAL). Индексы FX читаются из FXPAL.SHP, цвета — из FXPAL.COL. Alpha 80 применяется после перекраски варианта; остальные пиксели используют палитру уровня. Пары явно перечислены в коде, динамическое определение по флагам EMC пока не реализовано. Точное смешивание VGA, зависящее от фона, не воспроизводится. Поведение по умолчанию не изменено.
 
-## 0.6.53 experimental FX coverage
+## 0.6.53 — расширение экспериментальной проверки FX
 
-Tested 80 base frames across WRAITH and APARITIN levels 19/21 and TCABAL level 27. Pass the probe output diagnostic/ subdirectory to monster_fx_preview.py. Main exporter, variants and equipment unchanged.
+Проверены 80 базовых кадров WRAITH и APARITIN на уровнях 19/21 и TCABAL на уровне 27. Передайте подкаталог diagnostic/ диагностической выгрузки в monster_fx_preview.py. Основной экспортёр, варианты и экипировка не изменены.
 
 ## 0.6.52
-Floppy EMC catalog confirms property bit 0x0800 for WRAITH and APARITIN on levels 19/21 and TCABAL on level 27. ScummVM VGA effect tables mix 20/64 FXPAL.COL and 44/64 destination, then quantize to screen palette. Experimental `monster_fx_preview.py DIAGNOSTIC LEVEL.PAL FXPAL.COL fx-indices.bin OUTPUT` exports the first 16 diagnostic frames with alpha 80 for FX indices. It does not implement variant remapping, brightness, equipment or exact destination quantization. Tested on WRAITH level 19 only. Main exporter unchanged.
+
+Каталог EMC дискетной версии подтверждает бит свойства 0x0800 для WRAITH и APARITIN на уровнях 19/21 и TCABAL на уровне 27. Таблицы эффектов VGA ScummVM смешивают 20/64 FXPAL.COL и 44/64 цвета назначения, затем квантуют результат по экранной палитре. Экспериментальный `monster_fx_preview.py DIAGNOSTIC LEVEL.PAL FXPAL.COL fx-indices.bin OUTPUT` экспортирует первые 16 диагностических кадров с alpha 80 для индексов FX. Перекраска вариантов, яркость, экипировка и точное квантование цвета назначения не реализованы. Проверено только на WRAITH уровня 19. Основной экспортёр не изменён.
 
 ## 0.6.51
-Experimental `monster_compose.py --molder-candidates` exports dynamic LEVEL17 MOLDER candidates 1+3 and 2+3. Slot 6 remains unresolved. Missing equipment frames now reject the composition rather than silently omitting layers.
 
-## 0.6.50-preview: combined export verification
+Экспериментальный `monster_compose.py --molder-candidates` экспортирует динамические кандидаты MOLDER уровня LEVEL17: 1+3 и 2+3. Слот 6 остаётся нерешённым. При отсутствии кадров экипировки композиция теперь отклоняется, а не создаётся с молчаливым пропуском слоёв.
 
-Verified `monster_export.py --unique visual` with both `--frames all` and
-`--frames sheet` on the combined 0.6.45 Floppy export (base and equipment).
-226 input sets, 188 retained sets, 38 aliases, 3008 individual WebP frames,
-188 sheets. Alias tables agree between modes. All individual WebP frames
-match source PNG dimensions, alpha and visible RGBA pixels. RGB beneath
-fully transparent pixels is not significant. No palette or equipment
-selection changes in this verification release.
+## 0.6.50-preview — проверка объединённого экспорта
 
-## 0.6.49: final WebP export deduplication
+Проверен `monster_export.py --unique visual` в режимах `--frames all` и `--frames sheet` на объединённом экспорте дискетной версии 0.6.45 (базовые изображения и экипировка). 226 входных наборов, 188 сохранённых наборов, 38 псевдонимов, 3008 отдельных кадров WebP, 188 атласов. Таблицы псевдонимов совпадают между режимами. Все отдельные кадры WebP совпадают с исходными PNG по размерам, альфа-каналу и видимым пикселям RGBA. RGB полностью прозрачных пикселей несущественен. В этой проверочной версии выбор палитр и экипировки не изменён.
 
-`monster_export.py --unique visual` (default) merges identical decoded sets within the same SHP identity, including variants as individual export jobs. `--unique species` keeps one representative per resource (unless explicit frame choices differ); `--unique none` keeps all export jobs. `monster-aliases.tsv` maps original directories to exported directories. Explicit frame choices are preserved as separate deduplication keys. Source frames are never deleted. Applies to best, all and sheet modes.
+## 0.6.49 — окончательная дедупликация экспорта WebP
 
-## Atlas uniqueness (0.6.48)
-`monster_atlas.py --unique visual` (default) merges identical decoded frame sets of the same resource, including variants. `--unique species` keeps the first catalog representative per resource; `--unique none` displays every catalog reference. Reports include all represented levels. Run on composed exports to compare equipment as well. No source images are deleted.
+`monster_export.py --unique visual` (по умолчанию) объединяет идентичные декодированные наборы одного ресурса SHP, включая варианты как отдельные задания экспорта. `--unique species` сохраняет одного представителя каждого ресурса (если явно заданный выбор кадров не различается); `--unique none` сохраняет все задания экспорта. `monster-aliases.tsv` связывает исходные каталоги с экспортированными. Явно выбранные кадры сохраняются как отдельные ключи дедупликации. Исходные кадры никогда не удаляются. Применяется к режимам best, all и sheet.
 
-## 0.6.47 preview
+## 0.6.48 — уникальность наборов в атласе
 
-Reference palette mode now uses FXPAL.COL for APARITIN on LEVEL21 as well as LEVEL19. Floppy export: 57 sets, 8 reused, no failures. Compared 4511 PNG frame references against 0.6.44; only 16 LEVEL21 APARITIN frames changed, alpha and dimensions unchanged. See molder-equipment-analysis.md for unresolved dynamic equipment arguments. WRAITH remains unchanged.
+`monster_atlas.py --unique visual` (по умолчанию) объединяет идентичные декодированные наборы кадров одного ресурса, включая варианты. `--unique species` сохраняет первого представителя ресурса в каталоге; `--unique none` отображает все ссылки каталога. Отчёты включают все представленные уровни. Для сравнения экипировки запускайте на результатах композиции. Исходные изображения не удаляются.
 
-## 0.6.46 preview: combined RGBA audit
+## 0.6.47 — предварительная версия
 
-`python3 monster_dedup.py combined audit.tsv` compares decoded PNG frames,
-normalizing RGB under fully transparent pixels. Nested equipment sets are
-excluded from their parent signature and audited independently. Different SHP
-resource names are not merged. This is a non-destructive audit only.
+В режиме эталонных палитр FXPAL.COL теперь используется для APARITIN на LEVEL21, а не только на LEVEL19. Экспорт дискетной версии: 57 наборов, 8 повторных использований, без ошибок. С 0.6.44 сравнено 4511 ссылок на PNG-кадры; изменились только 16 кадров APARITIN уровня LEVEL21, альфа-канал и размеры сохранены. Нерешённые динамические аргументы экипировки описаны в molder-equipment-analysis.md. WRAITH не изменён.
 
-## 0.6.45: combined provisional palette and equipment export
-Run `monster_compose.py monsters monster-equipment-floppy.tsv monster-catalog-floppy.tsv combined --include-base` after decoding with `--reference-palettes`. The combined catalog preserves original sets and variants and adds provisional equipment compositions with their source palette labels. Use `monster_export.py combined selected --frames best` (or all/sheet). Unknown equipment variants remain explicitly provisional. No new palette rules in this release.
+## 0.6.46 — предварительная версия: проверка объединённых наборов RGBA
 
-## 0.6.44: experimental reference palettes
+`python3 monster_dedup.py combined audit.tsv` сравнивает декодированные PNG-кадры, нормализуя RGB полностью прозрачных пикселей. Вложенные наборы экипировки исключаются из сигнатуры родительского набора и проверяются отдельно. Ресурсы с разными именами SHP не объединяются. Только проверка без изменения данных.
+
+## 0.6.45 — объединённый экспорт предварительных палитр и экипировки
+
+Выполните `monster_compose.py monsters monster-equipment-floppy.tsv monster-catalog-floppy.tsv combined --include-base` после декодирования с `--reference-palettes`. Объединённый каталог сохраняет исходные наборы и варианты и добавляет предварительные композиции экипировки с указанием исходных палитр. Используйте `monster_export.py combined selected --frames best` (или all/sheet). Неизвестные варианты экипировки явно помечены как предварительные. Новых правил палитр в этой версии нет.
+
+## 0.6.44 — экспериментальные эталонные палитры
 
 `./lol-monsters --reference-palettes --unique extracted monsters emc`
 
-With neutral lighting, this opt-in mode uses LEVEL12.PAL for TREZ on levels 12/16 and FXPAL.COL for APARITIN on level 19 and TCABAL on level 27. These candidates are based on reference-image comparison, not proven runtime palette selection. VGA channels are multiplied by four for these overrides only. WRAITH and all other resources retain the previous rendering. Without the flag the original behaviour is unchanged. The flag has no effect with non-neutral lighting. Equipment composition remains a separate step.
+При нейтральном освещении этот опциональный режим использует LEVEL12.PAL для TREZ на уровнях 12/16 и FXPAL.COL для APARITIN на уровне 19 и TCABAL на уровне 27. Эти кандидаты основаны на сравнении эталонных изображений, а не на доказанном выборе игровых палитр. Компоненты VGA умножаются на четыре только для этих переопределений. WRAITH и все прочие ресурсы сохраняют прежнюю отрисовку. Без флага исходное поведение не меняется. Флаг не действует при ненейтральном освещении. Композиция экипировки остаётся отдельным этапом.
 
-## 0.6.43: experimental palette previews
+## 0.6.43 — экспериментальный предпросмотр палитр
 
-Run `python3 monster_palette_preview.py PROBE EXTRACTED monsters-full.zip OUTPUT` using the diagnostic directories from lol-monster-probe. Generates 16 lossless WebP frames per target, preserving the original alpha mask, plus comparison.png and audit.tsv. Candidate palettes are diagnostic overrides only; the normal decoder is unchanged. WRAITH remains unresolved. Reference sheets are not used to recolor pixels.
+Выполните `python3 monster_palette_preview.py PROBE EXTRACTED monsters-full.zip OUTPUT`, используя диагностические каталоги lol-monster-probe. Для каждого целевого ресурса создаются 16 кадров WebP без потерь с сохранением исходной альфа-маски, а также comparison.png и audit.tsv. Палитры-кандидаты — только диагностические переопределения; обычный декодер не изменён. WRAITH остаётся нерешённым. Эталонные атласы не используются для перекраски пикселей.
 
-## 0.6.42: reference palette audit
-`python3 monster_palette_match.py PROBE_DIR EXTRACTED_DIR monsters-full.zip report.tsv` ranks original 768-byte VGA PAL/COL files by exact RGB coverage of visible reference-sheet colors, testing both VGA scaling conventions. This is a diagnostic, not a palette override; reference sheets may include unrelated layers and backgrounds. No decoder changes.
+## 0.6.42 — проверка эталонных палитр
 
-## 0.6.41 preview
-Equipment composition uses the common top-left origin, matching ScummVM's
-`drawItemOrMonster` / `drawDoorOrMonsterEquipment` at native scale. The
-320 existing composition frames were unchanged (equal canvas sizes).
-Unknown equipment/variants and special blending remain unresolved.
+`python3 monster_palette_match.py PROBE_DIR EXTRACTED_DIR monsters-full.zip report.tsv` ранжирует исходные 768-байтовые VGA-файлы PAL/COL по точному покрытию RGB видимых цветов эталонного атласа, проверяя оба варианта масштабирования VGA. Это диагностика, а не переопределение палитры; эталонные атласы могут включать посторонние слои и фоны. Декодер не изменён.
 
-## 0.6.40 experimental equipment composition
+## 0.6.41 — предварительная версия
+
+При композиции экипировки используется общее начало координат в левом верхнем углу, соответствующее ScummVM `drawItemOrMonster` / `drawDoorOrMonsterEquipment` при исходном масштабе. 320 существующих кадров композиции не изменились (холсты одинакового размера). Неизвестные экипировка, варианты и специальное смешивание остаются нерешёнными.
+
+## 0.6.40 — экспериментальная композиция экипировки
 
 `python3 monster_compose.py monsters monster-equipment-floppy.tsv monster-catalog-floppy.tsv equipped`
 
-Uses level/type links with a single static candidate and ordered equipment slots. Unknown variants use base graphics and are labeled. Centered alpha composition is provisional, not a full engine renderer; missing layers are skipped. Output contains only equipment candidates and can be passed to monster_export.py. Original export remains unchanged.
+Используются связи уровня и типа с одним статическим кандидатом и упорядоченные слоты экипировки. Неизвестные варианты используют базовую графику и помечаются соответствующим образом. Центрированная альфа-композиция предварительная, а не полноценная отрисовка движка; отсутствующие слои пропускаются. Результат содержит только кандидатов экипировки и может быть передан в monster_export.py. Исходный экспорт не изменён.
 
-## 0.6.39: equipment call audit
+## 0.6.39 — проверка вызовов с экипировкой
 
-`python3 monster_equipment.py emc.txt equipment.tsv` recovers initMonster arguments 7–10. Blank means unknown, not zero. A known sequence ends at the first explicit zero, or after four valid slots; monster type must also be known. This is a static call audit, not a runtime spawn simulation. ScummVM sprites_lol.cpp draws the selected equipment in argument order, using SHP index `17 + 16*(slot-1) + frame`. No automatic compositing is enabled by this audit; palette and alignment still require verification.
+`python3 monster_equipment.py emc.txt equipment.tsv` восстанавливает аргументы 7–10 initMonster. Пустое поле означает неизвестное значение, а не ноль. Известная последовательность заканчивается первым явным нулём или после четырёх допустимых слотов; тип монстра также должен быть известен. Это статическая проверка вызовов, а не моделирование появления монстров в игре. ScummVM sprites_lol.cpp отрисовывает выбранную экипировку в порядке аргументов, используя индекс SHP `17 + 16*(slot-1) + frame`. Автоматическая композиция этой проверкой не включается; палитра и выравнивание ещё требуют проверки.
 
-## 0.6.38: equipment preview
-`python3 monster_layers.py monsters/LEVEL11/SWAMPCIT equipped --equipment 1`
-composites explicitly selected decoration slots using frame index 17 + 16*(slot-1) + frame, as in ScummVM loadMonsterShapes/drawMonster. Only equal-size canvases are supported. This is a neutral RGBA preview, not automatic EMC equipment selection or a full game renderer. Existing exports are untouched.
+## 0.6.38 — предпросмотр экипировки
 
-## 0.6.37 diagnostic preview
-`make lol-monster-probe` builds a diagnostic decoder. Run `./lol-monster-probe INPUT.SHP LEVEL.PAL OUTPUT`, then `python3 monster_probe_report.py PROBE_ROOT REPORT_DIR` (expects LEVEL/MONSTER subdirectories). Red mask pixels are mapped index 255, green mapped index 0, blue other drawn pixels. Binary indices are after the local palette map; the mask distinguishes skipped RLE pixels. Raw mapped previews deliberately display special indices as opaque, not as authentic game rendering. Normal exports remain unchanged.
+`python3 monster_layers.py monsters/LEVEL11/SWAMPCIT equipped --equipment 1` объединяет явно выбранные дополнительные слоты с использованием индекса кадра 17 + 16*(slot-1) + frame, как в ScummVM loadMonsterShapes/drawMonster. Поддерживаются только холсты одинакового размера. Это нейтральный предпросмотр RGBA, а не автоматический выбор экипировки по EMC или полноценная игровая отрисовка. Существующий экспорт не затронут.
 
-## Neutral rendering and visibility audit (0.6.36)
-Monster-only rendering now treats mapped index 0 as transparent, consistent with the nonzero write guard in ScummVM drawShapePlotType37. Index 255 remains an approximate transparent background operation. Default light 7 remains unchanged. Variant column numbering was checked: variant 1 already uses matrix column 1, so no offset change is needed. Compare experimental lighting against neutral output with `python3 monster_visibility.py neutral light4 visibility.tsv`. Dark pixels are visible pixels with all RGB channels <=24; this is a diagnostic threshold, not a game rule. Floppy test: 4031 matched frames, zero missing or alpha loss, 2887 frames with increased dark pixel counts under light 4. Runtime palette states, equipment and special blending remain unresolved.
+## 0.6.37 — диагностический предпросмотр
 
-## 0.6.35 preview
-Experimental lighting: `lol-monsters --light 4 --unique EXTRACTED OUTPUT EMC_ANALYSIS` (run lol-level-palettes first). Default 7 preserves previous output. Uses first candidate lighting and remaps low palette entries only. Not a full transparency or equipment renderer.
+`make lol-monster-probe` собирает диагностический декодер. Выполните `./lol-monster-probe INPUT.SHP LEVEL.PAL OUTPUT`, затем `python3 monster_probe_report.py PROBE_ROOT REPORT_DIR` (ожидаются подкаталоги LEVEL/MONSTER). Красные пиксели маски соответствуют преобразованному индексу 255, зелёные — индексу 0, синие — остальным нарисованным пикселям. Бинарные индексы записаны после преобразования локальной палитры; маска различает пропущенные пиксели RLE. Исходные индексированные предпросмотры намеренно показывают специальные индексы непрозрачными и не являются точной игровой отрисовкой. Обычный экспорт не изменён.
 
-## 0.6.34 preview
+## 0.6.36 — нейтральная отрисовка и проверка видимости
 
-`lol-level-palettes` now records the literal special color and weight from every resolved loadLevelGraphics call in `level-palettes/lighting.tsv` and saves each candidate palette separately. This is static analysis, not runtime state resolution.
+При отрисовке только монстров преобразованный индекс 0 теперь считается прозрачным в соответствии с условием записи ненулевого значения в ScummVM drawShapePlotType37. Индекс 255 по-прежнему приблизительно моделируется как прозрачная операция с фоном. Освещение 7 по умолчанию сохранено. Проверена нумерация столбцов вариантов: вариант 1 уже использует столбец матрицы 1, поэтому менять смещение не требуется. Сравните экспериментальное освещение с нейтральным экспортом командой `python3 monster_visibility.py neutral light4 visibility.tsv`. Тёмными считаются видимые пиксели, у которых все компоненты RGB не превышают 24; это диагностический порог, а не игровое правило. Проверка дискетной версии: 4031 совпавший кадр, ни одного отсутствующего кадра или потери альфа-канала, в 2887 кадрах при освещении 4 увеличилось число тёмных пикселей. Игровые состояния палитр, экипировка и специальное смешивание остаются нерешёнными.
 
-Optional postprocessing (Python 3 and Pillow with WebP support):
+## 0.6.35 — предварительная версия
+
+Экспериментальное освещение: `lol-monsters --light 4 --unique EXTRACTED OUTPUT EMC_ANALYSIS` (сначала запустите lol-level-palettes). Значение 7 по умолчанию сохраняет прежний результат. Используется первый кандидат освещения; преобразуются только младшие элементы палитры. Это не полноценная отрисовка прозрачности или экипировки.
+
+## 0.6.34 — предварительная версия
+
+`lol-level-palettes` теперь записывает явные специальный цвет и вес каждого разрешённого вызова loadLevelGraphics в `level-palettes/lighting.tsv` и сохраняет каждую палитру-кандидат отдельно. Это статический анализ, а не определение состояния во время игры.
+
+Необязательная постобработка (Python 3 и Pillow с поддержкой WebP):
 
 ```
 python3 monster_export.py monsters selected --frames best
@@ -1157,425 +827,228 @@ python3 monster_export.py monsters sheets --frames sheet
 python3 monster_export.py monsters selected-again --choices selected/monster-frames.tsv
 ```
 
-Each output preserves the catalog image_dir and variant subdirectories to avoid collisions. Only frames 0–15 are included. Edit the frame column in monster-frames.tsv to override the automatic selection. Existing output directories are refused. Colours and equipment remain provisional; this tool does not correct them.
+Каждый экспорт сохраняет image_dir каталога и подкаталоги вариантов во избежание конфликтов имён. Включаются только кадры 0–15. Измените столбец frame в monster-frames.tsv, чтобы переопределить автоматический выбор. Существующие выходные каталоги отклоняются. Цвета и экипировка остаются предварительными; утилита их не исправляет.
 
-## 0.6.33: VGA effect table diagnostics
+## 0.6.33 — диагностика таблиц эффектов VGA
 
-`lol-effect-tables FXPAL.COL FXPAL.SHP SCREEN.PAL SPECIAL_COLOR WEIGHT OUTPUT`
-exports the 20 FX palette indices, two transparency lookup tables and eight
-level overlays, following the VGA floppy algorithms in ScummVM Kyra
-`screen_v2.cpp`, `screen_lol.cpp` and `scene_lol.cpp`. SCREEN.PAL must be
-768 bytes of 6-bit RGB. For transparency this should be the runtime palette 1;
-for level overlays it should be palette 0. Run separately with the respective
-palettes if they differ. The tool does not yet reconstruct runtime brightness,
-select the correct script state, or apply tables to monster frames. CD and
-16-color modes are not implemented. Existing exports remain unchanged.
+`lol-effect-tables FXPAL.COL FXPAL.SHP SCREEN.PAL SPECIAL_COLOR WEIGHT OUTPUT` экспортирует 20 индексов палитры FX, две таблицы преобразования прозрачности и восемь таблиц наложения для уровней по алгоритмам VGA дискетной версии из ScummVM Kyra `screen_v2.cpp`, `screen_lol.cpp` и `scene_lol.cpp`. SCREEN.PAL должен содержать 768 байт шестибитных RGB-компонентов. Для прозрачности это должна быть игровая палитра 1, для наложений уровней — палитра 0. Если они различаются, выполните отдельные запуски с соответствующими палитрами. Утилита ещё не восстанавливает игровую яркость, не выбирает правильное состояние скрипта и не применяет таблицы к кадрам монстров. CD и 16-цветные режимы не реализованы. Существующий экспорт не изменён.
 
-## 0.6.32 preview: background-dependent monster pixels
-ScummVM Screen::drawShapePlotType37 treats palette index 255 as a background-fading operation, not a foreground RGB color (LEVEL22 uses a different plot path). For isolated monster exports this revision represents index 255 as transparent, including variants; this is an approximation, not in-game compositing. Standalone lol-shapes item export is unchanged. Actual background shading, level-specific transparency tables, and dynamic palette states remain unresolved.
+## 0.6.32 — предварительная версия: пиксели монстров, зависящие от фона
 
-## 0.6.31: representative atlas frames
+ScummVM Screen::drawShapePlotType37 трактует индекс палитры 255 как операцию затемнения фона, а не цвет RGB переднего плана (LEVEL22 использует другой путь отрисовки). Для отдельного экспорта монстров эта версия представляет индекс 255 прозрачным, включая варианты; это приближение, а не игровая композиция. Отдельный экспорт предметов lol-shapes не изменён. Фактическое затемнение фона, таблицы прозрачности отдельных уровней и динамические состояния палитр остаются нерешёнными.
 
-`python3 monster_atlas.py monsters atlas.png --frame best --report atlas-frames.tsv`
-selects the earliest main frame within 5% of the largest visible pixel count.
-`--frame first` restores first visible frame selection; `--frame 0` through
-`--frame 15` selects an exact frame. Missing frames are marked in the atlas.
-The report includes frame number, visible pixel count and bounding-box fill ratio.
-No sprite decoding or item export changes.
+## 0.6.31 — репрезентативные кадры атласа
 
-## 0.6.30: decoded RGBA duplicate audit
+`python3 monster_atlas.py monsters atlas.png --frame best --report atlas-frames.tsv` выбирает самый ранний основной кадр, число видимых пикселей которого отличается от максимального не более чем на 5%. `--frame first` возвращает выбор первого видимого кадра; `--frame 0` … `--frame 15` выбирают конкретный кадр. Отсутствующие кадры отмечаются в атласе. Отчёт содержит номер кадра, число видимых пикселей и коэффициент заполнения ограничивающего прямоугольника. Декодирование спрайтов и экспорт предметов не изменены.
 
-`python3 monster_dedup.py monsters monster-rgba.tsv` (requires python3-pil).
-Compares all PNG frames, including variants and decoration frames, by dimensions,
-relative frame names and decoded RGBA pixels (ignoring RGB under zero alpha).
-Reports canonical directories without deleting files or changing catalog.tsv.
-This is an audit, not a renderer correction. TREZ palette, equipment composition
-and scene-dependent transparency remain unresolved.
+## 0.6.30 — проверка дубликатов по декодированному RGBA
 
-## 0.6.29 preview
-LEVEL22 has multiple palette candidates. Export all candidates as LEVEL22-candidate-N.PAL and select the first script-order candidate for the preview, not a verified runtime state. The atlas now selects the first nonempty primary frame instead of always frame 0. Equipment compositing and background-dependent transparency are not implemented.
+`python3 monster_dedup.py monsters monster-rgba.tsv` (требуется python3-pil) сравнивает все PNG-кадры, включая варианты и дополнительные слои, по размерам, относительным именам кадров и декодированным пикселям RGBA (RGB при нулевом alpha игнорируется). В отчёте указываются канонические каталоги без удаления файлов или изменения catalog.tsv. Это проверка, а не исправление отрисовки. Палитра TREZ, композиция экипировки и зависящая от сцены прозрачность остаются нерешёнными.
 
-## Static monster color variant evidence (0.6.28)
+## 0.6.29 — предварительная версия
 
-Run `python3 monster_variants.py emc.tsv monster-variants.tsv` after `lol-emc`.
-ScummVM `olol_initMonster` (opcode 0x38) takes monster type from stack
-argument 4 and flags from argument 5; `drawMonster` selects flags & 7.
-The report records static call sites, not runtime spawn counts. Unknown
-arguments remain empty; later flag changes and dynamic calls are not modeled.
-No change to the renderer or item export. See monster-variants-floppy.tsv.
+У LEVEL22 несколько палитр-кандидатов. Все кандидаты экспортируются как LEVEL22-candidate-N.PAL; для предпросмотра выбирается первый по порядку скрипта, а не проверенное игровое состояние. Атлас теперь выбирает первый непустой основной кадр вместо всегда нулевого кадра. Композиция экипировки и зависящая от фона прозрачность не реализованы.
 
-## 0.6.27: level palette reconstruction (experimental)
+## 0.6.28 — статическое подтверждение цветовых вариантов монстров
 
-Run `./lol-emc extracted > emc.tsv`, then `./lol-level-palettes extracted emc.tsv`, then `./lol-monsters --unique extracted monsters emc.tsv`.
-The palette utility reads literal opcode 9 calls from LEVEL INI scripts. It combines the first 128 colors from the VCN payload (offset 2 + tile count + 128), or explicit override, with the upper 128 colors from PLAYFLD.CPS, following ScummVM Kyra scene_lol.cpp loadLevelGraphics. Generated palettes are in extracted/level-palettes. Ambiguous levels are not selected (LEVEL22 in tested Floppy); use a fresh extracted directory to avoid stale generated palettes. Monster export retains the previous fallback for missing generated palettes. Runtime palette changes, lighting, swamp ice and INF calls are not modeled. CD not tested. Existing variant decoding is unchanged.
+Выполните `python3 monster_variants.py emc.tsv monster-variants.tsv` после `lol-emc`. ScummVM `olol_initMonster` (opcode 0x38) получает тип монстра из аргумента стека 4, флаги — из аргумента 5; `drawMonster` выбирает flags & 7. В отчёте фиксируются места статических вызовов, а не количество появлений монстров в игре. Неизвестные аргументы остаются пустыми; последующие изменения флагов и динамические вызовы не моделируются. Отрисовка и экспорт предметов не изменены. См. monster-variants-floppy.tsv.
 
-## Monster color variants (0.6.26)
+## 0.6.27 — восстановление палитр уровней (экспериментально)
 
-`lol-monsters` exports base frames and candidate color variants in `variant-1` through `variant-7` when frame 16 contains replacement columns. Frame 16 is metadata, not exported as a sprite. Replacement follows the indexed color matrix in ScummVM Kyra `engine/sprites_lol.cpp`, `loadMonsterShapes` and `drawMonster`. Zero replacements preserve the original index. Base RGB palette selection remains provisional; actual variant use by level scripts is not yet resolved. Item export is unchanged.
+Выполните `./lol-emc extracted > emc.tsv`, затем `./lol-level-palettes extracted emc.tsv`, затем `./lol-monsters --unique extracted monsters emc.tsv`. Утилита палитр читает вызовы opcode 9 с явными аргументами из скриптов LEVEL INI. Она объединяет первые 128 цветов из данных VCN (смещение 2 + число плиток + 128) или явно заданной палитры с верхними 128 цветами PLAYFLD.CPS в соответствии с ScummVM Kyra scene_lol.cpp loadLevelGraphics. Созданные палитры находятся в extracted/level-palettes. Для неоднозначных уровней палитра не выбирается (LEVEL22 в проверенной дискетной версии); используйте новый каталог извлечённых ресурсов, чтобы избежать устаревших созданных палитр. При отсутствии созданных палитр экспорт монстров сохраняет прежний запасной вариант. Изменения палитр во время игры, освещение, лёд в болотах и вызовы INF не моделируются. CD не проверялась. Существующее декодирование вариантов не изменено.
 
-## 0.6.25: monster contact sheet
+## 0.6.26 — цветовые варианты монстров
 
-After `lol-monsters --unique`, run `python3 monster_atlas.py monsters atlas.png`.
-Requires Pillow (`sudo apt install python3-pil`). The sheet shows frame 0 of
- each exported set, with resource, directory, provisional palette and reference
- count. It does not establish animation roles, authentic colours or monster names.
-Verified on the supplied floppy ZIP: 55 sets, 65 references, zero export failures.
-ScummVM reference: https://github.com/scummvm/scummvm/blob/master/engines/kyra/script/script_lol.cpp
-The monster property loader examines 16 frames for maximum width; this alone
- does not establish the roles of subsequent frames.
+`lol-monsters` экспортирует базовые кадры и возможные цветовые варианты в каталоги `variant-1` … `variant-7`, если кадр 16 содержит столбцы замены. Кадр 16 — метаданные, он не экспортируется как спрайт. Замена соответствует матрице индексированных цветов в ScummVM Kyra `engine/sprites_lol.cpp`, `loadMonsterShapes` и `drawMonster`. Нулевая замена сохраняет исходный индекс. Выбор базовой палитры RGB остаётся предварительным; фактическое использование вариантов скриптами уровней ещё не установлено. Экспорт предметов не изменён.
 
-## 0.6.24: type-first generic item names
+## 0.6.25 — обзорный атлас монстров
 
-`--unique-generic` now uses a reviewed, complete 126-frame naming map for the
-supported item catalogs. Names start with the object type (e.g. `key_blue`,
-`key_mystic_cobalt`, `mail_chain_dwarvish`, `sword_long_protector`). The map is
-built in; `item-generic-names.tsv` is its editable copy. `--names FILE` overrides
-individual final names verbatim (snake_case). Other export modes are unchanged.
-Original catalog columns are preserved. Use a fresh output directory because
-`--force` does not remove files with obsolete names.
+После `lol-monsters --unique` выполните `python3 monster_atlas.py monsters atlas.png`. Требуется Pillow (`sudo apt install python3-pil`). Атлас показывает кадр 0 каждого экспортированного набора с указанием ресурса, каталога, предварительной палитры и количества ссылок. Он не устанавливает назначение кадров анимации, оригинальные цвета или имена монстров. Проверено на предоставленном ZIP дискетной версии: 55 наборов, 65 ссылок, ноль ошибок экспорта. Источник ScummVM: https://github.com/scummvm/scummvm/blob/master/engines/kyra/script/script_lol.cpp
+Загрузчик свойств монстров проверяет 16 кадров для определения максимальной ширины; само по себе это не устанавливает назначение последующих кадров.
+
+## 0.6.24 — общие имена предметов с указанием типа в начале
+
+`--unique-generic` теперь использует проверенную полную таблицу имён для 126 кадров поддерживаемых каталогов предметов. Имена начинаются с типа предмета (например, `key_blue`, `key_mystic_cobalt`, `mail_chain_dwarvish`, `sword_long_protector`). Таблица встроена; `item-generic-names.tsv` — её редактируемая копия. `--names FILE` дословно переопределяет отдельные итоговые имена (snake_case). Другие режимы экспорта не изменены. Исходные столбцы каталога сохранены. Используйте новый выходной каталог, поскольку `--force` не удаляет файлы с устаревшими именами.
 
     ./lol-export --unique-generic items.tsv frames items-new
     ./lol-export --unique-generic --names item-generic-names.tsv items.tsv frames items-custom
 
-## 0.6.23: descriptive visual suffixes
+## 0.6.23 — описательные суффиксы по внешнему виду
 
-`--unique-generic` preserves shared game names and distinguishes frames by
-appearance: Mystic Key (86 gray, 87 copper, 88 cobalt, 89 silver, 90 rusty,
-91 multicolor), Humanoid bone (skull, long, spine), Vaelan's cube (dark, light).
-These are visual labels inferred from the original floppy sprites, not verified
-in-game material names. `item-visual-names.tsv` lists the reviewed mappings;
-use `--names item-visual-names.tsv` to override them explicitly. Other modes
-are unchanged. Use a fresh output directory to avoid obsolete filenames.
+`--unique-generic` сохраняет общие игровые имена и различает кадры по внешнему виду: Mystic Key (86 — серый, 87 — медный, 88 — кобальтовый, 89 — серебряный, 90 — ржавый, 91 — разноцветный), Humanoid bone (череп, длинная кость, позвоночник), Vaelan's cube (тёмный, светлый). Это визуальные обозначения, выведенные из оригинальных спрайтов дискетной версии, а не подтверждённые игровые названия материалов. `item-visual-names.tsv` содержит проверенные соответствия; используйте `--names item-visual-names.tsv` для их явного переопределения. Другие режимы не изменены. Используйте новый выходной каталог во избежание устаревших имён файлов.
 
-## Generic visual names (0.6.22)
+## 0.6.22 — общие имена по внешнему виду
 
-`./lol-export --unique-generic items.tsv frames items-generic` selects reviewed
-visual-type names, preserving material/origin qualifiers for distinct frames.
-Ambiguous identical names (bones, cubes, mystic keys) use stable SHP indices.
-`--names FILE` overrides these choices; `--force` retains its existing behavior.
-The older naming modes are unchanged. Names are editorial, not engine metadata.
+`./lol-export --unique-generic items.tsv frames items-generic` выбирает проверенные имена по типу и внешнему виду, сохраняя указания материала или происхождения для различных кадров. Для неоднозначных одинаковых имён (кости, кубы, мистические ключи) используются стабильные индексы SHP. `--names FILE` переопределяет эти значения; `--force` сохраняет прежнее поведение. Старые режимы именования не изменены. Названия редакционные, а не метаданные движка.
 
-## Repeated item export (0.6.21)
+## 0.6.21 — повторный экспорт предметов
 
-`lol-export --unique --force --names item-names.tsv items.tsv frames items`
-allows an existing output directory. Matching PNG/WebP files and catalog.tsv
-are overwritten; unrelated and obsolete files are retained. Without --force,
-existing output directories are rejected. Output symlinks are rejected.
-For a clean export without obsolete names, choose a new output directory.
+`lol-export --unique --force --names item-names.tsv items.tsv frames items` допускает существующий выходной каталог. Совпадающие файлы PNG/WebP и catalog.tsv перезаписываются; посторонние и устаревшие файлы сохраняются. Без --force существующие выходные каталоги отклоняются. Символические ссылки в выходном каталоге отклоняются. Для чистого экспорта без устаревших имён выберите новый выходной каталог.
 
-## 0.6.20: canonical item image names
+## 0.6.20 — канонические имена изображений предметов
 
-`--unique` now uses a reviewed mapping of shared frame indices to descriptive
-names (see `item-names.tsv`). These are editorial choices, not an engine flag.
-Unlisted frames retain the first eligible item name. `--unique-first` restores
-0.6.19 behavior; `--all` and the default are unchanged. All item rows and aliases
-remain in catalog.tsv. `item-name-review.tsv` compares both supplied catalogs.
+`--unique` теперь использует проверенную таблицу соответствия общих индексов кадров описательным именам (см. `item-names.tsv`). Это редакционные решения, а не флаг движка. Для отсутствующих в таблице кадров сохраняется первое допустимое имя предмета. `--unique-first` возвращает поведение 0.6.19; `--all` и режим по умолчанию не изменены. Все строки предметов и псевдонимы остаются в catalog.tsv. `item-name-review.tsv` сравнивает оба предоставленных каталога.
 
     ./lol-export --unique items.tsv frames named
     ./lol-export --unique --names item-names.tsv items.tsv frames named-custom
     ./lol-export --unique-first items.tsv frames named-legacy
 
-The optional TSV has header `shape<TAB>name`; names must be lowercase ASCII
-slugs. Overrides apply on top of the built-in mapping. Shared frames with
-unrelated item types are inherently ambiguous; names are not gameplay metadata.
+Необязательный TSV имеет заголовок `shape<TAB>name`; имена должны состоять из строчных символов ASCII в формате slug. Переопределения применяются поверх встроенной таблицы. Общие кадры для несвязанных типов предметов неизбежно неоднозначны; имена не являются игровыми метаданными.
 
-## 0.6.19-preview: monster frame index
+## 0.6.19-preview — индекс кадров монстров
 
 `python3 monster_frames.py monster-unique-floppy.tsv shp-audit-floppy.tsv monster-frames-floppy.tsv`
 
-Joins the export catalog to the SHP audit by archive and resource name, preserving frame order, palette reference and image directory. Missing matches are reported explicitly (exit status 1). The bundled Floppy tables produce 65 matched catalog entries and 1740 frame rows. Frame numbers are storage order, not verified animation sequences. No renderer changes.
+Объединяет каталог экспорта с отчётом проверки SHP по архиву и имени ресурса, сохраняя порядок кадров, ссылку на палитру и каталог изображений. Отсутствующие совпадения явно отражаются в отчёте (код завершения 1). Комплектные таблицы дискетной версии дают 65 совпавших записей каталога и 1740 строк кадров. Номера кадров соответствуют порядку хранения, а не проверенным последовательностям анимации. Отрисовка не изменена.
 
-## 0.6.18-preview: SHP header and palette-map audit
+## 0.6.18-preview — проверка заголовков SHP и таблиц преобразования палитры
 
-Run `./lol-shp-audit extracted > shp-audit.tsv` after extracting PAK files.
-The report lists each frame's flags, dimensions and embedded palette index map
-(as hexadecimal bytes). It uses the existing SHP wrapper decoder and validates
-header/map bounds. It does not establish animation roles or runtime colors.
-Tested on the supplied floppy ZIP: 95 SHP resources, 3601 frames, no header/map
-errors. Rendering and unique export are unchanged.
+После извлечения PAK выполните `./lol-shp-audit extracted > shp-audit.tsv`. Отчёт содержит флаги, размеры и встроенную таблицу преобразования индексов палитры каждого кадра (в виде шестнадцатеричных байтов). Используется существующий декодер оболочки SHP с проверкой границ заголовка и таблицы. Назначение кадров анимации и игровые цвета не устанавливаются. Проверено на предоставленном ZIP дискетной версии: 95 ресурсов SHP, 3601 кадр, без ошибок заголовков и таблиц. Отрисовка и уникальный экспорт не изменены.
 
-## 0.6.17-preview: color table audit
+## 0.6.17-preview — проверка цветовых таблиц
 
-Run `python3 color_tables.py ROOT OUTPUT.tsv` on extracted resources or CD files.
-The report identifies 65536-byte lookup tables, counts symmetric cells and
-identity diagonal entries, and inventories raw VGA RGB triples. SHA-256 permits
-comparison across languages. MONSTERS.PAL contains 1120 RGB triples; its grouping
-and runtime usage remain unverified. No rendering behavior is changed.
+Выполните `python3 color_tables.py ROOT OUTPUT.tsv` на извлечённых ресурсах или файлах CD. Отчёт выявляет 65536-байтовые таблицы преобразования, подсчитывает симметричные ячейки и элементы диагонали, сохраняющие исходное значение, а также составляет перечень исходных троек RGB VGA. SHA-256 позволяет сравнивать данные разных языковых версий. MONSTERS.PAL содержит 1120 троек RGB; их группировка и использование во время игры не подтверждены. Поведение отрисовки не изменено.
 
-## 0.6.16-preview: palette inventory
+## 0.6.16-preview — перечень палитр
 
-`python3 palette_audit.py extracted palette-audit.tsv` inventories PAL files
-and PLAYFLD.CPS, validates single VGA palettes and compares RGB entries against
-an unambiguous PLAYFLD baseline. Nonstandard PAL resources are reported, not
-silently truncated. This is an audit, not runtime palette reconstruction.
-Existing monster export and deduplication behavior is unchanged.
+`python3 palette_audit.py extracted palette-audit.tsv` составляет перечень файлов PAL и PLAYFLD.CPS, проверяет одиночные палитры VGA и сравнивает элементы RGB с однозначно определённой эталонной палитрой PLAYFLD. Нестандартные ресурсы PAL отражаются в отчёте, а не обрезаются без предупреждения. Это проверка, а не восстановление игровых палитр. Существующий экспорт монстров и дедупликация не изменены.
 
-## 0.6.15-preview: unique monster graphics
+## 0.6.15-preview — уникальная графика монстров
 
-`./lol-monsters --unique EXTRACTED OUTPUT EMC_ANALYSIS` exports each exact
-SHP byte sequence and selected palette combination once. The first resource
-in sorted script path order supplies the directory name. The catalog retains
-all level references and adds an `image_dir` column relative to OUTPUT.
-`--all` (or no option) preserves per-level exports. Different palettes are
-not merged. This does not establish runtime palette correctness or names.
-Tested on the supplied 15-PAK game: 65 references, 55 unique exports, 10
-reused, no failures. All PNG frames matched the corresponding full export.
+`./lol-monsters --unique EXTRACTED OUTPUT EMC_ANALYSIS` экспортирует каждую комбинацию точной последовательности байтов SHP и выбранной палитры только один раз. Имя каталога определяется первым ресурсом при сортировке по пути скрипта. Каталог сохраняет все ссылки уровней и добавляет столбец `image_dir` относительно OUTPUT. `--all` (или отсутствие опции) сохраняет экспорт по уровням. Различные палитры не объединяются. Это не подтверждает правильность игровых палитр или имён. Проверено на предоставленной игре из 15 PAK: 65 ссылок, 55 уникальных экспортов, 10 повторных использований, без ошибок. Все PNG-кадры совпали с соответствующим полным экспортом.
 
-## 0.6.14-preview: unified monster catalog and edition comparison
+## 0.6.14-preview — единый каталог монстров и сравнение редакций
 
-Run `python3 monster_catalog.py . output` to join the stack and flow tables
-by exact source and instruction address within each edition. Conflicting
-known arguments or missing/duplicate keys are rejected. The comparison
-pairs calls by ordinal within the same script basename, not by PC, and
-also checks the multiset of all 42 arguments per script. All 79 ordinal
-pairs match on arguments; ten have different PCs. This does not prove
-runtime equivalence. SHP candidates and unknown names remain unchanged.
+Выполните `python3 monster_catalog.py . output` для объединения таблиц анализа стека и потока управления по точному источнику и адресу инструкции в пределах каждой редакции. Противоречивые известные аргументы, отсутствующие и повторяющиеся ключи отклоняются. При сравнении вызовы сопоставляются по порядковому номеру в скриптах с одинаковым базовым именем, а не по PC; также проверяется мультимножество наборов из всех 42 аргументов каждого скрипта. Аргументы всех 79 пар совпадают; у десяти пар различаются PC. Это не доказывает эквивалентность выполнения в игре. Кандидаты SHP и неизвестные имена не изменены.
 
-## 0.6.13-preview: local EMC2 stack analysis
+## 0.6.13-preview — локальный анализ стека EMC2
 
-`python3 monster_stack.py emc.tsv monster-stack.tsv` consumes the output of
-`lol-emc` and recovers 42 monster-property arguments using straight-line stack
-simulation, 16-bit arithmetic and conservative unknown values. Existing literal
-arguments are cross-checked. Incoming register values, engine return values and
-cross-block stack state are not assumed. This is not a full emulator or proof
-of runtime reachability. Original exports and unique item mode are unchanged.
+`python3 monster_stack.py emc.tsv monster-stack.tsv` обрабатывает результат `lol-emc` и восстанавливает 42 аргумента свойств монстров с помощью линейного моделирования стека, 16-битной арифметики и консервативной обработки неизвестных значений. Существующие явные аргументы дополнительно сверяются. Входные значения регистров, возвращаемые значения движка и состояние стека между блоками не предполагаются известными. Это не полный эмулятор и не доказательство достижимости во время игры. Исходный экспорт и режим уникальных предметов не изменены.
 
-## 0.6.12-preview: experimental control-flow analysis
+## 0.6.12-preview — экспериментальный анализ потока управления
 
-`python3 monster_flow.py emc.tsv monster-flow.tsv` propagates possible SHP
-loads through direct jumps and both conditional branches. It uses ORDR+1
-as the entry convention observed in level initialization scripts. It does
-not emulate the stack, engine side effects, or subroutine returns. Unknown
-loads invalidate slot information. `flow-single` means one candidate in
-this restricted model, not a verified runtime binding. `not-reached-by-model`
-does not imply dead game code. Original static catalogs are preserved.
-The bundled `monster-links-flow-*.tsv` tables append the new candidate and
-status columns to the previous catalog. Both supplied game editions yielded
-70 single, 6 multiple and 3 not reached, out of 79 property calls.
+`python3 monster_flow.py emc.tsv monster-flow.tsv` распространяет возможные загрузки SHP по прямым переходам и обеим ветвям условных переходов. Используется соглашение ORDR+1 для точки входа, наблюдаемое в скриптах инициализации уровней. Стек, побочные эффекты движка и возвраты из подпрограмм не эмулируются. Неизвестные загрузки аннулируют сведения о слоте. `flow-single` означает одного кандидата в этой ограниченной модели, а не проверенную связь во время игры. `not-reached-by-model` не означает, что игровой код недостижим. Исходные статические каталоги сохранены. Комплектные таблицы `monster-links-flow-*.tsv` добавляют новые столбцы кандидатов и статусов к прежнему каталогу. В обеих предоставленных редакциях из 79 вызовов свойств получено 70 однозначных, 6 неоднозначных и 3 недостигнутых вызова.
 
-## 0.6.11-preview: static monster links and ENG offsets
+## 0.6.11-preview — статические связи монстров и смещения ENG
 
-`python3 monster_links.py emc.tsv monster-links.tsv` joins property calls to
-all literal SHP loads for the same script and slot. `preceding_candidate`
-is the nearest preceding load by instruction address, not an execution trace.
-Multiple distinct names remain ambiguous; even a single candidate is not
-proof of runtime binding. English and Russian name columns are intentionally
-blank until verified. Bundled tables were generated from the supplied CD and
-floppy resources.
+`python3 monster_links.py emc.tsv monster-links.tsv` связывает вызовы свойств со всеми явными загрузками SHP в том же скрипте и слоте. `preceding_candidate` — ближайшая предшествующая загрузка по адресу инструкции, а не трассировка выполнения. Несколько различных имён остаются неоднозначными; даже один кандидат не доказывает связь во время игры. Столбцы английских и русских имён намеренно оставлены пустыми до проверки. Комплектные таблицы созданы по предоставленным ресурсам CD и дискетной версии.
 
-ENG tables can end with a real final string instead of an empty sentinel.
-Decode that final entry using the file size as its bound; skip a final
-single-NUL sentinel to preserve existing numbering. Offset and terminator
-validation remains enabled. Tested on all 111 CD containers, 6075 resources,
-zero text errors, including LEVEL05, LEVEL18 and LEVEL22.
+Таблицы ENG могут заканчиваться настоящей последней строкой вместо пустого служебного элемента. Последняя запись декодируется с использованием размера файла в качестве границы; завершающий служебный элемент из одного нулевого байта пропускается для сохранения прежней нумерации. Проверка смещений и признаков конца строки сохранена. Проверены все 111 контейнеров CD, 6075 ресурсов, ноль ошибок текста, включая LEVEL05, LEVEL18 и LEVEL22.
 
-## 0.6.10-preview: unique inventory images
+## 0.6.10-preview — уникальные изображения инвентаря
 
     ./lol-export --unique items.tsv frames named-unique
     ./lol-export --all items.tsv frames named-all
 
-`--unique` exports one PNG and one WebP per referenced inventory shape index.
-The lowest eligible numeric item ID determines the English filename; all item
-rows remain in catalog.tsv and share the canonical `file` value. ID 0 and
-rows without a usable English name are excluded as before. Different shape
-indices are not merged even if their pixels happen to match. `--all` (also
- the default for compatibility) preserves the previous name/frame behavior.
-Use a fresh output directory for either mode. Tested on supplied Floppy and
-CD inventory frames: 285 catalog rows, 126 unique icons versus 271 legacy
-icons in each version. Monster analysis is unchanged in this release.
+`--unique` экспортирует один PNG и один WebP на каждый используемый индекс изображения инвентаря. Наименьший допустимый числовой ID предмета определяет английское имя файла; все строки предметов сохраняются в catalog.tsv и используют общее каноническое значение `file`. ID 0 и строки без пригодного английского имени исключаются, как и раньше. Различные индексы изображений не объединяются, даже если их пиксели совпадают. `--all` (также режим по умолчанию для совместимости) сохраняет прежнее поведение по именам и кадрам. Для обоих режимов используйте новый выходной каталог. Проверено на предоставленных кадрах инвентаря дискетной и CD-версий: 285 строк каталога, 126 уникальных иконок вместо 271 иконки прежнего экспорта в каждой версии. Анализ монстров в этой версии не изменён.
 
-## 0.6.9-preview: CD resource directory and speech conversion
+## 0.6.9-preview — каталог ресурсов CD и преобразование речи
 
-`python3 fdt.py DATA/FILEDATA.FDT > cd-fdt-index.tsv` exports the original
-CD directory. The first little-endian uint32 points to the name table;
-20-byte records use `<IIIIHH` (name offset, size, unknown, resource offset,
-parent index, flags). A zero record terminates the directory. Bit 0x1000
-identifies nested resources in the tested CD. All 1162 nested entries match
-our PAK index by name, parent, offset and size. Other flags remain unknown.
-TLK container sizes are zero in FDT; use their actual archive indexes.
+`python3 fdt.py DATA/FILEDATA.FDT > cd-fdt-index.tsv` экспортирует исходный каталог CD. Первое значение uint32 в порядке little-endian указывает на таблицу имён; 20-байтовые записи имеют формат `<IIIIHH` (смещение имени, размер, неизвестное поле, смещение ресурса, индекс родительского элемента, флаги). Нулевая запись завершает каталог. Бит 0x1000 обозначает вложенные ресурсы в проверенной CD-версии. Все 1162 вложенные записи совпадают с нашим индексом PAK по имени, родительскому элементу, смещению и размеру. Остальные флаги остаются неизвестными. Размеры контейнеров TLK в FDT равны нулю; используйте их фактические индексы архивов.
 
-`python3 speech_wav.py extracted-speech wav-output` converts VOC resources
-(including numeric extensions) to signed 16-bit PCM WAV using FFmpeg.
-Install `ffmpeg` if necessary. Original names are retained with `.wav`
-appended, and relative directories are preserved. Tested on all 349 entries
-of 00.TLK. Other TLK containers have not been conversion-tested yet.
+`python3 speech_wav.py extracted-speech wav-output` преобразует ресурсы VOC (включая файлы с числовыми расширениями) в WAV со знаковым 16-битным PCM с помощью FFmpeg. При необходимости установите `ffmpeg`. Исходные имена сохраняются с добавлением `.wav`, относительная структура каталогов не изменяется. Проверены все 349 записей 00.TLK. Преобразование других контейнеров TLK пока не проверялось.
 
-Both BLEND tables are 65536 bytes and identical across ENG, GER and FRE
-respectively. Their exact rendering semantics remain unverified.
+Обе таблицы BLEND имеют размер 65536 байт и соответственно идентичны в ENG, GER и FRE. Их точная семантика отрисовки не подтверждена.
 
-## 0.6.8-preview: complete CD 1.02
+## 0.6.8-preview — полная CD-версия 1.02
 
-Directory scanning now includes .TLK containers alongside .PAK. TLK uses
-the same index layout. Example: `./lol-extract extract DATA/00.TLK speech`.
-The original resource names are preserved; speech entries may have numeric
-extensions rather than .VOC. The full DATA directory contains 81 PAK and
-30 TLK containers, 6075 entries including 4912 speech entries. All speech
-entries have a Creative Voice File header; audio decoding is not verified.
-The 00.TLK extraction was tested against the index sizes.
+Сканирование каталогов теперь учитывает контейнеры .TLK наряду с .PAK. TLK использует ту же структуру индекса. Пример: `./lol-extract extract DATA/00.TLK speech`. Исходные имена ресурсов сохраняются; записи речи могут иметь числовые расширения вместо .VOC. Полный каталог DATA содержит 81 контейнер PAK и 30 TLK, 6075 записей, включая 4912 записей речи. Все записи речи имеют заголовок Creative Voice File; декодирование аудио не проверено. Извлечение 00.TLK проверено по размерам записей индекса.
 
-The verified full CD ISO replaces the incomplete ISO used in earlier tests.
-All 60 EMC2 scripts parse, and 65 monster exports succeed without missing
-resources. Included cd-resource-index.tsv, cd-speech-index.tsv,
-monster-cd-catalog.tsv and monster-stats-cd.tsv document the results.
-The language-specific ENG directory is separate (17 PAK, 378 entries);
-do not merge same-named archives blindly. Three English level text tables
-(LEVEL05, LEVEL18, LEVEL22) are not supported by the current text decoder;
-raw resources were extracted. Runtime monster palettes, names and layers
-remain unverified. No audio conversion or FDT decoding is implemented.
+Проверенный полный ISO-образ CD заменяет неполный образ, использовавшийся в прежних тестах. Все 60 скриптов EMC2 успешно разбираются, 65 экспортов монстров выполнены без отсутствующих ресурсов. Комплектные cd-resource-index.tsv, cd-speech-index.tsv, monster-cd-catalog.tsv и monster-stats-cd.tsv документируют результаты. Языковой каталог ENG расположен отдельно (17 PAK, 378 записей); не объединяйте одноимённые архивы без проверки. Три английские таблицы текстов уровней (LEVEL05, LEVEL18, LEVEL22) не поддерживаются текущим декодером текста; исходные ресурсы извлечены. Игровые палитры, имена и слои монстров не подтверждены. Преобразование аудио и декодирование FDT не реализованы.
 
-## 0.6.7-preview: monster properties
+## 0.6.7-preview — свойства монстров
 
-`lol-emc` emits `monster-property` records for engine call 63 with 42 stack arguments. `monster_stats.py` converts these records into TSV with original argument values, source and instruction offset. Unknown arguments are blank, not zero. This is static analysis, not execution; calls may be conditional, and base HP is not runtime HP. Field mapping reference: ScummVM `engines/kyra/script/script_lol.cpp`, `olol_loadMonsterProperties` (https://github.com/scummvm/scummvm/blob/master/engines/kyra/script/script_lol.cpp).
+`lol-emc` создаёт записи `monster-property` для вызова движка 63 с 42 аргументами стека. `monster_stats.py` преобразует эти записи в TSV с исходными значениями аргументов, источником и смещением инструкции. Неизвестные аргументы остаются пустыми, а не нулевыми. Это статический анализ, а не выполнение; вызовы могут быть условными, а базовые HP не равны фактическим HP во время игры. Источник соответствий полей: ScummVM `engines/kyra/script/script_lol.cpp`, `olol_loadMonsterProperties` (https://github.com/scummvm/scummvm/blob/master/engines/kyra/script/script_lol.cpp).
 
 ```
 ./lol-emc /path/to/extracted > emc.tsv
 python3 monster_stats.py emc.tsv monster-stats.tsv
 ```
 
-Included tables cover E1.23 and the ArcaneCoast CD patch (not the complete CD). Each has 79 calls, 17 complete and 62 partial. Monster names and runtime palettes remain unverified. Full CD ISO extraction is blocked by a CRC mismatch.
+Комплектные таблицы охватывают E1.23 и CD-патч ArcaneCoast (не полную CD-версию). В каждой 79 вызовов, из которых 17 полных и 62 частичных. Имена монстров и игровые палитры не подтверждены. Извлечение полного ISO-образа CD невозможно из-за несовпадения CRC.
 
-## 0.6.6-preview — partial CD monster resources
+## 0.6.6-preview — частичные ресурсы монстров CD
 
-Palette lookup now tries a unique global filename match after local and GENERAL
-lookup. Missing or ambiguous palettes are reported per level instead of aborting
-all exports. No arbitrary palette is substituted. Tested on English E123: 65
-exports, zero failures. On CRC-verified ArcaneCoast patch extraction: 60 EMC2
-scripts parsed, 50 exports, 10 reported failures (4 missing/ambiguous palettes,
-6 missing shape references). The patch is not a complete CD installation.
-monster-resource-comparison.tsv compares SHA-256 content sets of static-call
-SHP filenames between E123 and the CD patch; monster-cd-patch-catalog.tsv
-records export results. Neither table establishes localized monster names.
-Full CD ISO remains unverified; palette and frame roles remain provisional.
+При поиске палитры после локального каталога и GENERAL теперь проверяется однозначное глобальное совпадение имени файла. Отсутствующие или неоднозначные палитры отражаются в отчёте по уровням вместо прекращения всего экспорта. Произвольная палитра не подставляется. Проверено на английской E123: 65 экспортов, ноль ошибок. На извлечённом патче ArcaneCoast с проверенным CRC: разобрано 60 скриптов EMC2, 50 экспортов, 10 зарегистрированных ошибок (4 отсутствующие или неоднозначные палитры, 6 отсутствующих ссылок на графические ресурсы). Патч не является полной установкой CD. monster-resource-comparison.tsv сравнивает наборы SHA-256 содержимого SHP, имена которых получены из статических вызовов, между E123 и CD-патчем; monster-cd-patch-catalog.tsv фиксирует результаты экспорта. Ни одна таблица не устанавливает локализованные имена монстров. Полный ISO-образ CD остаётся непроверенным; выбор палитр и назначение кадров предварительные.
 
-## 0.6.5-preview — ArcaneCoast CD item catalog
+## 0.6.5-preview — каталог предметов CD-перевода ArcaneCoast
 
-The ArcaneCoast 2011–2019 CD translation occupies the German language slot.
-STARTUP.PAK contains LANDS.ENG (English), LANDS.GER (Russian), ONETIME.INF
-and item shapes. Extract STARTUP.PAK using `lol-extract --en extract`.
-Decode the Russian table using Python 3 (no extra dependencies):
+CD-перевод ArcaneCoast 2011–2019 занимает слот немецкого языка. STARTUP.PAK содержит LANDS.ENG (английский), LANDS.GER (русский), ONETIME.INF и графику предметов. Извлеките STARTUP.PAK с помощью `lol-extract --en extract`. Декодируйте русскую таблицу с помощью Python 3 (дополнительные зависимости не требуются):
 
     python3 arcane.py extracted/STARTUP/LANDS.GER > lands-arcane-ru.tsv
     ./lol-items extracted/STARTUP/ONETIME.INF extracted/STARTUP/LANDS.ENG.tsv lands-arcane-ru.tsv > items-arcane-cd.tsv
 
-The decoder handles ESC + Cyrillic glyph codes and English compressed fallback.
-Cyrillic mapping inferred from menu and item strings; special glyphs and mixed
-language text have not been exhaustively verified. 734 strings and 285 item
-records extracted. CD item shape fields differ from floppy E123 for IDs 243
-(Coin Purse: 43 -> 45) and 249 (Lantern: 42 -> 44); use matching CD shapes.
-Original floppy tables retained. Full CD ISO could not be CRC-verified; this
-catalog uses the CRC-verified translation patch resources only.
+Декодер обрабатывает ESC + коды кириллических символов и запасной вариант английского сжатого текста. Соответствия кириллицы выведены по строкам меню и предметов; специальные символы и смешанные языковые тексты не проверены исчерпывающе. Извлечены 734 строки и 285 записей предметов. Поля графических индексов CD отличаются от дискетной E123 для ID 243 (Coin Purse: 43 -> 45) и 249 (Lantern: 42 -> 44); используйте соответствующие графические ресурсы CD. Исходные таблицы дискетной версии сохранены. Полный ISO-образ CD не прошёл проверку CRC; этот каталог использует только ресурсы патча перевода с проверенным CRC.
 
 ## 0.6.4-preview
 
-Optional third argument to lol-monsters: the full lol-emc analysis TSV.
-In this mode export candidates come from recovered static loadMonsterShapes
-calls, scoped by archive and script filename, rather than the TEXT list.
-The two-argument legacy mode is unchanged. Static calls are not an execution
-trace; unresolved calls remain omitted. Palette selection and frame roles
-remain provisional. Tested on E123: 65 exports, zero failures.
+Необязательный третий аргумент lol-monsters — полный TSV анализа lol-emc. В этом режиме кандидаты экспорта определяются по восстановленным статическим вызовам loadMonsterShapes с учётом архива и имени файла скрипта, а не по списку TEXT. Прежний режим с двумя аргументами не изменён. Статические вызовы не являются трассировкой выполнения; неразрешённые вызовы по-прежнему пропускаются. Выбор палитры и назначение кадров предварительные. Проверено на E123: 65 экспортов, ноль ошибок.
 
     ./lol-emc extracted > emc.tsv
     ./lol-monsters extracted monsters emc.tsv
 
 ## 0.6.3-preview
 
-`lol-emc` now emits `monster-shapes` records (PC, filename, two numeric arguments) for complete literal calls to engine function 0x0B, and `item-property` records for complete ten-argument calls to 0x0E. Function IDs and signatures checked against ScummVM `engines/kyra/script/script_lol.cpp` (setupOpcodeTable, loadMonsterShapes, setItemProperty): https://github.com/scummvm/scummvm/blob/master/engines/kyra/script/script_lol.cpp . No ScummVM implementation code copied. These are static call sites, not an execution trace; dynamic arguments may be missed. Palette and composite rendering unchanged.
+`lol-emc` теперь создаёт записи `monster-shapes` (PC, имя файла, два числовых аргумента) для полных вызовов функции движка 0x0B с явными аргументами и записи `item-property` для полных вызовов 0x0E с десятью аргументами. ID функций и сигнатуры проверены по ScummVM `engines/kyra/script/script_lol.cpp` (setupOpcodeTable, loadMonsterShapes, setItemProperty): https://github.com/scummvm/scummvm/blob/master/engines/kyra/script/script_lol.cpp . Код реализации ScummVM не копировался. Это места статических вызовов, а не трассировка выполнения; динамические аргументы могут быть пропущены. Палитры и составная отрисовка не изменены.
 
-## 0.6.2-preview - conservative local call analysis
+## 0.6.2-preview — консервативный локальный анализ вызовов
 
-The `call` records contain word address, engine ID, inferred argument count
-(-1 if unknown), recovery status and literal arguments in stack-top-first
-order. Arity is inferred from immediate add_sp cleanup, not a verified
-engine signature. Recovery stops at known branch/entry boundaries or a
-nonliteral instruction. `candidate` records identify literal values matching
-TEXT entries ending in SHP/PAL/CPS; these are not confirmed resource uses.
-Tested on E123: 60 scripts, zero parse failures, 12248 calls, 8006 complete
-literal sequences, 3590 candidate matches. No VM or palette changes.
+Записи `call` содержат адрес слова, ID функции движка, предполагаемое количество аргументов (-1, если неизвестно), статус восстановления и явные аргументы в порядке от вершины стека. Количество аргументов выводится из непосредственно следующей очистки стека add_sp, а не из проверенной сигнатуры движка. Восстановление прекращается на известных границах ветвлений или точек входа либо при инструкции без явного значения. Записи `candidate` определяют явные значения, соответствующие записям TEXT, оканчивающимся на SHP/PAL/CPS; это не подтверждённое использование ресурсов. Проверено на E123: 60 скриптов, ноль ошибок разбора, 12248 вызовов, 8006 полных последовательностей явных аргументов, 3590 совпадений кандидатов. Виртуальная машина и палитры не изменены.
 
-## 0.6.1-preview — linear EMC2 disassembly
+## 0.6.1-preview — линейное дизассемблирование EMC2
 
-`lol-emc` now additionally emits `ins` records: word address, provisional
-mnemonic, operand, next word address. The decoder distinguishes inline
-jump targets, signed byte operands and following signed 16-bit operands.
-Engine call IDs are printed unsigned. Raw word records remain available.
-Tested on all 60 E123 scripts (108325 decoded instructions, no parse errors).
-This is a linear decoder, not a VM; opcode semantics and control-flow
-reachability are not fully verified. Engine function names and argument
-signatures are not established.
+`lol-emc` дополнительно создаёт записи `ins`: адрес слова, предварительная мнемоника, операнд, адрес следующего слова. Декодер различает встроенные адреса переходов, знаковые байтовые операнды и следующие за инструкцией знаковые 16-битные операнды. ID вызовов движка выводятся как беззнаковые значения. Записи исходных слов остаются доступными. Проверены все 60 скриптов E123 (108325 декодированных инструкций, без ошибок разбора). Это линейный декодер, а не виртуальная машина; семантика кодов операций и достижимость по потоку управления проверены не полностью. Имена функций движка и сигнатуры аргументов не установлены.
 
-## 0.6.0-preview — EMC2 structural inspection
+## 0.6.0-preview — исследование структуры EMC2
 
-New `lol-emc` utility: `./lol-emc extracted > emc2-index.tsv` or
-`./lol-emc extracted/CHAPTER1/LEVEL1.INI`. Exports chunk sizes, TEXT
-indices and strings, ORDR entries and raw big-endian DATA words.
-The supplied E123 files store the total file length in the FORM size field,
-not the conventional IFF length minus eight. Tested all 60 EMC2 scripts
-(29 level INI/INF pairs plus ITEM and ONETIME), zero structural failures.
-This is a structural inspector, not a disassembler or VM. Raw DATA words
-are not necessarily individual instructions. Monster export remains
-unchanged (65 exports, zero failures); runtime palette, layers and names
-remain unresolved.
+Новая утилита `lol-emc`: `./lol-emc extracted > emc2-index.tsv` или `./lol-emc extracted/CHAPTER1/LEVEL1.INI`. Экспортирует размеры блоков, индексы и строки TEXT, записи ORDR и исходные слова DATA в порядке big-endian. В предоставленных файлах E123 поле размера FORM хранит полную длину файла, а не принятую в IFF длину за вычетом восьми байт. Проверены все 60 скриптов EMC2 (29 пар INI/INF уровней, а также ITEM и ONETIME), ноль структурных ошибок. Это анализатор структуры, а не дизассемблер или виртуальная машина. Исходные слова DATA не обязательно являются отдельными инструкциями. Экспорт монстров не изменён (65 экспортов, ноль ошибок); игровые палитры, слои и имена остаются нерешёнными.
 
 ## 0.5.3-preview
-Monster resource lookup now prefers the level archive, then GENERAL, then a unique global match. Ambiguous global matches are reported rather than silently selected. Repeated text references are deduplicated per level. Frame roles are explicitly provisional. Palette selection and monster identification remain heuristic; no EMC2 execution or layer composition is implemented. Tested against extracted English E123: 65 exports, zero reported failures.
+
+При поиске ресурсов монстров теперь приоритет отдаётся архиву уровня, затем GENERAL, затем однозначному глобальному совпадению. Неоднозначные глобальные совпадения отражаются в отчёте, а не выбираются без предупреждения. Повторяющиеся текстовые ссылки объединяются в пределах уровня. Назначения кадров явно обозначены как предварительные. Выбор палитр и идентификация монстров остаются эвристическими; выполнение EMC2 и композиция слоёв не реализованы. Проверено на извлечённой английской E123: 65 экспортов, ноль зарегистрированных ошибок.
 
 ## 0.5.2-preview
 
-Read EMC2 TEXT via its big-endian offset table rather than scanning the
-binary table as null-terminated strings. This restores first-string palette
-references. Tested on the complete English E123 extraction: 64 exports,
-zero failures; 9 exports use explicit PAL candidates and 55 use fallback.
-Runtime palette application and monster opcode interpretation remain unverified.
+TEXT EMC2 читается по таблице смещений в порядке big-endian вместо сканирования бинарной таблицы как строк, завершающихся нулём. Это восстанавливает ссылки на палитры в первой строке. Проверено на полной выгрузке английской E123: 64 экспорта, ноль ошибок; 9 экспортов используют явные кандидаты PAL, 55 — запасную палитру. Применение палитр во время игры и интерпретация кодов операций монстров не подтверждены.
 
 ## 0.5.1-preview
 
-Monster palette lookup now prefers the chapter directory, then GENERAL.
-Palette lengths and VGA component ranges are validated. Script-referenced PAL
-files are candidates, not verified runtime monster palettes; PLAYFLD.CPS is a
-fallback. Catalog marks these exports provisional. Each export includes
-frames.tsv with tentative frame roles; color-table and additional-layer frames
-are retained unchanged for investigation. No runtime layer composition or
-monster-specific recoloring is implemented yet.
+При поиске палитр монстров теперь приоритет отдаётся каталогу главы, затем GENERAL. Проверяются размеры палитр и диапазоны компонентов VGA. Файлы PAL, на которые ссылаются скрипты, являются кандидатами, а не проверенными игровыми палитрами монстров; PLAYFLD.CPS используется как запасная палитра. В каталоге такие экспорты обозначены как предварительные. Каждый экспорт включает frames.tsv с предполагаемым назначением кадров; кадры цветовых таблиц и дополнительных слоёв сохраняются без изменений для исследования. Композиция игровых слоёв и индивидуальная перекраска монстров пока не реализованы.
 
-## v0.5-preview: level monster resources
+## v0.5-preview — ресурсы монстров по уровням
 
-`./lol-monsters extracted output-monsters` scans LEVEL*.INI EMC2 TEXT chunks,
-exports referenced SHP candidates by level and writes catalog.tsv. Known scenery
-and door resources are excluded by filename. Original resource identifiers are
-retained. Explicit PAL references are used as candidate palettes; otherwise
-PLAYFLD.CPS is used. This is not an emulation of the level script: palette
-selection, color remaps, overlay composition and animation semantics are not
-verified. All raw frames (including possible metadata frames) are exported.
+`./lol-monsters extracted output-monsters` сканирует блоки TEXT EMC2 в LEVEL*.INI, экспортирует упомянутые кандидаты SHP по уровням и записывает catalog.tsv. Известные ресурсы декораций и дверей исключаются по имени файла. Исходные идентификаторы ресурсов сохранены. Явные ссылки PAL используются как кандидаты палитр; иначе используется PLAYFLD.CPS. Это не эмуляция скрипта уровня: выбор палитр, преобразование цветов, композиция наложений и семантика анимаций не подтверждены. Экспортируются все исходные кадры (включая возможные кадры метаданных).
 
-## v0.4 — named inventory export
+## v0.4 — именованный экспорт инвентаря
 
-`make` builds `lol-export` (C++17, libpng, libwebp).
+`make` собирает `lol-export` (C++17, libpng, libwebp).
 
 ```
 ./lol-shapes extracted/GENERAL/ITEMICN.SHP extracted/GENERAL/PLAYFLD.CPS frames
 ./lol-export items.tsv frames named
 ```
 
-Exports original-size PNG and centered lossless 64x64 WebP using nearest-neighbor scaling. English names are normalized to lowercase ASCII with underscores. Identical name/frame pairs share a file; same names with different frames receive the actual frame index as suffix. Catalog retains all rows. ID 0 is excluded from image export. Other service objects are not filtered. Animated/state-dependent items use their base frame only (flag 0x200). Mapping verified against ScummVM engines/kyra/engine/lol.cpp, getItemIconShapePtr. Monster palettes and world-item mapping remain unverified and are not included in named export.
+Экспортируются PNG исходного размера и центрированные WebP 64×64 без потерь с масштабированием методом ближайшего соседа. Английские имена нормализуются в строчный ASCII с подчёркиваниями. Одинаковые пары «имя/кадр» используют общий файл; одинаковые имена с разными кадрами получают суффикс с фактическим индексом кадра. Каталог сохраняет все строки. ID 0 исключён из экспорта изображений. Другие служебные объекты не фильтруются. Анимированные предметы и предметы, зависящие от состояния, используют только базовый кадр (флаг 0x200). Соответствия проверены по ScummVM engines/kyra/engine/lol.cpp, getItemIconShapePtr. Палитры монстров и соответствие изображений предметов в игровом мире не подтверждены и не включены в именованный экспорт.
 
-## v0.3 - item properties
-`make lol-items` builds a restricted EMC2 constant-expression reader for the E123 ONETIME.INF initialization script, not a general script VM. Run:
+## v0.3 — свойства предметов
+
+`make lol-items` собирает ограниченный анализатор константных выражений EMC2 для скрипта инициализации E123 ONETIME.INF, а не универсальную виртуальную машину скриптов. Запуск:
 
     ./lol-items extracted/GENERAL/ONETIME.INF lands-en.tsv lands-ru.tsv > items.tsv
 
-The output includes all 285 property records, raw 16-bit fields and names resolved by masking the string ID with 0x3fff. Russian names are joined by string index, not verified against Russian ONETIME.INF. Shape field is raw; inventory/world frame mapping and monster palettes remain unverified. Some records represent effects or internal objects, not collectible items. Reference: ScummVM engines/kyra/script/script_lol.cpp and script.cpp.
+Результат включает все 285 записей свойств, исходные 16-битные поля и имена, определённые маскированием ID строки значением 0x3fff. Русские имена сопоставляются по индексу строки и не проверены по русскому ONETIME.INF. Поле графического индекса сохраняется без преобразования; соответствие кадров инвентаря и игрового мира, а также палитры монстров остаются непроверенными. Некоторые записи представляют эффекты или внутренние объекты, а не предметы, которые можно подобрать. Источник: ScummVM engines/kyra/script/script_lol.cpp и script.cpp.
 
-## v0.2 — SHP graphics
-Dependencies: `sudo apt install g++ make pkg-config libpng-dev libwebp-dev`.
-English floppy extraction: `./lol-extract --en extract game extracted`.
-Russian floppy extraction: `./lol-extract extract game extracted`.
-Export: `./lol-shapes extracted/GENERAL/ITEMICN.SHP extracted/GENERAL/PLAYFLD.CPS icons`.
-The palette can be a 768-byte VGA PAL or a CPS with embedded palette.
-PNG and lossless WebP retain native dimensions and transparent pixels.
-All 95 SHP resources in supplied English ZIP decoded with PLAYFLD palette;
-monster palette selection and item name mapping remain unverified.
-Frame numbers are original zero-based indices, not item IDs.
-English compression dictionary from supplied lollibs Translation.cpp (GPL).
+## v0.2 — графика SHP
+
+Зависимости: `sudo apt install g++ make pkg-config libpng-dev libwebp-dev`.
+Извлечение английской дискетной версии: `./lol-extract --en extract game extracted`.
+Извлечение русской дискетной версии: `./lol-extract extract game extracted`.
+Экспорт: `./lol-shapes extracted/GENERAL/ITEMICN.SHP extracted/GENERAL/PLAYFLD.CPS icons`.
+Палитра может быть 768-байтовым VGA PAL или CPS со встроенной палитрой.
+PNG и WebP без потерь сохраняют исходные размеры и прозрачные пиксели.
+Все 95 ресурсов SHP предоставленного английского ZIP декодированы с палитрой PLAYFLD; выбор палитр монстров и соответствие имён предметов остаются непроверенными.
+Номера кадров — исходные индексы с нуля, а не ID предметов.
+Словарь английского сжатия взят из предоставленного lollibs Translation.cpp (GPL).
 
 ## Первоначальная версия — распаковщик PAK
 
