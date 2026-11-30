@@ -1,0 +1,1203 @@
+{
+  "schema_version": 1,
+  "maps": {
+    "level01": {
+      "resources": {
+        "CMZ": [
+          "5882e28e353f69b7e7ce184d34f4071911021fe4665920cec14466b355ece1b4"
+        ],
+        "WLL": [
+          "8b15d73066b1a0504802d69c562a1965027e70ab0bfc875efc13c1884919c492"
+        ],
+        "XXX": [
+          "07b605c536040d15c0a3f382949e68c42204657a6e63ef3a7e2a0a40fb7ae78b"
+        ],
+        "INF": [
+          "91a6b3e34876909319e0812605050f7acc0c3fde7c56770b749f8e5c6550c200",
+          "9fe9ee0e26ae20f71759ce2b3d4a2b60f8cbd6e340c11e6d3bac4c72d1783196"
+        ],
+        "INI": [
+          "a175e2a753fe93043efc12430e5cd311f9bd0c199116e35bedeed6266937a862"
+        ]
+      },
+      "faces": [
+        {
+          "source": 392,
+          "direction": 1,
+          "target": 393,
+          "before": [
+            72,
+            2,
+            1,
+            71
+          ],
+          "wall_id": 71,
+          "before_shape": 14,
+          "shape": 31,
+          "evidence": {
+            "kind": "inf-reference",
+            "script": "INF",
+            "operations": [
+              {
+                "opcode": 0,
+                "args": [
+                  393,
+                  3,
+                  58
+                ],
+                "pc_ru": 4634,
+                "pc_en": [
+                  4630
+                ]
+              }
+            ],
+            "alternative_ids": [
+              58
+            ]
+          }
+        }
+      ]
+    },
+    "level07-emerald": {
+      "resources": {
+        "CMZ": [
+          "32786930c908d3bfca047e0518d7063f696f6bfd26b4fab2bda4cea1598b35af"
+        ],
+        "WLL": [
+          "9182d1426da20452531850c7f27bf15edc17009969a1ff933901b7fd667cf0d0"
+        ],
+        "XXX": [
+          "5f1cb038367c6a11da471b6a20e5ea8ba78729f0c20fe377c4014e0d7b80838c"
+        ],
+        "INF": [
+          "7e69e8276233fbb4ca2a2966be96a94597a0a4d8e08e9ef529bb8c34e4d61fe3",
+          "fc234a648453240a5eddef559d51981ab75dfb6cd53cfe34a4561446ebdeb93e"
+        ],
+        "INI": [
+          "192a3e11a87586ab8d47d3702258d90b88c832e6e4e3b63b495b3f1e3ddea9b3"
+        ]
+      },
+      "faces": [
+        {
+          "source": 490,
+          "direction": 2,
+          "target": 522,
+          "before": [
+            42,
+            1,
+            2,
+            2
+          ],
+          "wall_id": 42,
+          "before_shape": 15,
+          "shape": 31,
+          "evidence": {
+            "kind": "inf-reference",
+            "script": "INF",
+            "operations": [
+              {
+                "opcode": 0,
+                "args": [
+                  522,
+                  -1,
+                  0
+                ],
+                "pc_ru": 2268,
+                "pc_en": [
+                  2272
+                ]
+              },
+              {
+                "opcode": 0,
+                "args": [
+                  522,
+                  -1,
+                  1
+                ],
+                "pc_ru": 2290,
+                "pc_en": [
+                  2294
+                ]
+              }
+            ],
+            "alternative_ids": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "source": 463,
+          "direction": 0,
+          "target": 431,
+          "before": [
+            38,
+            38,
+            38,
+            38
+          ],
+          "wall_id": 38,
+          "before_shape": 11,
+          "shape": 31,
+          "evidence": {
+            "kind": "inf-reference",
+            "script": "INF",
+            "operations": [
+              {
+                "opcode": 0,
+                "args": [
+                  431,
+                  -1,
+                  0
+                ],
+                "pc_ru": 2457,
+                "pc_en": [
+                  2461
+                ]
+              }
+            ],
+            "alternative_ids": [
+              0
+            ]
+          }
+        },
+        {
+          "source": 430,
+          "direction": 1,
+          "target": 431,
+          "before": [
+            38,
+            38,
+            38,
+            38
+          ],
+          "wall_id": 38,
+          "before_shape": 11,
+          "shape": 31,
+          "evidence": {
+            "kind": "inf-reference",
+            "script": "INF",
+            "operations": [
+              {
+                "opcode": 0,
+                "args": [
+                  431,
+                  -1,
+                  0
+                ],
+                "pc_ru": 2457,
+                "pc_en": [
+                  2461
+                ]
+              }
+            ],
+            "alternative_ids": [
+              0
+            ]
+          }
+        },
+        {
+          "source": 432,
+          "direction": 3,
+          "target": 431,
+          "before": [
+            38,
+            38,
+            38,
+            38
+          ],
+          "wall_id": 38,
+          "before_shape": 11,
+          "shape": 31,
+          "evidence": {
+            "kind": "inf-reference",
+            "script": "INF",
+            "operations": [
+              {
+                "opcode": 0,
+                "args": [
+                  431,
+                  -1,
+                  0
+                ],
+                "pc_ru": 2457,
+                "pc_en": [
+                  2461
+                ]
+              }
+            ],
+            "alternative_ids": [
+              0
+            ]
+          }
+        },
+        {
+          "source": 431,
+          "direction": 1,
+          "target": 432,
+          "before": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "wall_id": 0,
+          "before_shape": 31,
+          "shape": 11,
+          "evidence": {
+            "kind": "inf-subroutine-reference",
+            "entry": 2402,
+            "clear_pc_ru": 2457,
+            "call_pc_ru": 2465,
+            "subroutine_ru": 390,
+            "set_wall_pc_ru": 393,
+            "alternative_ids": [
+              38
+            ]
+          }
+        }
+      ]
+    },
+    "level08-emerald": {
+      "resources": {
+        "CMZ": [
+          "8d91059ee714ae867e12c698ba58c6ef1fa638c964f06c2415c746e68f512608"
+        ],
+        "WLL": [
+          "ae9b9f76eeae6148a172a8f7870614143158532cff9d954535d53a10c98e84a7"
+        ],
+        "XXX": [
+          "bcedf13212fb1d4f71b4133ae676f417bf227546ea7a7071a630d3469222019f"
+        ],
+        "INF": [
+          "94a9e4eafe891fc4030e466b3655aac809ddfdb947239df2acb702f0fc28445a",
+          "d4a8d04b92d9fd42be4271ee31d6579114062eab21d2cc7d12abf53e4e614f84"
+        ],
+        "INI": [
+          "e944c745150150ba5fbdef4b68bb289c9a50ee577781e64db3fbb6185e1a9343"
+        ]
+      },
+      "faces": [
+        {
+          "source": 429,
+          "direction": 0,
+          "target": 397,
+          "before": [
+            2,
+            2,
+            1,
+            1
+          ],
+          "wall_id": 1,
+          "before_shape": 31,
+          "shape": 14,
+          "evidence": {
+            "kind": "inf-reference",
+            "script": "INF",
+            "operations": [
+              {
+                "opcode": 0,
+                "args": [
+                  397,
+                  2,
+                  45
+                ],
+                "pc_ru": 2412,
+                "pc_en": [
+                  2413
+                ]
+              }
+            ],
+            "alternative_ids": [
+              45
+            ]
+          }
+        }
+      ]
+    },
+    "level09": {
+      "resources": {
+        "CMZ": [
+          "e1985b716e6f2f45a15f5690c4e9435d5a3c82b5f4b3c731d008b5796c45bb06"
+        ],
+        "WLL": [
+          "3f3848a850c2c0b369859b848428afc07479ed2bf7198936b3910f83bbcb21a5"
+        ],
+        "XXX": [
+          "30ee1478a1b0accc7ba70e3eee66343e2be44f4ceb5b6d8e14afdec101bbfddf"
+        ],
+        "INF": [
+          "4bda3c6060b8e1ae2d26aedee36eaa8bf5217dc14204693b4b1f35f523952d8e",
+          "98776cb1764dfcad0d0b7784c30bfddcc6ba48ab9315eb236f604b63146e95f4"
+        ],
+        "INI": [
+          "2d301d7714a79ec61799d6add13e91bb0a6c6f869a3dc521a639f6f616a65660"
+        ]
+      },
+      "faces": [
+        {
+          "source": 220,
+          "direction": 3,
+          "target": 219,
+          "before": [
+            2,
+            29,
+            1,
+            1
+          ],
+          "wall_id": 29,
+          "before_shape": 15,
+          "shape": 14,
+          "evidence": {
+            "kind": "inf-reference",
+            "script": "INF",
+            "operations": [
+              {
+                "opcode": 0,
+                "args": [
+                  219,
+                  1,
+                  45
+                ],
+                "pc_ru": 1730,
+                "pc_en": [
+                  1731
+                ]
+              }
+            ],
+            "alternative_ids": [
+              45
+            ]
+          }
+        }
+      ]
+    },
+    "level13": {
+      "resources": {
+        "CMZ": [
+          "7314d2e67a36ed13ebcc9fc1dc6443c667a1902aae086fbf900c54e881d4e61a"
+        ],
+        "WLL": [
+          "eee9ec59404a694f4db8a4f9874305c41826fb3a05bd6b6a59ef295f9cfe8daa"
+        ],
+        "XXX": [
+          "76c0b61397e6bbe79658c45e4569949fea81c320f1825149d77b7a28f62f0424"
+        ],
+        "INF": [
+          "150ab4496e0a523aee953d3c8cefea840552fa6fb9a4a9b50d88bc44037a2231",
+          "501cf90afa646ae90ad7869825b885117ad05c3d5d2346255221730d50e46bb0"
+        ],
+        "INI": [
+          "e85605f37c56a1ce3c0c473c533890d2bbbec0d251c7eb007e7ab9374007e9b8"
+        ]
+      },
+      "faces": [
+        {
+          "source": 346,
+          "direction": 0,
+          "target": 314,
+          "before": [
+            38,
+            38,
+            38,
+            38
+          ],
+          "wall_id": 38,
+          "before_shape": 11,
+          "shape": 31,
+          "evidence": {
+            "kind": "inf-reference",
+            "script": "INF",
+            "operations": [
+              {
+                "opcode": 0,
+                "args": [
+                  314,
+                  -1,
+                  0
+                ],
+                "pc_ru": 1462,
+                "pc_en": [
+                  1468
+                ]
+              }
+            ],
+            "alternative_ids": [
+              0
+            ]
+          }
+        },
+        {
+          "source": 282,
+          "direction": 2,
+          "target": 314,
+          "before": [
+            38,
+            38,
+            38,
+            38
+          ],
+          "wall_id": 38,
+          "before_shape": 11,
+          "shape": 31,
+          "evidence": {
+            "kind": "inf-reference",
+            "script": "INF",
+            "operations": [
+              {
+                "opcode": 0,
+                "args": [
+                  314,
+                  -1,
+                  0
+                ],
+                "pc_ru": 1462,
+                "pc_en": [
+                  1468
+                ]
+              }
+            ],
+            "alternative_ids": [
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "level14": {
+      "resources": {
+        "CMZ": [
+          "09a22e1ca6305ffbbacc9809685ce0b6d3ad3890974a91c4558d411be97524de"
+        ],
+        "WLL": [
+          "aff48b25844b4293f03132e75937165d8838616022f6deef260b71f8c80df1f4"
+        ],
+        "XXX": [
+          "305291d82ec8ec401d8dfc50f3ee43ede448644d9c3c01bf4b0cfcac32773762"
+        ],
+        "INF": [
+          "1df22145f9fa749ba3c4466c952c31ed130a2f7c2a92cda265f467cf0ed83ff9",
+          "3d778f5e437f080373a5993fe761a507fb6d250bb9c0e4ac9e233a25a78a0a4d"
+        ],
+        "INI": [
+          "f5b182cec544285a536bcecfc899cc061ea88a828f8d3dcdd35b11630fd30a13"
+        ]
+      },
+      "faces": [
+        {
+          "source": 508,
+          "direction": 1,
+          "target": 509,
+          "before": [
+            67,
+            67,
+            67,
+            67
+          ],
+          "wall_id": 67,
+          "before_shape": 11,
+          "shape": 31,
+          "evidence": {
+            "kind": "inf-reference",
+            "script": "INF",
+            "operations": [
+              {
+                "opcode": 0,
+                "args": [
+                  509,
+                  -1,
+                  29
+                ],
+                "pc_ru": 1369,
+                "pc_en": [
+                  1373
+                ]
+              },
+              {
+                "opcode": 0,
+                "args": [
+                  509,
+                  -1,
+                  30
+                ],
+                "pc_ru": 2310,
+                "pc_en": [
+                  2315
+                ]
+              }
+            ],
+            "alternative_ids": [
+              29,
+              30
+            ]
+          }
+        },
+        {
+          "source": 477,
+          "direction": 2,
+          "target": 509,
+          "before": [
+            67,
+            67,
+            67,
+            67
+          ],
+          "wall_id": 67,
+          "before_shape": 11,
+          "shape": 31,
+          "evidence": {
+            "kind": "inf-reference",
+            "script": "INF",
+            "operations": [
+              {
+                "opcode": 0,
+                "args": [
+                  509,
+                  -1,
+                  29
+                ],
+                "pc_ru": 1369,
+                "pc_en": [
+                  1373
+                ]
+              },
+              {
+                "opcode": 0,
+                "args": [
+                  509,
+                  -1,
+                  30
+                ],
+                "pc_ru": 2310,
+                "pc_en": [
+                  2315
+                ]
+              }
+            ],
+            "alternative_ids": [
+              29,
+              30
+            ]
+          }
+        },
+        {
+          "source": 419,
+          "direction": 1,
+          "target": 420,
+          "before": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "wall_id": 0,
+          "before_shape": 31,
+          "shape": 11,
+          "evidence": {
+            "kind": "pit-handler-reference",
+            "entry_ru": 2954,
+            "subroutine_ru": 1040,
+            "wall_test_pc_ru": 1045,
+            "alternative_ids": [
+              38
+            ]
+          }
+        }
+      ]
+    },
+    "level19": {
+      "resources": {
+        "CMZ": [
+          "55aee190e3d85490f1de28d36983b988fbccc97316727dfa99d1a10cc0d32b3c"
+        ],
+        "WLL": [
+          "c85048d174da103e18263c9cfc7c3bdceb13e5440ba029a737e2967890d73c4f"
+        ],
+        "XXX": [
+          "2fdd7813e427f619189aa45c3e40340b83053fe2b2f23d069373b1a3e97ce5ce"
+        ],
+        "INF": [
+          "774634ff1f075b586fe1ae71fed8b23a7f37eada5ef5654409c6a0e68dec2c67",
+          "cd09d1d2b2161b6b7b3ba06e993abaa69eabda59a56395c08ff809ac1bc07cdf"
+        ],
+        "INI": [
+          "c8d6ad9c375bd5708e57c2dc3c624914e71c767333535db8200e29cd91ed738e"
+        ]
+      },
+      "faces": [
+        {
+          "source": 38,
+          "direction": 0,
+          "target": 6,
+          "before": [
+            1,
+            1,
+            30,
+            2
+          ],
+          "wall_id": 30,
+          "before_shape": 14,
+          "shape": 31,
+          "evidence": {
+            "kind": "inf-reference",
+            "script": "INF",
+            "operations": [
+              {
+                "opcode": 0,
+                "args": [
+                  6,
+                  2,
+                  78
+                ],
+                "pc_ru": 834,
+                "pc_en": [
+                  844
+                ]
+              }
+            ],
+            "alternative_ids": [
+              78
+            ]
+          }
+        },
+        {
+          "source": 69,
+          "direction": 3,
+          "target": 68,
+          "before": [
+            1,
+            30,
+            43,
+            2
+          ],
+          "wall_id": 30,
+          "before_shape": 14,
+          "shape": 31,
+          "evidence": {
+            "kind": "inf-reference",
+            "script": "INF",
+            "operations": [
+              {
+                "opcode": 0,
+                "args": [
+                  68,
+                  1,
+                  77
+                ],
+                "pc_ru": 829,
+                "pc_en": [
+                  839
+                ]
+              }
+            ],
+            "alternative_ids": [
+              77
+            ]
+          }
+        },
+        {
+          "source": 71,
+          "direction": 3,
+          "target": 70,
+          "before": [
+            73,
+            30,
+            72,
+            75
+          ],
+          "wall_id": 30,
+          "before_shape": 14,
+          "shape": 31,
+          "evidence": {
+            "kind": "inf-reference",
+            "script": "INF",
+            "operations": [
+              {
+                "opcode": 0,
+                "args": [
+                  70,
+                  1,
+                  79
+                ],
+                "pc_ru": 839,
+                "pc_en": [
+                  849
+                ]
+              }
+            ],
+            "alternative_ids": [
+              79
+            ]
+          }
+        },
+        {
+          "source": 102,
+          "direction": 2,
+          "target": 134,
+          "before": [
+            30,
+            1,
+            2,
+            2
+          ],
+          "wall_id": 30,
+          "before_shape": 14,
+          "shape": 31,
+          "evidence": {
+            "kind": "inf-reference",
+            "script": "INF",
+            "operations": [
+              {
+                "opcode": 0,
+                "args": [
+                  134,
+                  0,
+                  76
+                ],
+                "pc_ru": 824,
+                "pc_en": [
+                  834
+                ]
+              }
+            ],
+            "alternative_ids": [
+              76
+            ]
+          }
+        }
+      ]
+    },
+    "level21": {
+      "resources": {
+        "CMZ": [
+          "e0a1af18e43593ab74d1a23948c9885341298b99d14b6b636807ec52f84384c2"
+        ],
+        "WLL": [
+          "2b9780b93ac49ab768772ddfc9c3e29482e274e31b05e34bdc47e22c25cea831"
+        ],
+        "XXX": [
+          "0edee1d07ca1ba6560f14f455998d5de93ac0b8bbbb32d14ad22fab6bbf61da3"
+        ],
+        "INF": [
+          "828f63c7391f99b3aaa7122370a795b8ce572c725f6a4d73e57d0c0b5f5d6f14",
+          "ddc816a410e14476b2e9eff492925248bbc0c3b3832711e5c222d9c1586fe989"
+        ],
+        "INI": [
+          "ec2891bd831a8cafb4470d015a07ff8ea33af94dd7aca936ab9a1695f6975742"
+        ]
+      },
+      "faces": [
+        {
+          "source": 176,
+          "direction": 0,
+          "target": 144,
+          "before": [
+            1,
+            1,
+            31,
+            78
+          ],
+          "wall_id": 31,
+          "before_shape": 18,
+          "shape": 31,
+          "evidence": {
+            "kind": "inf-reference",
+            "script": "INF",
+            "operations": [
+              {
+                "opcode": 0,
+                "args": [
+                  144,
+                  2,
+                  74
+                ],
+                "pc_ru": 1241,
+                "pc_en": [
+                  1242
+                ]
+              }
+            ],
+            "alternative_ids": [
+              74
+            ]
+          }
+        }
+      ]
+    },
+    "level23": {
+      "resources": {
+        "CMZ": [
+          "6967f04fa48b46fd049558cd7a447c35eac2a2d9e97cc7077a93040c796e7b0e"
+        ],
+        "WLL": [
+          "ec35b6e0719e47e02fd8213847fb724f57c07dac1330d1de799f331751350ea0"
+        ],
+        "XXX": [
+          "c4b13f1b4e77e7aadf0ca1ad843e0f1ae42097f4c4982fa18ebd3a55fa362f86"
+        ],
+        "INF": [
+          "221892d8aece1c5f846ce09437a1c25d0ef0e705b5c8e28c51714ed653ca74c7",
+          "80c33e99963fed4ed7885de725be8d5c81dc70717cd874c03b78949f82645fe6"
+        ],
+        "INI": [
+          "896d372636294731e7c8211c97b998e6f3c24b2def633401f7a2a5275c10b097",
+          "af769b2ca327d627c81f1a59e5381df8cc21210f5572586fc3c54014720bfda3"
+        ]
+      },
+      "faces": [
+        {
+          "source": 322,
+          "direction": 2,
+          "target": 354,
+          "before": [
+            40,
+            40,
+            40,
+            40
+          ],
+          "wall_id": 40,
+          "before_shape": 17,
+          "shape": 31,
+          "evidence": {
+            "kind": "inf-reference",
+            "script": "INF",
+            "operations": [
+              {
+                "opcode": 52,
+                "args": [
+                  354,
+                  -1,
+                  0,
+                  40
+                ],
+                "pc_ru": 2739,
+                "pc_en": [
+                  2746,
+                  3012,
+                  3078
+                ]
+              }
+            ],
+            "alternative_ids": [
+              0
+            ]
+          }
+        },
+        {
+          "source": 355,
+          "direction": 3,
+          "target": 354,
+          "before": [
+            40,
+            40,
+            40,
+            40
+          ],
+          "wall_id": 40,
+          "before_shape": 17,
+          "shape": 31,
+          "evidence": {
+            "kind": "inf-reference",
+            "script": "INF",
+            "operations": [
+              {
+                "opcode": 52,
+                "args": [
+                  354,
+                  -1,
+                  0,
+                  40
+                ],
+                "pc_ru": 2739,
+                "pc_en": [
+                  2746,
+                  3012,
+                  3078
+                ]
+              }
+            ],
+            "alternative_ids": [
+              0
+            ]
+          }
+        },
+        {
+          "source": 768,
+          "direction": 0,
+          "target": 736,
+          "before": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "wall_id": 25,
+          "before_shape": 31,
+          "shape": 11,
+          "evidence": {
+            "kind": "pit-handler-reference",
+            "entry_ru": 2443,
+            "subroutine_ru": 1237,
+            "wall_test_pc_ru": 1242,
+            "alternative_ids": [
+              47
+            ]
+          }
+        },
+        {
+          "source": 737,
+          "direction": 3,
+          "target": 736,
+          "before": [
+            25,
+            25,
+            25,
+            25
+          ],
+          "wall_id": 25,
+          "before_shape": 31,
+          "shape": 11,
+          "evidence": {
+            "kind": "pit-handler-reference",
+            "entry_ru": 2443,
+            "subroutine_ru": 1237,
+            "wall_test_pc_ru": 1242,
+            "alternative_ids": [
+              47
+            ]
+          }
+        }
+      ]
+    },
+    "level28": {
+      "resources": {
+        "CMZ": [
+          "51c67bf67fcde4e7460b44d26cf74e6b054999b32bff83e7bb43fe68c4ffa0ed"
+        ],
+        "WLL": [
+          "e25b144349078b11100650d2ed037957c7c8f93b4087a3413924abe4d5b56c9c"
+        ],
+        "XXX": [
+          "3dcccad160a91409c94e77387881f963e62f3cdfa2bed5360b506c1a2910acab"
+        ],
+        "INF": [
+          "07cece0291ee9013c93de4ce3d5de39ececa0cda0888b31357a98959ef8f44df",
+          "34c52db8fe059b41675d9a325b57eea35e7f7081e2d393cde1d137ed4cf4578b"
+        ],
+        "INI": [
+          "7a20add5cb5d157f69eb0272bd649ed9425fb2a0700a37123da9300ba7b26be8"
+        ]
+      },
+      "faces": [
+        {
+          "source": 744,
+          "direction": 0,
+          "target": 712,
+          "before": [
+            1,
+            1,
+            31,
+            2
+          ],
+          "wall_id": 31,
+          "before_shape": 14,
+          "shape": 31,
+          "evidence": {
+            "kind": "inf-reference",
+            "script": "INF",
+            "operations": [
+              {
+                "opcode": 0,
+                "args": [
+                  712,
+                  2,
+                  1
+                ],
+                "pc_ru": 1635,
+                "pc_en": [
+                  1641
+                ]
+              }
+            ],
+            "alternative_ids": [
+              1
+            ]
+          }
+        },
+        {
+          "source": 848,
+          "direction": 0,
+          "target": 816,
+          "before": [
+            2,
+            2,
+            55,
+            1
+          ],
+          "wall_id": 55,
+          "before_shape": 15,
+          "shape": 31,
+          "evidence": {
+            "kind": "inf-reference",
+            "script": "INF",
+            "operations": [
+              {
+                "opcode": 0,
+                "args": [
+                  816,
+                  -1,
+                  1
+                ],
+                "pc_ru": 1753,
+                "pc_en": [
+                  1760
+                ]
+              }
+            ],
+            "alternative_ids": [
+              1
+            ]
+          }
+        }
+      ]
+    },
+    "level22": {
+      "resources": {
+        "CMZ": [
+          "5502913649a01fed1cfff60ae1fb3e1e4a6683c278c6fdba3310018a0ec59fb9"
+        ],
+        "WLL": [
+          "da51c1a2da5a834efbe78f6a908c0fa007eb0461f0621f20ead2dc177405f9d9"
+        ],
+        "XXX": [
+          "68671ddc9a7cc87c75d4fc2fc120b0cdc2ae44070ca948d2e43fd12057675219",
+          "a2cb294666ce057b255bbb8032adb678f193a8d662b51475b5be1261bd3638af"
+        ],
+        "INF": [
+          "69db1ef6d8618aceda3b4c3c98024033a6d3080e9774e05d58b2eb200b8191d2",
+          "f38ecc3d69ed88c33b76b146ef63e0facb66594ec1a2c0f5140969f201ef2d04"
+        ],
+        "INI": [
+          "815eadaaab73e87f1bf90da1f4c22de7f7f13735d3ff0fa21f181bc6ae7a0928"
+        ]
+      },
+      "faces": [
+        {
+          "source": 134,
+          "direction": 1,
+          "target": 135,
+          "before": [
+            0,
+            63,
+            0,
+            61
+          ],
+          "wall_id": 61,
+          "before_shape": 31,
+          "shape": 13,
+          "evidence": {
+            "kind": "door-reference",
+            "reference": "image022.png",
+            "note": "native sprite match; local WLL special_type=1; runtime wall ID not inferred"
+          }
+        },
+        {
+          "source": 201,
+          "direction": 2,
+          "target": 233,
+          "before": [
+            63,
+            0,
+            61,
+            0
+          ],
+          "wall_id": 63,
+          "before_shape": 31,
+          "shape": 13,
+          "evidence": {
+            "kind": "door-reference",
+            "reference": "image022.png",
+            "note": "native sprite match; local WLL special_type=1; runtime wall ID not inferred"
+          }
+        },
+        {
+          "source": 547,
+          "direction": 1,
+          "target": 548,
+          "before": [
+            0,
+            63,
+            0,
+            61
+          ],
+          "wall_id": 61,
+          "before_shape": 31,
+          "shape": 13,
+          "evidence": {
+            "kind": "door-reference",
+            "reference": "image022.png",
+            "note": "native sprite match; local WLL special_type=1; runtime wall ID not inferred"
+          }
+        }
+      ]
+    },
+    "level29": {
+      "resources": {
+        "CMZ": [
+          "758f7ac82ed934ad1b2872a7ef6b486ca6db3a07fa244d98ac59a33547e85e22"
+        ],
+        "WLL": [
+          "45f913a2b2b4d622eaf0e33f6f9c8421e5b417913150490c1b7760d0be83d4bb"
+        ],
+        "XXX": [
+          "5d74f01fc93e2f22149957195a66db1ec8176388fdc5bbad9b9af3be4b8efaf8"
+        ],
+        "INF": [
+          "853a4f30f35ae568707dca7097e613feb63885e92ffa97dd7a3a04d807f24f6d",
+          "d39d5aa2e700c2cf2e401d87819f26231d29e3ffef3c6626700ca808214b6335"
+        ],
+        "INI": [
+          "368af1101577cc04d7fe681fb2428b1395e851e1cd80363b735ad4bb44adfcdc",
+          "a58280a87d3b3d6028b92a85d277795b32046c33467d99092752c94887c8c354"
+        ]
+      },
+      "faces": [
+        {
+          "source": 877,
+          "direction": 3,
+          "target": 876,
+          "before": [
+            2,
+            57,
+            1,
+            1
+          ],
+          "wall_id": 57,
+          "before_shape": null,
+          "shape": 15,
+          "evidence": {
+            "kind": "prior-wll-reference",
+            "reference": "image032.png",
+            "prior_levels": [
+              {
+                "level": 27,
+                "sha256": [
+                  "8b521a946599aba24b34843746f683d09782e820ff9bf58c1b827f7c70cda340"
+                ]
+              },
+              {
+                "level": 28,
+                "sha256": [
+                  "e25b144349078b11100650d2ed037957c7c8f93b4087a3413924abe4d5b56c9c"
+                ]
+              }
+            ]
+          },
+          "automap": 207,
+          "wall_flags": 7,
+          "special_type": 2
+        }
+      ]
+    }
+  }
+}

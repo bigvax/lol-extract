@@ -1,0 +1,33 @@
+reference	map	state	ref_cells	before_cells	after_cells	before_missing	before_extra	after_missing	after_extra	after_missing_xy	after_extra_xy	shift_x	shift_y
+image001.png	level01	selected	52	52	52	0	0	0	0			-4	-2
+image002.png	level02	selected	60	60	60	0	0	0	0			-8	-10
+image003.png	level05	selected	30	30	30	0	0	0	0			-11	-11
+image004.png	level03	selected	94	94	94	0	0	0	0			-7	5
+image005.png	level04	selected	51	51	51	0	0	0	0			-9	-11
+image006.png	level06	early-not-exported	94	105	105	2	13	2	13	10,5;11,6	22,3;22,4;12,5;13,5;14,5;15,5;16,5;17,5;18,5;19,5;20,5;21,5;22,5	-10	-7
+image007.png	level07-emerald	selected	142	142	142	0	0	0	0			-1	-6
+image008.png	level08-emerald	selected	111	111	111	0	0	0	0			6	-5
+image009.png	level07-sapphire	selected	108	108	108	0	0	0	0			-1	-8
+image010.png	level08-sapphire	selected	111	111	111	0	0	0	0			6	-5
+image011.png	level09	selected	94	94	94	0	0	0	0			8	-7
+image012.png	level06	selected	105	105	105	0	0	0	0			-4	-7
+image013.png	level10	selected	253	253	253	0	0	0	0			0	-2
+image014.png	level11	selected	265	265	265	0	0	0	0			0	-4
+image015.png	level12	selected	147	147	147	0	0	0	0			0	-9
+image016.png	level13	selected	185	185	185	0	0	0	0			-1	-7
+image017.png	level14	selected	183	183	183	0	0	0	0			0	-8
+image018.png	level15	selected	338	338	338	0	0	0	0			0	0
+image019.png	level16	selected	104	104	104	0	0	0	0			-7	-6
+image020.png	level17	selected	270	270	270	0	0	0	0			-1	-3
+image021.png	level24	selected	199	199	199	0	0	0	0			0	1
+image022.png	level22	selected	306	306	306	0	0	0	0			-1	0
+image023.png	level18	selected	162	162	162	0	0	0	0			-7	-6
+image024.png	level20	selected	167	167	167	0	0	0	0			-7	-6
+image025.png	level21	selected	144	144	144	0	0	0	0			-7	-6
+image026.png	level19	selected	37	37	37	0	0	0	0			-3	-12
+image027.png	level23	selected	518	518	518	0	0	0	0			-1	0
+image028.png	level25	selected	32	32	32	0	0	0	0			-13	0
+image029.png	level26	selected	397	397	397	0	0	0	0			0	0
+image030.png	level27	selected	244	244	244	0	0	0	0			-1	0
+image031.png	level28	selected	356	356	356	0	0	0	0			0	0
+image032.png	level29	selected	481	481	481	0	0	0	0			0	0

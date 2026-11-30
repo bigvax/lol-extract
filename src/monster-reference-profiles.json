@@ -1,0 +1,1376 @@
+{
+  "schema": 1,
+  "scope": "Empirical first 16 cells of reference atlases; not runtime rendering. Includes approximate profiles. Verified floppy resource hashes only. Uniform alpha and alternate palette fits do not imply runtime rules.",
+  "profiles": {
+    "flspider": {
+      "shp": "CHAPTER2/FLSPIDER.SHP",
+      "palette": "level-palettes/LEVEL1.PAL",
+      "shp_sha256": "1519ddbfc0259d512697ad8f7381a58207f160631e95206fd4f1c41cc290ab5d",
+      "palette_sha256": "9affabf926448c4156cb64b9dab5ded1d97e0dfaeeeb2bf19069ac65ef6c778b",
+      "brightness_factor": 256,
+      "background_zero": true,
+      "variant": 0,
+      "layers": {},
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 16,
+        "visible_pixels": 25750,
+        "mask_missing": 0,
+        "mask_extra": 0,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    },
+    "ratman": {
+      "shp": "CHAPTER2/RATMAN.SHP",
+      "palette": "level-palettes/LEVEL12.PAL",
+      "shp_sha256": "20c322a108a1a386902138d81952c10aeae2526040615c288a56f76ef6424f17",
+      "palette_sha256": "c151213227503450fad1c0126f26df78a679a826120a06b00fff363967894b0e",
+      "brightness_factor": 256,
+      "background_zero": true,
+      "variant": 0,
+      "layers": {},
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 16,
+        "visible_pixels": 38303,
+        "mask_missing": 0,
+        "mask_extra": 0,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    },
+    "bandit": {
+      "shp": "CHAPTER2/BANDIT.SHP",
+      "palette": "level-palettes/LEVEL23.PAL",
+      "shp_sha256": "c05eea1bc935fc1c8d82e68fe7c33590e5bbb3921665c39a62e53743bb4b8212",
+      "shp_sha256_alternatives": [
+        "a5143211a7933d494ec09a0c0eea2215b0b4d1dc840f8dd609569dc8040bb700"
+      ],
+      "palette_sha256": "1ee805f58af12dd1175f5f616cb64cee2ac56ed3dc43f8b3e49b1d51e02bee16",
+      "brightness_factor": 224,
+      "background_zero": false,
+      "variant": 0,
+      "layers": {},
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 16,
+        "visible_pixels": 42698,
+        "mask_missing": 0,
+        "mask_extra": 0,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    },
+    "drkcmndr": {
+      "shp": "CHAPTER6/DRKCMNDR.SHP",
+      "palette": "level-palettes/LEVEL23.PAL",
+      "shp_sha256": "a832358f9932d6d0b5429c770bd74626da4ef36ecb1242e2969c6db345186a4b",
+      "palette_sha256": "1ee805f58af12dd1175f5f616cb64cee2ac56ed3dc43f8b3e49b1d51e02bee16",
+      "brightness_factor": 224,
+      "background_zero": true,
+      "variant": 0,
+      "layers": {},
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 16,
+        "visible_pixels": 44119,
+        "mask_missing": 0,
+        "mask_extra": 0,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    },
+    "amazon": {
+      "shp": "CHAPTER5/AMAZON.SHP",
+      "palette": "level-palettes/LEVEL18.PAL",
+      "shp_sha256": "d79f70e585493815174ffee4fd1c384ab89ac7933bed0668be80fdd64088314a",
+      "palette_sha256": "688121c0929dc245dab8ecf68da5f78b5c4a5567689a3e20fafd6e8a66b78a8b",
+      "brightness_factor": 256,
+      "background_zero": true,
+      "variant": 0,
+      "layers": {},
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 16,
+        "visible_pixels": 25286,
+        "mask_missing": 0,
+        "mask_extra": 0,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    },
+    "amazonq": {
+      "shp": "CHAPTER5/AMAZON.SHP",
+      "palette": "level-palettes/LEVEL18.PAL",
+      "shp_sha256": "d79f70e585493815174ffee4fd1c384ab89ac7933bed0668be80fdd64088314a",
+      "palette_sha256": "688121c0929dc245dab8ecf68da5f78b5c4a5567689a3e20fafd6e8a66b78a8b",
+      "brightness_factor": 256,
+      "background_zero": true,
+      "variant": 3,
+      "layers": {
+        "0": {
+          "frame": 17,
+          "dx": 1,
+          "dy": 1
+        },
+        "1": {
+          "frame": 18,
+          "dx": 1,
+          "dy": 1
+        },
+        "2": {
+          "frame": 19,
+          "dx": 1,
+          "dy": 1
+        },
+        "3": {
+          "frame": 20,
+          "dx": 1,
+          "dy": 1,
+          "exclude_index": 69
+        },
+        "4": {
+          "frame": 21,
+          "dx": 1,
+          "dy": 1
+        },
+        "5": {
+          "frame": 22,
+          "dx": 1,
+          "dy": 1
+        },
+        "6": {
+          "frame": 23,
+          "dx": 1,
+          "dy": 1
+        },
+        "7": {
+          "frame": 24,
+          "dx": 1,
+          "dy": 1
+        },
+        "8": {
+          "frame": 25,
+          "dx": 1,
+          "dy": 1
+        },
+        "9": {
+          "frame": 26,
+          "dx": 1,
+          "dy": 1
+        },
+        "10": {
+          "frame": 27,
+          "dx": 1,
+          "dy": 2
+        },
+        "11": {
+          "frame": 28,
+          "dx": 1,
+          "dy": 2
+        }
+      },
+      "variant_ranges": [
+        {
+          "first": 66,
+          "last": 70,
+          "variant": 2
+        }
+      ],
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 16,
+        "visible_pixels": 25323,
+        "mask_missing": 0,
+        "mask_extra": 0,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    },
+    "wraitht": {
+      "shp": "CHAPTER5/WRAITH.SHP",
+      "palette": "level-palettes/LEVEL19.PAL",
+      "shp_sha256": "5f5aa5b8ad9d0244848fe2d8de9d0313d02ab2b63252791f2469cc2d65a4d886",
+      "palette_sha256": "688121c0929dc245dab8ecf68da5f78b5c4a5567689a3e20fafd6e8a66b78a8b",
+      "brightness_factor": 256,
+      "background_zero": false,
+      "variant": 0,
+      "layers": {
+        "0": {
+          "frame": 17,
+          "dx": 0,
+          "dy": 0
+        },
+        "1": {
+          "frame": 18,
+          "dx": 0,
+          "dy": 0
+        },
+        "2": {
+          "frame": 19,
+          "dx": 0,
+          "dy": 0
+        },
+        "3": {
+          "frame": 20,
+          "dx": 0,
+          "dy": 0
+        },
+        "4": {
+          "frame": 21,
+          "dx": 0,
+          "dy": 0
+        },
+        "5": {
+          "frame": 22,
+          "dx": 0,
+          "dy": 0
+        },
+        "6": {
+          "frame": 23,
+          "dx": 0,
+          "dy": 0
+        },
+        "7": {
+          "frame": 24,
+          "dx": 0,
+          "dy": 0
+        },
+        "8": {
+          "frame": 25,
+          "dx": 0,
+          "dy": 0
+        },
+        "9": {
+          "frame": 26,
+          "dx": 0,
+          "dy": 0
+        },
+        "10": {
+          "frame": 27,
+          "dx": -3,
+          "dy": 10
+        },
+        "11": {
+          "frame": 28,
+          "dx": -3,
+          "dy": 10
+        },
+        "12": {
+          "frame": 29,
+          "dx": -3,
+          "dy": 10
+        }
+      },
+      "rgba_overrides": {
+        "8": [
+          28,
+          0,
+          0,
+          230
+        ],
+        "13": [
+          252,
+          252,
+          84,
+          0
+        ],
+        "14": [
+          35,
+          33,
+          81,
+          255
+        ],
+        "15": [
+          28,
+          28,
+          56,
+          179
+        ],
+        "20": [
+          0,
+          0,
+          0,
+          204
+        ],
+        "43": [
+          100,
+          104,
+          180,
+          230
+        ],
+        "44": [
+          52,
+          44,
+          140,
+          230
+        ],
+        "82": [
+          76,
+          76,
+          104,
+          230
+        ],
+        "83": [
+          60,
+          60,
+          88,
+          230
+        ],
+        "84": [
+          44,
+          44,
+          72,
+          230
+        ],
+        "85": [
+          28,
+          28,
+          56,
+          230
+        ],
+        "86": [
+          16,
+          16,
+          40,
+          230
+        ],
+        "87": [
+          8,
+          8,
+          24,
+          230
+        ]
+      },
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 16,
+        "visible_pixels": 28488,
+        "mask_missing": 0,
+        "mask_extra": 0,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    },
+    "aparitint": {
+      "shp": "CHAPTER5/APARITIN.SHP",
+      "palette": "GENERAL/FXPAL.COL",
+      "shp_sha256": "5dc834f66da3cb5243bcee0c4e13692a8bc3ba4c05d2d90e45a136e9059a656f",
+      "palette_sha256": "4506aa6a9cd9fc2bbc2848822affc3d8f41cda8178dc38929fb190c21492806e",
+      "brightness_factor": 256,
+      "background_zero": false,
+      "variant": 0,
+      "layers": {},
+      "fit_method": "all native VGA palettes, uniform alpha, fixed geometry and recolor",
+      "alpha": 204,
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 16,
+        "visible_pixels": 30569,
+        "mask_missing": 0,
+        "mask_extra": 0,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    },
+    "archrslg": {
+      "shp": "CHAPTER5/ARCHRSLG.SHP",
+      "palette": "level-palettes/LEVEL18.PAL",
+      "shp_sha256": "812aa1fe1a3599ae1f4968f260031f92a14e0aec3100edffe7e278e2a9f2120f",
+      "palette_sha256": "688121c0929dc245dab8ecf68da5f78b5c4a5567689a3e20fafd6e8a66b78a8b",
+      "brightness_factor": 256,
+      "background_zero": true,
+      "variant": 0,
+      "layers": {},
+      "fit_method": "catalog palette, fixed variant/brightness/background, same-index unshifted layer",
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 16,
+        "visible_pixels": 15634,
+        "mask_missing": 0,
+        "mask_extra": 0,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    },
+    "avianwrm": {
+      "shp": "CHAPTER4/AVIANWRM.SHP",
+      "palette": "level-palettes/LEVEL15.PAL",
+      "shp_sha256": "5de72cd79667a3a90d88470d83d94a52dc3bb2910f3bbe875ffd066222593d71",
+      "palette_sha256": "fd0b5be6b6b16e58295845dd0afd6155068c86960488200b9b4e7339959428ae",
+      "brightness_factor": 256,
+      "background_zero": true,
+      "variant": 0,
+      "layers": {},
+      "fit_method": "catalog palette, fixed variant/brightness/background, same-index unshifted layer",
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 16,
+        "visible_pixels": 18149,
+        "mask_missing": 0,
+        "mask_extra": 0,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    },
+    "boar": {
+      "shp": "CHAPTER1/BOAR.SHP",
+      "palette": "level-palettes/LEVEL2.PAL",
+      "shp_sha256": "4b1cb491fd86b7bfb60d13d8a5acbdacb13cefcd20d83472b7259d3a8cc4a919",
+      "palette_sha256": "0d7a0f78ff8417126de48f9600e5e37b909de3a509eaa0acb867735e6e1f6e48",
+      "brightness_factor": 256,
+      "background_zero": true,
+      "variant": 0,
+      "layers": {},
+      "fit_method": "catalog palette, fixed variant/brightness/background, same-index unshifted layer",
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 16,
+        "visible_pixels": 29450,
+        "mask_missing": 0,
+        "mask_extra": 0,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    },
+    "cavedwlr": {
+      "shp": "CHAPTER2/CAVEDWLR.SHP",
+      "palette": "level-palettes/LEVEL12.PAL",
+      "shp_sha256": "0650b321d994262275548264522ccb7b02e957323d9a3604ac3f65ac9b3ff3dd",
+      "palette_sha256": "c151213227503450fad1c0126f26df78a679a826120a06b00fff363967894b0e",
+      "brightness_factor": 256,
+      "background_zero": true,
+      "variant": 0,
+      "layers": {},
+      "fit_method": "all native VGA palettes, uniform alpha, fixed geometry and recolor",
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 16,
+        "visible_pixels": 40552,
+        "mask_missing": 0,
+        "mask_extra": 0,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    },
+    "dethdisk": {
+      "shp": "CHAPTER8/DETHDISK.SHP",
+      "palette": "level-palettes/LEVEL28.PAL",
+      "shp_sha256": "be22fe530f2e5d1af2df2a81785fe4f2bc88e78c96e5f6c6dbd69902d7f00fdd",
+      "palette_sha256": "8647bb8993ff7334cde1eb2748215753da96df2d406a8cb006d10b550d0725c5",
+      "brightness_factor": 256,
+      "background_zero": true,
+      "variant": 0,
+      "layers": {},
+      "fit_method": "catalog palette, fixed variant/brightness/background, same-index unshifted layer",
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 16,
+        "visible_pixels": 55804,
+        "mask_missing": 0,
+        "mask_extra": 0,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    },
+    "exectnr": {
+      "shp": "CHAPTER8/EXECTNR.SHP",
+      "palette": "level-palettes/LEVEL29.PAL",
+      "shp_sha256": "3f4d6345929344cb3fbbcb7786b26ca3775c9142421375ee3371fc4c497615c6",
+      "palette_sha256": "8647bb8993ff7334cde1eb2748215753da96df2d406a8cb006d10b550d0725c5",
+      "brightness_factor": 256,
+      "background_zero": true,
+      "variant": 0,
+      "layers": {},
+      "fit_method": "catalog palette, fixed variant/brightness/background, same-index unshifted layer",
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 16,
+        "visible_pixels": 75297,
+        "mask_missing": 0,
+        "mask_extra": 0,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    },
+    "gimlet": {
+      "shp": "CHAPTER4/GIMLET.SHP",
+      "palette": "level-palettes/LEVEL13.PAL",
+      "shp_sha256": "8d1d79cd10ec99665b7bfcb33667f55a14c7820e2f4e8ee93cb0a1304ea36781",
+      "palette_sha256": "fd0b5be6b6b16e58295845dd0afd6155068c86960488200b9b4e7339959428ae",
+      "brightness_factor": 256,
+      "background_zero": true,
+      "variant": 0,
+      "layers": {},
+      "fit_method": "catalog palette, fixed variant/brightness/background, same-index unshifted layer",
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 16,
+        "visible_pixels": 15820,
+        "mask_missing": 0,
+        "mask_extra": 0,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    },
+    "grtorc": {
+      "shp": "CHAPTER6/GRTORC.SHP",
+      "palette": "level-palettes/LEVEL24.PAL",
+      "shp_sha256": "8b868817eeb6f8bc5ec6fac3f94dc36bd7523e51e33689c34e671114570b8e20",
+      "palette_sha256": "0bc47768b6cd03e75f2709f966aa1e2b0466463bf030208b5c240e49e10fa4a9",
+      "brightness_factor": 256,
+      "background_zero": true,
+      "variant": 0,
+      "layers": {},
+      "fit_method": "catalog palette, fixed variant/brightness/background, same-index unshifted layer",
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 16,
+        "visible_pixels": 52105,
+        "mask_missing": 0,
+        "mask_extra": 0,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    },
+    "hag": {
+      "shp": "CHAPTER8/HAG.SHP",
+      "palette": "level-palettes/LEVEL29.PAL",
+      "shp_sha256": "ec4fb525bbf03010b6eaf9ac4041a8ea1f2363a89e4bcea88118028d0a6d1c4c",
+      "palette_sha256": "8647bb8993ff7334cde1eb2748215753da96df2d406a8cb006d10b550d0725c5",
+      "brightness_factor": 256,
+      "background_zero": true,
+      "variant": 0,
+      "layers": {},
+      "fit_method": "catalog palette, fixed variant/brightness/background, same-index unshifted layer",
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 16,
+        "visible_pixels": 29528,
+        "mask_missing": 0,
+        "mask_extra": 0,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    },
+    "hatchets": {
+      "shp": "CHAPTER8/HATCHETS.SHP",
+      "palette": "level-palettes/LEVEL27.PAL",
+      "shp_sha256": "8c6044cdbf53c2de0e94e2045c575a0b3d24f6d5d4ed94cf017e3dea4a3efc14",
+      "palette_sha256": "8647bb8993ff7334cde1eb2748215753da96df2d406a8cb006d10b550d0725c5",
+      "brightness_factor": 256,
+      "background_zero": false,
+      "variant": 0,
+      "layers": {},
+      "fit_method": "catalog palette, fixed variant/brightness/background, same-index unshifted layer",
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 16,
+        "visible_pixels": 9458,
+        "mask_missing": 0,
+        "mask_extra": 0,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    },
+    "hornet": {
+      "shp": "CHAPTER5/HORNET.SHP",
+      "palette": "level-palettes/LEVEL17.PAL",
+      "shp_sha256": "87574d0d670a8ee22773c153ebd18275f5d01b5378cf17a0b0b5e9a6cf9d4220",
+      "palette_sha256": "b5df1b5105fb4998fb3ad44876a3695ed40a13b838beb8aa31b6de7376258e0a",
+      "brightness_factor": 256,
+      "background_zero": true,
+      "variant": 0,
+      "layers": {},
+      "fit_method": "catalog palette, fixed variant/brightness/background, same-index unshifted layer",
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 16,
+        "visible_pixels": 15539,
+        "mask_missing": 0,
+        "mask_extra": 0,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    },
+    "hurzell": {
+      "shp": "CHAPTER3/HURZELL.SHP",
+      "palette": "level-palettes/LEVEL11.PAL",
+      "shp_sha256": "ec9994d95895f1e9ef9dafde3bf647d2bab33758dca88c6f364a4dc9a0dc3602",
+      "palette_sha256": "b3707cf8a5c4dc1c37c76dcde9ea59cfed1dae4c9d2e727b6fcda792ac1dc15e",
+      "brightness_factor": 256,
+      "background_zero": true,
+      "variant": 0,
+      "layers": {},
+      "fit_method": "catalog palette, fixed variant/brightness/background, same-index unshifted layer",
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 16,
+        "visible_pixels": 31543,
+        "mask_missing": 0,
+        "mask_extra": 0,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    },
+    "irongrzr": {
+      "shp": "CHAPTER4/IRONGRZR.SHP",
+      "palette": "level-palettes/LEVEL2.PAL",
+      "shp_sha256": "18f23a1e13e85894c5b76040f0340eae06a3710cfde45705afa2e2cef17d1d92",
+      "palette_sha256": "0d7a0f78ff8417126de48f9600e5e37b909de3a509eaa0acb867735e6e1f6e48",
+      "brightness_factor": 256,
+      "background_zero": true,
+      "variant": 0,
+      "layers": {},
+      "fit_method": "all native VGA palettes, uniform alpha, fixed geometry and recolor",
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 16,
+        "visible_pixels": 23631,
+        "mask_missing": 0,
+        "mask_extra": 0,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    },
+    "knowles": {
+      "shp": "CHAPTER7/KNOWLES.SHP",
+      "palette": "level-palettes/LEVEL26.PAL",
+      "shp_sha256": "dc15bd0787b07228efad27695bfc7ee5d2b12620a861bab452004d86fd1ae4e8",
+      "palette_sha256": "56198aac46f8d0c35dea50a0f45e1ca6060b45adcde85b9785ed8771bf939ef0",
+      "brightness_factor": 256,
+      "background_zero": true,
+      "variant": 0,
+      "layers": {},
+      "fit_method": "catalog palette, fixed variant/brightness/background, same-index unshifted layer",
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 16,
+        "visible_pixels": 14220,
+        "mask_missing": 0,
+        "mask_extra": 0,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    },
+    "larkhon": {
+      "shp": "CHAPTER4/LARKHON.SHP",
+      "palette": "level-palettes/LEVEL12.PAL",
+      "shp_sha256": "8383f495d5bea2b9f6ba2ad45921a3a7279928651bc51a037837db075a4765c8",
+      "palette_sha256": "c151213227503450fad1c0126f26df78a679a826120a06b00fff363967894b0e",
+      "brightness_factor": 256,
+      "background_zero": true,
+      "variant": 0,
+      "layers": {},
+      "fit_method": "catalog palette, fixed variant/brightness/background, same-index unshifted layer",
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 16,
+        "visible_pixels": 61559,
+        "mask_missing": 0,
+        "mask_extra": 0,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    },
+    "lizard": {
+      "shp": "CHAPTER1/LIZARD.SHP",
+      "palette": "level-palettes/LEVEL3.PAL",
+      "shp_sha256": "ec14481db3b4e8811b48ad282bde8e8e905c916a9eb90ebeb5984f10ce2ccb06",
+      "palette_sha256": "0bc47768b6cd03e75f2709f966aa1e2b0466463bf030208b5c240e49e10fa4a9",
+      "brightness_factor": 256,
+      "background_zero": true,
+      "variant": 0,
+      "layers": {},
+      "fit_method": "catalog palette, fixed variant/brightness/background, same-index unshifted layer",
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 16,
+        "visible_pixels": 66389,
+        "mask_missing": 0,
+        "mask_extra": 0,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    },
+    "magicmir": {
+      "shp": "CHAPTER5/MAGICMIR.SHP",
+      "palette": "level-palettes/LEVEL14.PAL",
+      "shp_sha256": "d7bf37413b20607c8e62a7493fb3156e12f7336eb6abd73d315a950dbf07c3a3",
+      "palette_sha256": "fd0b5be6b6b16e58295845dd0afd6155068c86960488200b9b4e7339959428ae",
+      "brightness_factor": 256,
+      "background_zero": true,
+      "variant": 0,
+      "layers": {},
+      "fit_method": "catalog palette, fixed variant/brightness/background, same-index unshifted layer",
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 16,
+        "visible_pixels": 41625,
+        "mask_missing": 0,
+        "mask_extra": 0,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    },
+    "mantha": {
+      "shp": "CHAPTER8/MANTHA.SHP",
+      "palette": "level-palettes/LEVEL28.PAL",
+      "shp_sha256": "dfe6bc9101e63ee99deb020a9724aa347c9ff52623313bf1d79348b499163455",
+      "palette_sha256": "8647bb8993ff7334cde1eb2748215753da96df2d406a8cb006d10b550d0725c5",
+      "brightness_factor": 256,
+      "background_zero": true,
+      "variant": 0,
+      "layers": {},
+      "fit_method": "catalog palette, fixed variant/brightness/background, same-index unshifted layer",
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 16,
+        "visible_pixels": 30225,
+        "mask_missing": 0,
+        "mask_extra": 0,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    },
+    "minotaur": {
+      "shp": "CHAPTER5/MINOTAUR.SHP",
+      "palette": "level-palettes/LEVEL27.PAL",
+      "shp_sha256": "001fcea0adc83cc65e85bb4a6acfaf7da33a651958f1a3921df61e11ec038f5b",
+      "palette_sha256": "8647bb8993ff7334cde1eb2748215753da96df2d406a8cb006d10b550d0725c5",
+      "brightness_factor": 256,
+      "background_zero": true,
+      "variant": 0,
+      "layers": {},
+      "fit_method": "all native VGA palettes, uniform alpha, fixed geometry and recolor",
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 16,
+        "visible_pixels": 56538,
+        "mask_missing": 0,
+        "mask_extra": 0,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    },
+    "molder": {
+      "shp": "CHAPTER5/MOLDER.SHP",
+      "palette": "level-palettes/LEVEL17.PAL",
+      "shp_sha256": "e7a8b0bd256a2fcf47f6e472777f3ad0ef6d8e45c90893d386eb4d4fcb1842be",
+      "palette_sha256": "b5df1b5105fb4998fb3ad44876a3695ed40a13b838beb8aa31b6de7376258e0a",
+      "brightness_factor": 256,
+      "background_zero": true,
+      "variant": 0,
+      "layers": {
+        "0": {
+          "frame": 17,
+          "dx": 0,
+          "dy": 0
+        },
+        "1": {
+          "frame": 18,
+          "dx": 0,
+          "dy": 0
+        },
+        "2": {
+          "frame": 19,
+          "dx": 0,
+          "dy": 0
+        },
+        "3": {
+          "frame": 20,
+          "dx": 0,
+          "dy": 0
+        },
+        "4": {
+          "frame": 21,
+          "dx": 0,
+          "dy": 0
+        },
+        "5": {
+          "frame": 22,
+          "dx": 0,
+          "dy": 0
+        },
+        "6": {
+          "frame": 23,
+          "dx": 0,
+          "dy": 0
+        },
+        "7": {
+          "frame": 24,
+          "dx": 0,
+          "dy": 0
+        },
+        "8": {
+          "frame": 25,
+          "dx": 0,
+          "dy": 0
+        },
+        "9": {
+          "frame": 26,
+          "dx": 0,
+          "dy": 0
+        },
+        "10": {
+          "frame": 27,
+          "dx": 0,
+          "dy": 0
+        },
+        "11": {
+          "frame": 28,
+          "dx": 0,
+          "dy": 0
+        },
+        "12": {
+          "frame": 29,
+          "dx": 0,
+          "dy": 0
+        },
+        "13": {
+          "frame": 30,
+          "dx": 0,
+          "dy": 0
+        },
+        "14": {
+          "frame": 31,
+          "dx": 0,
+          "dy": 0
+        }
+      },
+      "fit_method": "catalog palette, fixed variant/brightness/background, same-index unshifted layer",
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 16,
+        "visible_pixels": 25988,
+        "mask_missing": 0,
+        "mask_extra": 0,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    },
+    "moribund": {
+      "shp": "CHAPTER2/MORIBUND.SHP",
+      "palette": "level-palettes/LEVEL9.PAL",
+      "shp_sha256": "963ddc64e46a1ce7a92a1f2703ea2e7fb004e6af3727c20ca12e9fdfb85d5f69",
+      "palette_sha256": "8e4da4b60d4a9101e5587668a78fb7bbca6516de5fded53a8a1f91be12408c9f",
+      "brightness_factor": 256,
+      "background_zero": true,
+      "variant": 0,
+      "layers": {},
+      "fit_method": "catalog palette, fixed variant/brightness/background, same-index unshifted layer",
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 16,
+        "visible_pixels": 39066,
+        "mask_missing": 0,
+        "mask_extra": 0,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    },
+    "multipd": {
+      "shp": "CHAPTER4/MULTIPD.SHP",
+      "palette": "level-palettes/LEVEL14.PAL",
+      "shp_sha256": "ec14df9fee29f83f3f52be5f3aab3358aece595c8986ab0627fb8e9eb6f9de9c",
+      "palette_sha256": "fd0b5be6b6b16e58295845dd0afd6155068c86960488200b9b4e7339959428ae",
+      "brightness_factor": 256,
+      "background_zero": false,
+      "variant": 0,
+      "layers": {},
+      "fit_method": "catalog palette, fixed variant/brightness/background, same-index unshifted layer",
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 16,
+        "visible_pixels": 16329,
+        "mask_missing": 0,
+        "mask_extra": 0,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    },
+    "necrosap": {
+      "shp": "CHAPTER6/NECROSAP.SHP",
+      "palette": "level-palettes/LEVEL13.PAL",
+      "shp_sha256": "fcb60a2972bb462a503549488ba81b1272a34e65bff1f840609d84ede3025251",
+      "palette_sha256": "fd0b5be6b6b16e58295845dd0afd6155068c86960488200b9b4e7339959428ae",
+      "brightness_factor": 256,
+      "background_zero": false,
+      "variant": 0,
+      "layers": {},
+      "fit_method": "native VGA palette; atlas cell 0 substitutes original frame 15 translated (-2,+3), empirical",
+      "base_frame_by_frame": {
+        "0": {
+          "frame": 15,
+          "dx": -2,
+          "dy": 3
+        }
+      },
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 16,
+        "visible_pixels": 4040,
+        "mask_missing": 0,
+        "mask_extra": 0,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    },
+    "orc": {
+      "shp": "CHAPTER1/ORC.SHP",
+      "palette": "level-palettes/LEVEL10.PAL",
+      "shp_sha256": "0e876b5b72f559d62bd6206a0bed49e245b8f01370198c514c08820b9aa49c87",
+      "palette_sha256": "b5df1b5105fb4998fb3ad44876a3695ed40a13b838beb8aa31b6de7376258e0a",
+      "brightness_factor": 256,
+      "background_zero": true,
+      "variant": 0,
+      "layers": {},
+      "fit_method": "native VGA palette, uniform alpha; frame 14 background output 16 (empirical, consistent with LEVEL10 overlay 4 of background index 14)",
+      "background_result_by_frame": {
+        "14": 16
+      },
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 16,
+        "visible_pixels": 32137,
+        "mask_missing": 0,
+        "mask_extra": 0,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    },
+    "orcldr": {
+      "shp": "CHAPTER1/ORCLDR.SHP",
+      "palette": "level-palettes/LEVEL2.PAL",
+      "shp_sha256": "97c0a71d4ce6d25958cf0ed2235176ac9f1dfe49f7c1df56e6133a2e891c926d",
+      "palette_sha256": "0d7a0f78ff8417126de48f9600e5e37b909de3a509eaa0acb867735e6e1f6e48",
+      "brightness_factor": 256,
+      "background_zero": true,
+      "variant": 0,
+      "layers": {},
+      "fit_method": "all native VGA palettes, uniform alpha, fixed geometry and recolor",
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 16,
+        "visible_pixels": 48491,
+        "mask_missing": 0,
+        "mask_extra": 0,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    },
+    "pentrog": {
+      "shp": "CHAPTER3/PENTROG.SHP",
+      "palette": "level-palettes/LEVEL10.PAL",
+      "shp_sha256": "04d8ba9b09b905e2756a9ac1aca4fd047a1590be98b7d56a27678fb5bc849563",
+      "palette_sha256": "b5df1b5105fb4998fb3ad44876a3695ed40a13b838beb8aa31b6de7376258e0a",
+      "brightness_factor": 256,
+      "background_zero": true,
+      "variant": 0,
+      "layers": {},
+      "fit_method": "catalog palette, fixed variant/brightness/background, same-index unshifted layer",
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 16,
+        "visible_pixels": 42861,
+        "mask_missing": 0,
+        "mask_extra": 0,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    },
+    "rockling": {
+      "shp": "CHAPTER4/ROCKLING.SHP",
+      "palette": "level-palettes/LEVEL15.PAL",
+      "shp_sha256": "926efa64330253a3bf99cfea46d7183a2e67101079f76fd9f883d8cd923cf527",
+      "palette_sha256": "fd0b5be6b6b16e58295845dd0afd6155068c86960488200b9b4e7339959428ae",
+      "brightness_factor": 256,
+      "background_zero": true,
+      "variant": 0,
+      "layers": {},
+      "fit_method": "catalog palette, fixed variant/brightness/background, same-index unshifted layer",
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 16,
+        "visible_pixels": 55620,
+        "mask_missing": 0,
+        "mask_extra": 0,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    },
+    "scavngr": {
+      "shp": "CHAPTER2/SCAVNGR.SHP",
+      "palette": "level-palettes/LEVEL1.PAL",
+      "shp_sha256": "2d18b00a7f254ceca0f6e583a7d62bbe0b5cbda4bafb82bc6e3fd8f7ff142fdc",
+      "palette_sha256": "9affabf926448c4156cb64b9dab5ded1d97e0dfaeeeb2bf19069ac65ef6c778b",
+      "brightness_factor": 256,
+      "background_zero": true,
+      "variant": 0,
+      "layers": {},
+      "fit_method": "all native VGA palettes, uniform alpha, fixed geometry and recolor",
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 16,
+        "visible_pixels": 50302,
+        "mask_missing": 0,
+        "mask_extra": 0,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    },
+    "stark": {
+      "shp": "CHAPTER5/STARK.SHP",
+      "palette": "level-palettes/LEVEL20.PAL",
+      "shp_sha256": "6f27b6df7a7c20be27f681f745153e6af5abf6026fdfc4e2b184889c1e9e6acc",
+      "palette_sha256": "688121c0929dc245dab8ecf68da5f78b5c4a5567689a3e20fafd6e8a66b78a8b",
+      "brightness_factor": 256,
+      "background_zero": true,
+      "variant": 0,
+      "layers": {},
+      "fit_method": "catalog palette, fixed variant/brightness/background, same-index unshifted layer",
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 16,
+        "visible_pixels": 20125,
+        "mask_missing": 0,
+        "mask_extra": 0,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    },
+    "swampcitw": {
+      "shp": "CHAPTER3/SWAMPCIT.SHP",
+      "palette": "level-palettes/LEVEL11.PAL",
+      "shp_sha256": "3f21187de852e1bdce069f11b1b43b6ef8f3cdcb1624292f90911dfa1f2957be",
+      "palette_sha256": "b3707cf8a5c4dc1c37c76dcde9ea59cfed1dae4c9d2e727b6fcda792ac1dc15e",
+      "brightness_factor": 256,
+      "background_zero": false,
+      "variant": 0,
+      "layers": {
+        "0": {
+          "frame": 17,
+          "dx": 0,
+          "dy": 0
+        },
+        "1": {
+          "frame": 18,
+          "dx": 0,
+          "dy": 0
+        },
+        "2": {
+          "frame": 19,
+          "dx": 0,
+          "dy": 0
+        },
+        "3": {
+          "frame": 20,
+          "dx": 0,
+          "dy": 0
+        },
+        "4": {
+          "frame": 21,
+          "dx": 0,
+          "dy": 0
+        },
+        "5": {
+          "frame": 22,
+          "dx": 0,
+          "dy": 0
+        },
+        "6": {
+          "frame": 23,
+          "dx": 0,
+          "dy": 0
+        },
+        "7": {
+          "frame": 24,
+          "dx": 0,
+          "dy": 0
+        },
+        "8": {
+          "frame": 25,
+          "dx": 0,
+          "dy": 0
+        },
+        "9": {
+          "frame": 26,
+          "dx": 0,
+          "dy": 0
+        },
+        "10": {
+          "frame": 27,
+          "dx": 0,
+          "dy": 0
+        },
+        "11": {
+          "frame": 28,
+          "dx": 0,
+          "dy": 0
+        },
+        "12": {
+          "frame": 29,
+          "dx": 0,
+          "dy": 0
+        },
+        "13": {
+          "frame": 30,
+          "dx": 0,
+          "dy": 0
+        },
+        "14": {
+          "frame": 31,
+          "dx": 0,
+          "dy": 0
+        },
+        "15": {
+          "frame": 32,
+          "dx": 0,
+          "dy": 0
+        }
+      },
+      "fit_method": "catalog palette, fixed variant/brightness/background, same-index unshifted layer",
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 16,
+        "visible_pixels": 29591,
+        "mask_missing": 0,
+        "mask_extra": 0,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    },
+    "swampmon": {
+      "shp": "CHAPTER3/SWAMPMON.SHP",
+      "palette": "level-palettes/LEVEL11.PAL",
+      "shp_sha256": "86f1d1f322b49b1dbabc7bc45cfecce7759fc46140e012889daa86cc195822d0",
+      "palette_sha256": "b3707cf8a5c4dc1c37c76dcde9ea59cfed1dae4c9d2e727b6fcda792ac1dc15e",
+      "brightness_factor": 256,
+      "background_zero": false,
+      "variant": 0,
+      "layers": {},
+      "fit_method": "catalog palette, fixed variant/brightness/background, same-index unshifted layer",
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 16,
+        "visible_pixels": 29046,
+        "mask_missing": 0,
+        "mask_extra": 0,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    },
+    "tcabalt": {
+      "shp": "CHAPTER8/TCABAL.SHP",
+      "palette": "GENERAL/FXPAL.COL",
+      "shp_sha256": "d3bf8c438ec54b8015776b7eb47926ea31e2eb7a28cfed0940d5f91e8f9a80df",
+      "palette_sha256": "4506aa6a9cd9fc2bbc2848822affc3d8f41cda8178dc38929fb190c21492806e",
+      "brightness_factor": 256,
+      "background_zero": false,
+      "variant": 0,
+      "layers": {},
+      "fit_method": "all native VGA palettes, uniform alpha, fixed geometry and recolor",
+      "alpha": 204,
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 14,
+        "visible_pixels": 35431,
+        "mask_missing": 4,
+        "mask_extra": 1,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    },
+    "thug": {
+      "shp": "CHAPTER1/THUG.SHP",
+      "palette": "level-palettes/LEVEL2.PAL",
+      "shp_sha256": "03e56711a3ba2bb36d7462bbb63bb535abf3503b6c4799948a95b705e0018d92",
+      "palette_sha256": "0d7a0f78ff8417126de48f9600e5e37b909de3a509eaa0acb867735e6e1f6e48",
+      "brightness_factor": 256,
+      "background_zero": true,
+      "variant": 0,
+      "layers": {},
+      "fit_method": "catalog palette, fixed variant/brightness/background, same-index unshifted layer",
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 16,
+        "visible_pixels": 28207,
+        "mask_missing": 0,
+        "mask_extra": 0,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    },
+    "toad": {
+      "shp": "CHAPTER8/TOAD.SHP",
+      "palette": "level-palettes/LEVEL29.PAL",
+      "shp_sha256": "f4dc14ab2d7534ece62bee62c627683d23d92639a085066b7595c4daf3a16547",
+      "palette_sha256": "8647bb8993ff7334cde1eb2748215753da96df2d406a8cb006d10b550d0725c5",
+      "brightness_factor": 256,
+      "background_zero": true,
+      "variant": 0,
+      "layers": {},
+      "fit_method": "catalog palette, fixed variant/brightness/background, same-index unshifted layer",
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 16,
+        "visible_pixels": 85953,
+        "mask_missing": 0,
+        "mask_extra": 0,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    },
+    "trez": {
+      "shp": "CHAPTER4/TREZ.SHP",
+      "palette": "level-palettes/LEVEL12.PAL",
+      "shp_sha256": "4eaaf9e66fafeddd4ecaa1aeb7faf3071fd7da16044f56786d177eaaae9f68f7",
+      "palette_sha256": "c151213227503450fad1c0126f26df78a679a826120a06b00fff363967894b0e",
+      "brightness_factor": 256,
+      "background_zero": false,
+      "variant": 0,
+      "layers": {},
+      "fit_method": "catalog palette, fixed variant/brightness/background, same-index unshifted layer",
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 16,
+        "visible_pixels": 33290,
+        "mask_missing": 0,
+        "mask_extra": 0,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    },
+    "viper": {
+      "shp": "CHAPTER8/VIPER.SHP",
+      "palette": "level-palettes/LEVEL29.PAL",
+      "shp_sha256": "710ef2bddb760a02a9561d70afa26dea809cad88c72c4313f7969d7f8c8db578",
+      "palette_sha256": "8647bb8993ff7334cde1eb2748215753da96df2d406a8cb006d10b550d0725c5",
+      "brightness_factor": 256,
+      "background_zero": true,
+      "variant": 0,
+      "layers": {},
+      "fit_method": "catalog palette, fixed variant/brightness/background, same-index unshifted layer",
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 16,
+        "visible_pixels": 64135,
+        "mask_missing": 0,
+        "mask_extra": 0,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    },
+    "xeob": {
+      "shp": "CHAPTER7/XEOB.SHP",
+      "palette": "level-palettes/LEVEL26.PAL",
+      "shp_sha256": "01cd99089fe9c4f7de7a8498ae0b968cf415539da79839270cfcd1ba7775ee0a",
+      "palette_sha256": "56198aac46f8d0c35dea50a0f45e1ca6060b45adcde85b9785ed8771bf939ef0",
+      "brightness_factor": 256,
+      "background_zero": true,
+      "variant": 0,
+      "layers": {},
+      "fit_method": "catalog palette, fixed variant/brightness/background, same-index unshifted layer",
+      "reference_fit": {
+        "frames": 16,
+        "exact_frames": 16,
+        "visible_pixels": 30242,
+        "mask_missing": 0,
+        "mask_extra": 0,
+        "rgba_mismatch_visible": 0,
+        "webp_mismatch_pixels": 0,
+        "rgb_mismatch_visible": 0,
+        "alpha_mismatch_visible": 0
+      }
+    }
+  }
+}

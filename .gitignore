@@ -1,0 +1,53 @@
+# Original game files (never commit them).
+/game/*
+!/game/.gitkeep
+*.[pP][aA][kK]
+*.[tT][lL][kK]
+*.[vV][oO][cC]
+*.[sS][hH][pP]
+*.[cC][mM][zZ]
+*.[wW][lL][lL]
+*.[cC][pP][sS]
+
+# Local exports and backups.
+/output*/
+/extracted*/
+/src/output*/
+/src/extracted*/
+/*.zip
+/*.7z
+/*.tar
+/*.tar.gz
+/*.tgz
+
+# Build products (see src/Makefile).
+/src/lol-extract
+/src/lol-shapes
+/src/lol-items
+/src/lol-export
+/src/lol-monsters
+/src/lol-emc
+/src/lol-shp-audit
+/src/lol-level-palettes
+/src/lol-effect-tables
+/src/lol-monster-probe
+/src/tests/test_monster_recolor
+*.o
+*.a
+*.so
+*.exe
+
+# Python and editor caches.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.vscode/
+.idea/
+*~
+*.swp
+.env
+.env.*
+
+# Local backups
+/old/

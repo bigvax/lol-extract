@@ -1,0 +1,61 @@
+resource	archive	level	palette	status
+APARITIN.SHP	L21	LEVEL19	PLAYFLD.CPS	static-call; provisional palette
+WRAITH.SHP	L19	LEVEL19	PLAYFLD.CPS	static-call; provisional palette
+-	L25	LEVEL25	CAV_PLT3.PAL	missing or ambiguous palette
+CABAL.SHP	?	LEVEL22	PLAYFLD.CPS	missing resource
+GRTORC.SHP	L24	LEVEL22	PLAYFLD.CPS	static-call; provisional palette
+-	L02	LEVEL2	ALTPAL2.PAL	missing or ambiguous palette
+GIMLET.SHP	L13	LEVEL13	PLAYFLD.CPS	static-call; provisional palette
+IRONGRZR.SHP	L13	LEVEL13	PLAYFLD.CPS	static-call; provisional palette
+KNOWLES.SHP	L26	LEVEL26	PLAYFLD.CPS	static-call; provisional palette
+XEOB.SHP	L26	LEVEL26	PLAYFLD.CPS	static-call; provisional palette
+AMAZON.SHP	L18	LEVEL18	PLAYFLD.CPS	static-call; provisional palette
+ARCHRSLG.SHP	L18	LEVEL18	PLAYFLD.CPS	static-call; provisional palette
+MAGICMIR.SHP	L14	LEVEL14	PLAYFLD.CPS	static-call; provisional palette
+MULTIPD.SHP	L14	LEVEL14	PLAYFLD.CPS	static-call; provisional palette
+HORNET.SHP	L17	LEVEL17	PLAYFLD.CPS	static-call; provisional palette
+MOLDER.SHP	L17	LEVEL17	PLAYFLD.CPS	static-call; provisional palette
+FLSPIDER.SHP	L08	LEVEL9	PLAYFLD.CPS	static-call; provisional palette
+MORIBUND.SHP	L09	LEVEL9	PLAYFLD.CPS	static-call; provisional palette
+CABAL.SHP	?	LEVEL23	PLAYFLD.CPS	missing resource
+DRKCMNDR.SHP	L23	LEVEL23	PLAYFLD.CPS	static-call; provisional palette
+NECROSAP.SHP	L23	LEVEL23	PLAYFLD.CPS	static-call; provisional palette
+CAVEDWLR.SHP	L07	LEVEL7	PLAYFLD.CPS	static-call; provisional palette
+RATMAN.SHP	L06	LEVEL7	PLAYFLD.CPS	static-call; provisional palette
+SCAVNGR.SHP	L08	LEVEL7	PLAYFLD.CPS	static-call; provisional palette
+MINOTAUR.SHP	L20	LEVEL20	PLAYFLD.CPS	static-call; provisional palette
+STARK.SHP	L20	LEVEL20	PLAYFLD.CPS	static-call; provisional palette
+EXECTNR.SHP	L29	LEVEL29	PLAYFLD.CPS	static-call; provisional palette
+HAG.SHP	L29	LEVEL29	PLAYFLD.CPS	static-call; provisional palette
+SCO_TOAD.SHP	L29	LEVEL29	PLAYFLD.CPS	static-call; provisional palette
+SERP_EXE.SHP	L29	LEVEL29	PLAYFLD.CPS	static-call; provisional palette
+TOAD.SHP	L29	LEVEL29	PLAYFLD.CPS	static-call; provisional palette
+TOADSERP.SHP	L29	LEVEL29	PLAYFLD.CPS	static-call; provisional palette
+VIPER.SHP	L29	LEVEL29	PLAYFLD.CPS	static-call; provisional palette
+AVIANWRM.SHP	L15	LEVEL15	PLAYFLD.CPS	static-call; provisional palette
+ROCKLING.SHP	L15	LEVEL15	PLAYFLD.CPS	static-call; provisional palette
+ORC.SHP	?	LEVEL4	PLAYFLD.CPS	missing resource
+ORCLDR.SHP	L04	LEVEL4	PLAYFLD.CPS	static-call; provisional palette
+-	L24	LEVEL24	ALTPAL1.PAL	missing or ambiguous palette
+HURZELL.SHP	L11	LEVEL11	PLAYFLD.CPS	static-call; provisional palette
+SWAMPCIT.SHP	L11	LEVEL11	PLAYFLD.CPS	static-call; provisional palette
+SWAMPMON.SHP	L11	LEVEL11	PLAYFLD.CPS	static-call; provisional palette
+ROCKLING.SHP	L15	LEVEL16	PLAYFLD.CPS	static-call; provisional palette
+TREZ.SHP	?	LEVEL16	PLAYFLD.CPS	missing resource
+HATCHETS.SHP	L27	LEVEL27	PLAYFLD.CPS	static-call; provisional palette
+TCABAL.SHP	L27	LEVEL27	PLAYFLD.CPS	static-call; provisional palette
+ORC.SHP	?	LEVEL10	PLAYFLD.CPS	missing resource
+PENTROG.SHP	L10	LEVEL10	PLAYFLD.CPS	static-call; provisional palette
+APARITIN.SHP	L21	LEVEL21	PLAYFLD.CPS	static-call; provisional palette
+WRAITH.SHP	L19	LEVEL21	PLAYFLD.CPS	static-call; provisional palette
+-	L03	LEVEL3	ALTPAL1.PAL	missing or ambiguous palette
+BANDIT.SHP	L06	LEVEL6	PLAYFLD.CPS	static-call; provisional palette
+RATMAN.SHP	L06	LEVEL6	PLAYFLD.CPS	static-call; provisional palette
+GUARD.SHP	L01	LEVEL1	PLAYFLD.CPS	static-call; provisional palette
+DETHDISK.SHP	L28	LEVEL28	PLAYFLD.CPS	static-call; provisional palette
+MANTHA.SHP	L28	LEVEL28	PLAYFLD.CPS	static-call; provisional palette
+THUG.SHP	L02	LEVEL5	PLAYFLD.CPS	static-call; provisional palette
+LARKHON.SHP	L12	LEVEL12	PLAYFLD.CPS	static-call; provisional palette
+TREZ.SHP	?	LEVEL12	PLAYFLD.CPS	missing resource
+FLSPIDER.SHP	L08	LEVEL8	PLAYFLD.CPS	static-call; provisional palette
+SCAVNGR.SHP	L08	LEVEL8	PLAYFLD.CPS	static-call; provisional palette

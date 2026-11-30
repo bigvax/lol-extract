@@ -1,0 +1,253 @@
+edition	shape	old_name	new_name	aliases
+items.tsv	0	temp_item	broken_glass	temp item | Broken glass
+items.tsv	1	ice_bolt	axe	Ice Bolt | Axe | Axe "Dominance" | Axe "Slitter" | Axe "Splitter" | Axe "Vixen" | Axe "Butcher"
+items.tsv	2	spike	mace	Spike | Mace | Mace "Bouncer" | Mace "Puma"
+items.tsv	3	poison	rapier	Poison | Rapier | Rapier "Coup D' Grace" | Rapier "Ripper" | Rapier "Dicer" | Rapier "Talon"
+items.tsv	4	dispell	saber	Dispell | Saber "Cougar" | Saber | Sabre "Cutter" | Sabre "Gutter" | Saber "Wolf" | Saber "Dragon's Tooth" | Sickle
+items.tsv	5	pain	long_sword	Pain | Long sword
+items.tsv	6	poison_dart	great_sword	Poison dart | Arrow | Great sword | Great sword "Trouble" | Eagle great sword | Great sword "Doom" | Great sword "Justice"
+items.tsv	7	weathered_dagger	dagger	Weathered dagger | Dagger | Dagger "Riposte" | Dagger "Stiletto" | Dagger "Back Biter" | Dagger "Fang" | Dagger "Razor" | Dagger "Assassin"
+items.tsv	8	shurikan	great_axe	Shurikan | Great axe | Great axe "Master" | Great axe "Meister" | Great axe "Reaper" | Great axe "Death" | Great axe "Brimstone" | Great axe "Executioner"
+items.tsv	9	quarrel	pick	Quarrel | Pick
+items.tsv	10	muck	star	Muck | Star | Star "Shining" | Star "Shooting" | Star "Fire" | Star "Polaris" | Star "Vega"
+items.tsv	11	spit	staff	Spit | Staff | Staff "Gustavus" | Staff "Beater" | Staff "Gainful" | Staff "Tarsal" | Bloody staff | Death Stick
+items.tsv	12	arrow	trident	Arrow | Trident | Trident "Mantis" | Trident "Mandible" | Trident "Plague" | Trident "Pestilence"
+items.tsv	13	halberd	halberd	Halberd | Halberd "Sever" | Halberd "Widow" | Halberd "Death's Hand"
+items.tsv	14	torn_shirt	shirt	Torn shirt | Shirt | Whisper Cloak
+items.tsv	15	leather_jerkin	leather_jerkin	Leather jerkin | Kane leather jerkin
+items.tsv	16	scale_mail	scale_mail	Scale mail
+items.tsv	17	chain_mail	chain_mail	Chain mail
+items.tsv	18	plate_mail	plate_mail	Plate mail
+items.tsv	19	buckler	buckler	Buckler | Shield of Stealth | Dwarvish buckler
+items.tsv	20	dwarvish_kite_shield	dwarvish_kite_shield	Dwarvish kite shield | Aegis kite shield
+items.tsv	22	dwarvish_helm	helm	Dwarvish helm | Great helm | Mesmer's great helm | Great helm "Nestor" | Dwarvish great helm | Aegis great helm | Helm | Helm "Talamar" | Helm "Prentis" | Aegis helm
+items.tsv	23	arbalest	crossbow	Arbalest | Arbalest "Equalizer" | Arbalest "Redemption" | Arbalest "Eternity" | Crossbow | Crossbow "Valkyrie" | Crossbow "Swift" | Crossbow "Elayna"
+items.tsv	24	gear	gear	Gear
+items.tsv	25	bow	bow	Bow | Bow "Gemini" | Bow "Scout" | Bow "Tempest" | Great bow | Great bow "Tracker" | Peregrin great bow | Great bow "Darkness"
+items.tsv	26	emerald_blade	emerald_blade	Emerald blade
+items.tsv	27	wand_of_death	wand_of_death	Wand of Death
+items.tsv	28	wand_of_fireballs	wand	Wand of Fireballs | Wand of Lightning
+items.tsv	29	library_key	library_key	Library key
+items.tsv	30	salve	salve	Salve
+items.tsv	31	oil_flask	oil_flask	Oil Flask
+items.tsv	32	boots	boots	Boots | Dwarvish boots
+items.tsv	33	silent_sandals	sandals	Silent sandals | Sandals
+items.tsv	34	freeze_scroll	scroll	Freeze scroll | Lightning scroll | Fireball scroll | Hand of Fate scroll | Mist of Doom scroll | Vortex scroll | Burnt Scroll | Riddle Scroll
+items.tsv	35	rock	rock	Rock | Granite rock | Smooth rock
+items.tsv	36	stick	stick	Stick | Treant stick | Westwood stick
+items.tsv	37	lockpicks	lockpicks	Lockpicks
+items.tsv	38	dwarvish_horseshoe	horseshoe	Dwarvish horseshoe | Horseshoe | Bronze horseshoe
+items.tsv	39	kite_shield	kite_shield	Kite shield | George's kite shield
+items.tsv	40	writ_of_passage	writ_of_passage	Writ of Passage
+items.tsv	41	dawn_s_key	key	Dawn's Key | Nathanial's Key | Paulson's Key | Geron's Key
+items.tsv	42	ginseng	ginseng	Ginseng | Lantern
+items.tsv	43	aloe	aloe	Aloe | Coin Purse
+items.tsv	44	long_sword_protector	long_sword_protector	Long sword "Protector" | Long sword "Gnash" | Long sword "Life Taker"
+items.tsv	45	long_sword_entropy	long_sword_entropy	Long sword "Entropy" | Long sword "Snarl"
+items.tsv	46	long_sword_gnarl	long_sword_gnarl	Long sword "Gnarl" | Long sword "Ares' Breath"
+items.tsv	47	long_sword_flayer	long_sword_flayer	Long sword "Flayer"
+items.tsv	48	sapphire_eye	sapphire_eye	Sapphire Eye
+items.tsv	49	emerald_eye	emerald_eye	Emerald Eye
+items.tsv	50	humanoid_bone	humanoid_bone	Humanoid bone
+items.tsv	51	humanoid_bone_51	humanoid_bone_51	Humanoid bone
+items.tsv	52	humanoid_bone_52	humanoid_bone_52	Humanoid bone
+items.tsv	53	jewelled_dagger	jewelled_dagger	Jewelled Dagger
+items.tsv	54	silver_goblet	silver_goblet	Silver goblet
+items.tsv	55	lump_of_coal	lump_of_coal	Lump of coal
+items.tsv	56	sledge	great_maul	Sledge | Great maul | Great maul "Hammerhead" | Great maul "Pillage" | Great maul "Thor's Fist" | Great maul "Thunder" | Great maul "Armageddon"
+items.tsv	57	shard_of_truth	shard_of_truth	Shard of truth
+items.tsv	58	thug_s_key	thug_s_key	Thug's key
+items.tsv	59	roland_s_key	roland_s_key	Roland's key
+items.tsv	60	bronze_key	bronze_key	Bronze key
+items.tsv	61	red_key	red_key	Red key | Carrion key | Blood key
+items.tsv	62	worn_key	silver_key	Worn key | Silver key | Mine key 2 | Mine key 3 | Mine key 4 | Mine key 5
+items.tsv	63	iron_key	iron_key	Iron key
+items.tsv	64	worn_key_64	worn_key	Worn key
+items.tsv	65	blue_key	blue_key	Blue Key
+items.tsv	67	note	note	Note
+items.tsv	68	green_skull	green_skull	Green Skull
+items.tsv	69	ceremonial_mask	ceremonial_mask	Ceremonial Mask
+items.tsv	70	vaelan_s_cube_70	vaelan_s_cube_70	Vaelan's Cube
+items.tsv	71	vaelan_s_cube	vaelan_s_cube	Vaelan's Cube
+items.tsv	72	swarm	swarm	Swarm
+items.tsv	73	the_whole_truth	the_whole_truth	The Whole Truth
+items.tsv	74	ivory_key	ivory_key	Ivory Key | Shiney key
+items.tsv	75	copper_key	copper_key	Copper Key | Rusty key
+items.tsv	76	guardian	guardian	Guardian
+items.tsv	77	glint_mail	dwarvish_scale_mail	Glint mail | Dwarvish scale mail
+items.tsv	78	dwarvish_chain_mail	dwarvish_chain_mail	Dwarvish chain mail | Chain mail "Protector"
+items.tsv	79	galenian_plate_mail	galenian_plate_mail	Galenian plate mail | Dwarvish plate mail | Bastion plate mail | Aegis plate mail
+items.tsv	80	crucible_of_faith	crucible_of_faith	Crucible of Faith
+items.tsv	81	gold_jewel	gold_jewel	Gold Jewel
+items.tsv	82	amber_ring	amber_ring	Amber Ring | Talba Ring | Duble ring
+items.tsv	83	death_key	death_key	Death Key
+items.tsv	84	ebony_staff	ebony_staff	Ebony staff
+items.tsv	85	minotaur_horn	minotaur_horn	Minotaur Horn
+items.tsv	86	mystic_key	mystic_key	Mystic Key
+items.tsv	87	mystic_key_87	mystic_key_87	Mystic Key
+items.tsv	88	mystic_key_88	mystic_key_88	Mystic Key
+items.tsv	89	mystic_key_89	mystic_key_89	Mystic Key
+items.tsv	90	mystic_key_90	mystic_key_90	Mystic Key
+items.tsv	91	mystic_key_91	mystic_key_91	Mystic Key
+items.tsv	92	bezel_cup	bezel_cup	Bezel Cup
+items.tsv	96	statuette	statuette	Statuette
+items.tsv	98	dark_gauntlet	dark_gauntlet	Dark Gauntlet
+items.tsv	99	xeob_key	xeob_key	Xeob Key
+items.tsv	100	knowle_key	knowle_key	Knowle Key
+items.tsv	101	gold_key	gold_key	Gold Key | Yellow Key
+items.tsv	102	small_key	small_key	Small Key
+items.tsv	103	diamond	diamond	Diamond
+items.tsv	104	jade_necklace	jade_necklace	Jade Necklace
+items.tsv	105	ruby_of_truth	ruby_of_truth	Ruby of Truth
+items.tsv	106	empty_flask	empty_flask	Empty flask
+items.tsv	107	swamp_vial	swamp_vial	Swamp Vial
+items.tsv	108	honey	honey	Honey
+items.tsv	109	earth_vial	earth_vial	Earth Vial
+items.tsv	110	hale_leather_jerkin	hale_leather_jerkin	Hale leather jerkin
+items.tsv	114	bannon_s_reserve	bannon_s_reserve	Bannon's reserve
+items.tsv	115	ebony_key	ebony_key	Ebony Key
+items.tsv	116	bezel_ring	bezel_ring	Bezel ring
+items.tsv	117	silver_key	silver_key_117	Silver Key
+items.tsv	118	adder_key	adder_key	Adder key
+items.tsv	119	speckled_key	speckled_key	Speckled Key
+items.tsv	120	jade_key	jade_key	Jade Key
+items.tsv	121	cobra_figurine	cobra_figurine	Cobra figurine
+items.tsv	122	humanoid_figurine	humanoid_figurine	Humanoid figurine
+items.tsv	123	dragon_figurine	dragon_figurine	Dragon figurine
+items.tsv	124	unicorn_figurine	unicorn_figurine	Unicorn figurine
+items.tsv	125	noir_key	noir_key	Noir key
+items.tsv	126	dull_key	dull_key	Dull key
+items.tsv	127	oily_key	oily_key	Oily key
+items.tsv	129	cloud_ring	cloud_ring	Cloud ring | Zephyr ring
+items.tsv	130	ace_of_oblivion	ace_of_oblivion	Ace of Oblivion
+items.tsv	131	ace_of_dominion	ace_of_dominion	Ace of Dominion
+items.tsv	132	ace_of_infinity	ace_of_infinity	Ace of Infinity
+items.tsv	134	bloodstone	bloodstone	Bloodstone
+items.tsv	136	bracers	bracers	Bracers | Steel Bracers
+items.tsv	137	bracers_of_defense	bracers_of_defense	Bracers of Defense
+items-arcane-cd.tsv	0	temp_item	broken_glass	temp item | Broken glass
+items-arcane-cd.tsv	1	ice_bolt	axe	Ice Bolt | Axe | Axe "Dominance" | Axe "Slitter" | Axe "Splitter" | Axe "Vixen" | Axe "Butcher"
+items-arcane-cd.tsv	2	spike	mace	Spike | Mace | Mace "Bouncer" | Mace "Puma"
+items-arcane-cd.tsv	3	poison	rapier	Poison | Rapier | Rapier "Coup D' Grace" | Rapier "Ripper" | Rapier "Dicer" | Rapier "Talon"
+items-arcane-cd.tsv	4	dispell	saber	Dispell | Saber "Cougar" | Saber | Sabre "Cutter" | Sabre "Gutter" | Saber "Wolf" | Saber "Dragon's Tooth" | Sickle
+items-arcane-cd.tsv	5	pain	long_sword	Pain | Long sword
+items-arcane-cd.tsv	6	poison_dart	great_sword	Poison dart | Arrow | Great sword | Great sword "Trouble" | Eagle great sword | Great sword "Doom" | Great sword "Justice"
+items-arcane-cd.tsv	7	weathered_dagger	dagger	Weathered dagger | Dagger | Dagger "Riposte" | Dagger "Stiletto" | Dagger "Back Biter" | Dagger "Fang" | Dagger "Razor" | Dagger "Assassin"
+items-arcane-cd.tsv	8	shurikan	great_axe	Shurikan | Great axe | Great axe "Master" | Great axe "Meister" | Great axe "Reaper" | Great axe "Death" | Great axe "Brimstone" | Great axe "Executioner"
+items-arcane-cd.tsv	9	quarrel	pick	Quarrel | Pick
+items-arcane-cd.tsv	10	muck	star	Muck | Star | Star "Shining" | Star "Shooting" | Star "Fire" | Star "Polaris" | Star "Vega"
+items-arcane-cd.tsv	11	spit	staff	Spit | Staff | Staff "Gustavus" | Staff "Beater" | Staff "Gainful" | Staff "Tarsal" | Bloody staff | Death Stick
+items-arcane-cd.tsv	12	arrow	trident	Arrow | Trident | Trident "Mantis" | Trident "Mandible" | Trident "Plague" | Trident "Pestilence"
+items-arcane-cd.tsv	13	halberd	halberd	Halberd | Halberd "Sever" | Halberd "Widow" | Halberd "Death's Hand"
+items-arcane-cd.tsv	14	torn_shirt	shirt	Torn shirt | Shirt | Whisper Cloak
+items-arcane-cd.tsv	15	leather_jerkin	leather_jerkin	Leather jerkin | Kane leather jerkin
+items-arcane-cd.tsv	16	scale_mail	scale_mail	Scale mail
+items-arcane-cd.tsv	17	chain_mail	chain_mail	Chain mail
+items-arcane-cd.tsv	18	plate_mail	plate_mail	Plate mail
+items-arcane-cd.tsv	19	buckler	buckler	Buckler | Shield of Stealth | Dwarvish buckler
+items-arcane-cd.tsv	20	dwarvish_kite_shield	dwarvish_kite_shield	Dwarvish kite shield | Aegis kite shield
+items-arcane-cd.tsv	22	dwarvish_helm	helm	Dwarvish helm | Great helm | Mesmer's great helm | Great helm "Nestor" | Dwarvish great helm | Aegis great helm | Helm | Helm "Talamar" | Helm "Prentis" | Aegis helm
+items-arcane-cd.tsv	23	arbalest	crossbow	Arbalest | Arbalest "Equalizer" | Arbalest "Redemption" | Arbalest "Eternity" | Crossbow | Crossbow "Valkyrie" | Crossbow "Swift" | Crossbow "Elayna"
+items-arcane-cd.tsv	24	gear	gear	Gear
+items-arcane-cd.tsv	25	bow	bow	Bow | Bow "Gemini" | Bow "Scout" | Bow "Tempest" | Great bow | Great bow "Tracker" | Peregrin great bow | Great bow "Darkness"
+items-arcane-cd.tsv	26	emerald_blade	emerald_blade	Emerald blade
+items-arcane-cd.tsv	27	wand_of_death	wand_of_death	Wand of Death
+items-arcane-cd.tsv	28	wand_of_fireballs	wand	Wand of Fireballs | Wand of Lightning
+items-arcane-cd.tsv	29	library_key	library_key	Library key
+items-arcane-cd.tsv	30	salve	salve	Salve
+items-arcane-cd.tsv	31	oil_flask	oil_flask	Oil Flask
+items-arcane-cd.tsv	32	boots	boots	Boots | Dwarvish boots
+items-arcane-cd.tsv	33	silent_sandals	sandals	Silent sandals | Sandals
+items-arcane-cd.tsv	34	freeze_scroll	scroll	Freeze scroll | Lightning scroll | Fireball scroll | Hand of Fate scroll | Mist of Doom scroll | Vortex scroll | Burnt Scroll | Riddle Scroll
+items-arcane-cd.tsv	35	rock	rock	Rock | Granite rock | Smooth rock
+items-arcane-cd.tsv	36	stick	stick	Stick | Treant stick | Westwood stick
+items-arcane-cd.tsv	37	lockpicks	lockpicks	Lockpicks
+items-arcane-cd.tsv	38	dwarvish_horseshoe	horseshoe	Dwarvish horseshoe | Horseshoe | Bronze horseshoe
+items-arcane-cd.tsv	39	kite_shield	kite_shield	Kite shield | George's kite shield
+items-arcane-cd.tsv	40	writ_of_passage	writ_of_passage	Writ of Passage
+items-arcane-cd.tsv	41	dawn_s_key	key	Dawn's Key | Nathanial's Key | Paulson's Key | Geron's Key
+items-arcane-cd.tsv	42	ginseng	ginseng	Ginseng
+items-arcane-cd.tsv	43	aloe	aloe	Aloe
+items-arcane-cd.tsv	44	long_sword_protector	long_sword_protector	Long sword "Protector" | Long sword "Gnash" | Long sword "Life Taker" | Lantern
+items-arcane-cd.tsv	45	long_sword_entropy	long_sword_entropy	Long sword "Entropy" | Long sword "Snarl" | Coin Purse
+items-arcane-cd.tsv	46	long_sword_gnarl	long_sword_gnarl	Long sword "Gnarl" | Long sword "Ares' Breath"
+items-arcane-cd.tsv	47	long_sword_flayer	long_sword_flayer	Long sword "Flayer"
+items-arcane-cd.tsv	48	sapphire_eye	sapphire_eye	Sapphire Eye
+items-arcane-cd.tsv	49	emerald_eye	emerald_eye	Emerald Eye
+items-arcane-cd.tsv	50	humanoid_bone	humanoid_bone	Humanoid bone
+items-arcane-cd.tsv	51	humanoid_bone_51	humanoid_bone_51	Humanoid bone
+items-arcane-cd.tsv	52	humanoid_bone_52	humanoid_bone_52	Humanoid bone
+items-arcane-cd.tsv	53	jewelled_dagger	jewelled_dagger	Jewelled Dagger
+items-arcane-cd.tsv	54	silver_goblet	silver_goblet	Silver goblet
+items-arcane-cd.tsv	55	lump_of_coal	lump_of_coal	Lump of coal
+items-arcane-cd.tsv	56	sledge	great_maul	Sledge | Great maul | Great maul "Hammerhead" | Great maul "Pillage" | Great maul "Thor's Fist" | Great maul "Thunder" | Great maul "Armageddon"
+items-arcane-cd.tsv	57	shard_of_truth	shard_of_truth	Shard of truth
+items-arcane-cd.tsv	58	thug_s_key	thug_s_key	Thug's key
+items-arcane-cd.tsv	59	roland_s_key	roland_s_key	Roland's key
+items-arcane-cd.tsv	60	bronze_key	bronze_key	Bronze key
+items-arcane-cd.tsv	61	red_key	red_key	Red key | Carrion key | Blood key
+items-arcane-cd.tsv	62	worn_key	silver_key	Worn key | Silver key | Mine key 2 | Mine key 3 | Mine key 4 | Mine key 5
+items-arcane-cd.tsv	63	iron_key	iron_key	Iron key
+items-arcane-cd.tsv	64	worn_key_64	worn_key	Worn key
+items-arcane-cd.tsv	65	blue_key	blue_key	Blue Key
+items-arcane-cd.tsv	67	note	note	Note
+items-arcane-cd.tsv	68	green_skull	green_skull	Green Skull
+items-arcane-cd.tsv	69	ceremonial_mask	ceremonial_mask	Ceremonial Mask
+items-arcane-cd.tsv	70	vaelan_s_cube_70	vaelan_s_cube_70	Vaelan's Cube
+items-arcane-cd.tsv	71	vaelan_s_cube	vaelan_s_cube	Vaelan's Cube
+items-arcane-cd.tsv	72	swarm	swarm	Swarm
+items-arcane-cd.tsv	73	the_whole_truth	the_whole_truth	The Whole Truth
+items-arcane-cd.tsv	74	ivory_key	ivory_key	Ivory Key | Shiney key
+items-arcane-cd.tsv	75	copper_key	copper_key	Copper Key | Rusty key
+items-arcane-cd.tsv	76	guardian	guardian	Guardian
+items-arcane-cd.tsv	77	glint_mail	dwarvish_scale_mail	Glint mail | Dwarvish scale mail
+items-arcane-cd.tsv	78	dwarvish_chain_mail	dwarvish_chain_mail	Dwarvish chain mail | Chain mail "Protector"
+items-arcane-cd.tsv	79	galenian_plate_mail	galenian_plate_mail	Galenian plate mail | Dwarvish plate mail | Bastion plate mail | Aegis plate mail
+items-arcane-cd.tsv	80	crucible_of_faith	crucible_of_faith	Crucible of Faith
+items-arcane-cd.tsv	81	gold_jewel	gold_jewel	Gold Jewel
+items-arcane-cd.tsv	82	amber_ring	amber_ring	Amber Ring | Talba Ring | Duble ring
+items-arcane-cd.tsv	83	death_key	death_key	Death Key
+items-arcane-cd.tsv	84	ebony_staff	ebony_staff	Ebony staff
+items-arcane-cd.tsv	85	minotaur_horn	minotaur_horn	Minotaur Horn
+items-arcane-cd.tsv	86	mystic_key	mystic_key	Mystic Key
+items-arcane-cd.tsv	87	mystic_key_87	mystic_key_87	Mystic Key
+items-arcane-cd.tsv	88	mystic_key_88	mystic_key_88	Mystic Key
+items-arcane-cd.tsv	89	mystic_key_89	mystic_key_89	Mystic Key
+items-arcane-cd.tsv	90	mystic_key_90	mystic_key_90	Mystic Key
+items-arcane-cd.tsv	91	mystic_key_91	mystic_key_91	Mystic Key
+items-arcane-cd.tsv	92	bezel_cup	bezel_cup	Bezel Cup
+items-arcane-cd.tsv	96	statuette	statuette	Statuette
+items-arcane-cd.tsv	98	dark_gauntlet	dark_gauntlet	Dark Gauntlet
+items-arcane-cd.tsv	99	xeob_key	xeob_key	Xeob Key
+items-arcane-cd.tsv	100	knowle_key	knowle_key	Knowle Key
+items-arcane-cd.tsv	101	gold_key	gold_key	Gold Key | Yellow Key
+items-arcane-cd.tsv	102	small_key	small_key	Small Key
+items-arcane-cd.tsv	103	diamond	diamond	Diamond
+items-arcane-cd.tsv	104	jade_necklace	jade_necklace	Jade Necklace
+items-arcane-cd.tsv	105	ruby_of_truth	ruby_of_truth	Ruby of Truth
+items-arcane-cd.tsv	106	empty_flask	empty_flask	Empty flask
+items-arcane-cd.tsv	107	swamp_vial	swamp_vial	Swamp Vial
+items-arcane-cd.tsv	108	honey	honey	Honey
+items-arcane-cd.tsv	109	earth_vial	earth_vial	Earth Vial
+items-arcane-cd.tsv	110	hale_leather_jerkin	hale_leather_jerkin	Hale leather jerkin
+items-arcane-cd.tsv	114	bannon_s_reserve	bannon_s_reserve	Bannon's reserve
+items-arcane-cd.tsv	115	ebony_key	ebony_key	Ebony Key
+items-arcane-cd.tsv	116	bezel_ring	bezel_ring	Bezel ring
+items-arcane-cd.tsv	117	silver_key	silver_key_117	Silver Key
+items-arcane-cd.tsv	118	adder_key	adder_key	Adder key
+items-arcane-cd.tsv	119	speckled_key	speckled_key	Speckled Key
+items-arcane-cd.tsv	120	jade_key	jade_key	Jade Key
+items-arcane-cd.tsv	121	cobra_figurine	cobra_figurine	Cobra figurine
+items-arcane-cd.tsv	122	humanoid_figurine	humanoid_figurine	Humanoid figurine
+items-arcane-cd.tsv	123	dragon_figurine	dragon_figurine	Dragon figurine
+items-arcane-cd.tsv	124	unicorn_figurine	unicorn_figurine	Unicorn figurine
+items-arcane-cd.tsv	125	noir_key	noir_key	Noir key
+items-arcane-cd.tsv	126	dull_key	dull_key	Dull key
+items-arcane-cd.tsv	127	oily_key	oily_key	Oily key
+items-arcane-cd.tsv	129	cloud_ring	cloud_ring	Cloud ring | Zephyr ring
+items-arcane-cd.tsv	130	ace_of_oblivion	ace_of_oblivion	Ace of Oblivion
+items-arcane-cd.tsv	131	ace_of_dominion	ace_of_dominion	Ace of Dominion
+items-arcane-cd.tsv	132	ace_of_infinity	ace_of_infinity	Ace of Infinity
+items-arcane-cd.tsv	134	bloodstone	bloodstone	Bloodstone
+items-arcane-cd.tsv	136	bracers	bracers	Bracers | Steel Bracers
+items-arcane-cd.tsv	137	bracers_of_defense	bracers_of_defense	Bracers of Defense

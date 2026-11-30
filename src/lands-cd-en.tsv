@@ -1,0 +1,734 @@
+0	Lands of Lore
+1	Load a game
+2	Save this game
+3	Delete a game
+4	Game controls
+5	Resume game
+6	Exit game
+7	Yes
+8	No
+9	There are no save games to load.
+10	Are you sure you want to leave the Lands?
+11	Are you sure you want to delete this game?
+12	Game Options
+13	Select A Slot To Save Game
+14	Select A Game To Load
+15	Select A Game To Delete
+16	[Empty Slot]
+17	Cancel
+18	Save
+19	You have been defeated.
+20	Might:
+21	Protection:
+22	Fighter:
+23	Rogue:
+24	Mage:
+25	The monster stole an item.
+26	The monster lets out a blood-curdling shriek!\r
+27	The acid consumes your armor!\r
+28	Your weapon is stuck in the monster!\r
+29	The monster's acid blood consumes your weapon!\r
+30	The monster disarms %s!\r
+31	%s feels weaker!\r
+32	%s feels dizzy!\r
+33	%s is poisoned!\r
+34	%s feels the effects of poison!\r
+35	%s's fighting skills have increased!\r
+36	%s's spell casting skills have increased!\r
+37	%s's rogue skills have increased!\r
+38	%s is stunned by the mighty blow!\r
+39	%s is no longer stunned!\r
+40	The monster scores a critical hit!\r
+41	To use a weapon place it in your character's hand.\r
+42	To use armor, place it on your character's chest, shield hand, or arms.\r
+43	This item cannot be used in this way.\r
+44	%s is in no condition to use that.\r
+45	You currently have %d silver crown.\r
+46	You currently have %d silver crowns.\r
+47	You are currently facing north.\r
+48	You are currently facing east.\r
+49	You are currently facing south.\r
+50	You are currently facing west.\r
+51	EXIT
+52	Spark
+53	Heal
+54	Freeze
+55	Lightning
+56	Fireball
+57	Hand of Fate
+58	Mist of Doom
+59	Vortex
+60	Dawns Spell
+61	You can't put that there.\r
+62	%s taken.\r
+63	You can't go that way!\r
+64	Cast a spell on who?
+65	Aborted.\r
+66	No effect.\r
+67	Not enough magic!\r
+68	You have no spells in your spellbook!\r
+69	You find one silver coin in the pouch.\r
+70	You find %d silver coins in the pouch.\r
+71	%s has %d of %d hit points and %d of %d magic points remaining.\r
+72	Gladstone Keep
+73	The North Lands
+74	The South Lands
+75	Roland's Manor
+76	The Thugs Hideout
+77	The Draracles' Caves Level 1
+78	The Draracles' Caves Level 2
+79	The Draracles' Caves Level 3
+80	The Draracles' Caves Level 4
+81	Opinwood
+82	The Ruby Swamp
+83	Enter a description for your save game.
+84	You failed to open the lock.\r
+85	You cannot put that in the chest.\r
+86	The effects of the poison fade and then are gone.\r
+87	You make camp and lie down to rest.\r
+88	No one needs rest.\r
+89	You awaken.\r
+90	Rest will not help you.\r
+91	The lantern is %s.\r
+92	empty
+93	nearly empty
+94	half full
+95	nearly full
+96	full
+97	The lantern does not need to be filled yet.\r
+98	You fill the lantern.\r
+99	You don't have a lantern to put it in.\r
+100	A lantern!
+101	There is no way to pick this lock.
+102	??Richard,\r\rMy research indicates the...\r...imperative that your...\r...oined with the Ruby!...\r...combat the Nether M...\r
+103	It crumbled to dust.\r
+104	On
+105	Off
+106	Music is
+107	Sounds are
+108	Smooth scrolling is
+109	Floating cursor is
+110	Monsters are
+111	Wimpy
+112	Normal
+113	Ferocious
+114	Main menu
+115	MORE
+116	??PISCATA ROSEA 4 4 5\r
+117	?? Butcher the creature whose\r flesh has never lived.\r
+118	?? Blood from a stone.\r
+119	?? Sweetness of your enemy.\r
+120	?? Hornet honey.\r
+121	?? Collect in the deadly depths.\r
+122	?? Swamp water is magical.\r
+123	?? Powders from your mother.\r
+124	?? Mystic reagent called Mother\r Earth.\r
+125	??\r
+126	?? To Jarod, Head Engineer,\rI think I have located the missing part for the water pump. If I can retrieve it we can regain control of our mine!\r              - Hank\r
+127	%s has fallen asleep.\r
+128	Hmm, . . .locked.\r
+129	This does not seem to be the way to open it.\r
+130	Hmm,. . . empty.\r
+131	The chest is smashed.\r
+132	It doesn't fit.\r
+133	Illegal Item
+134	Arrow
+135	Quarrel
+136	Arbalest
+137	Arbalest "Equalizer"
+138	Arbalest "Hunter"
+139	Arbalest "Griffin"
+140	Arbalest "Dragon"
+141	Arbalest "Redemption"
+142	Arbalest "Eternity"
+143	Hatchet
+144	Pick
+145	Axe
+146	Axe "Dominance"
+147	Axe "Slitter"
+148	Axe "Splitter"
+149	Axe "Cleaver"
+150	Axe "Claw"
+151	Axe "Vixen"
+152	Axe "Butcher"
+153	Bow
+154	Bow "Gemini"
+155	Bow "Scout"
+156	Bow "Seeker"
+157	Bow "Scorpion"
+158	Bow "Viper"
+159	Bow "Tempest"
+160	Crossbow
+161	Crossbow "Valkyrie"
+162	Crossbow "Swift"
+163	Crossbow "Falcon"
+164	Crossbow "Bane"
+165	Crossbow "North Wind"
+166	Crossbow "Elayna"
+167	Weathered dagger
+168	Dagger
+169	Dagger "Riposte"
+170	Dagger "Stiletto"
+171	Dagger "Back Biter"
+172	Dagger "Fang"
+173	Dagger "Razor"
+174	Dagger "Assassin"
+175	Jewelled Dagger
+176	Great axe
+177	Great axe "Master"
+178	Great axe "Meister"
+179	Great axe "Weeper"
+180	Great axe "Reaper"
+181	Great axe "Death"
+182	Great axe "Brimstone"
+183	Great axe "Executioner"
+184	Sledge
+185	Great maul
+186	Great maul "Hammerhead"
+187	Great maul "Pillage"
+188	Great maul "Thor's Fist"
+189	Great maul "Thunder"
+190	Great maul "Armageddon"
+191	Great bow
+192	Great bow "Tracker"
+193	Peregrin great bow
+194	Great bow "Revelation"
+195	Great bow "Eclipse"
+196	Great bow "Darkness"
+197	Great sword
+198	Great sword "Ne Pax Pas"
+199	Great sword "Ybgur"
+200	Great sword "Trouble"
+201	Eagle great sword
+202	Great sword "Doom"
+203	Great sword "Justice"
+204	Halberd
+205	Halberd "Sever"
+206	Kodiak halberd
+207	Halberd "Widow"
+208	Halberd "Crypt"
+209	Halberd "Death's Hand"
+210	Horseshoe
+211	Bronze horseshoe
+212	Lucky horseshoe
+213	Dwarvish horseshoe
+214	Long sword
+215	Long sword "Entropy"
+216	Long sword "Protector"
+217	Long sword "Flayer"
+218	Long sword "Gnarl"
+219	Long sword "Gnash"
+220	Long sword "Snarl"
+221	Long sword "Ares' Breath"
+222	Long sword "Lightning"
+223	Long sword "Life Taker"
+224	Mace
+225	Mace "Bouncer"
+226	Mace "Puma"
+227	Mace "Stallion"
+228	Rapier
+229	Rapier "Coup D' Grace"
+230	Rapier "Ripper"
+231	Rapier "Dicer"
+232	Rapier "Talon"
+233	Lump of coal
+234	Rock
+235	Granite rock
+236	Marble rock
+237	Smooth rock
+238	Saber
+239	Epee
+240	Saber "Ward"
+241	Sabre "Cutter"
+242	Sabre "Gutter"
+243	Saber "Wolf"
+244	Saber "Cougar"
+245	Saber "Dragon's Tooth"
+246	Poison dart
+247	Sickle
+248	Long Sword "Guardian"
+249	Staff
+250	Ebony staff
+251	Staff "Gustavus"
+252	Staff "Beater"
+253	Staff "Gainful"
+254	Staff "Tarsal"
+255	Bloody staff
+256	Death Stick
+257	Star
+258	Star "Shining"
+259	Star "Shooting"
+260	Star "Fire"
+261	Star "Polaris"
+262	Star "Vega"
+263	Star "SuperNova"
+264	Stick
+265	Treant stick
+266	Westwood stick
+267	Trident
+268	Trident "Penetrator "
+269	Trident "Mantis"
+270	Trident "Mandible"
+271	Trident "Plague"
+272	Trident "Pestilence"
+273	Boots
+274	Minotaur boots
+275	Dwarvish boots
+276	Sneaky Boots
+277	Buckler
+278	Yew buckler
+279	Shield of Stealth
+280	Dwarvish buckler
+281	Aegis buckler
+282	Chain mail
+283	Chain mail "Papillion"
+284	Dwarvish chain mail
+285	Chain mail "Protector"
+286	Aegis chain mail
+287	Torn shirt
+288	Shirt
+289	Whisper Cloak
+290	Great helm
+291	Mesmer's great helm
+292	Great helm "Nestor"
+293	Dwarvish great helm
+294	Aegis great helm
+295	Helm
+296	Dwarvish helm
+297	Helm "Talamar"
+298	Helm "Prentis"
+299	Aegis helm
+300	Kite shield
+301	George's kite shield
+302	Dwarvish kite shield
+303	Aegis kite shield
+304	Leather jerkin
+305	Hale leather jerkin
+306	Kane leather jerkin
+307	Minotaur leather jerkin
+308	Lahrkon leather jerkin
+309	Plate mail
+310	Galenian plate mail
+311	Dwarvish plate mail
+312	Bastion plate mail
+313	Aegis plate mail
+314	Silent sandals
+315	Sandals
+316	Minotaur sandals
+317	Scale mail
+318	Glint mail
+319	Dwarvish scale mail
+320	Aegis scale mail
+321	Sling
+322	Humanoid bone
+323	Humanoid bone
+324	Humanoid bone
+325	Library key
+326	Roland's key
+327	Thug's key
+328	Bronze key
+329	Worn key
+330	Red key
+331	Iron key
+332	Minotaur Horn
+333	Silver key
+334	Mine key 2
+335	Mine key 3
+336	Mine key 4
+337	Mine key 5
+338	Salve
+339	Bezel potion
+340	Aloe
+341	Ginseng
+342	Writ of Passage
+343	Heal scroll
+344	Freeze scroll
+345	Lightning scroll
+346	Fireball scroll
+347	Hand of Fate scroll
+348	Mist of Doom scroll
+349	Vortex scroll
+350	Dawn's Spell scroll
+351	Lockpicks
+352	Emerald Eye
+353	Sapphire Eye
+354	Coin Purse
+355	Silver goblet
+356	Broken glass
+357	Bezel ring
+358	Duble ring
+359	Ruby of Truth
+360	temp item
+361	Oil Flask
+362	Lantern
+363	Burnt Scroll
+364	Broken Pottery
+365	Icewall Necklace
+366	Hale Leather armor
+367	Note
+368	Note
+369	Empty flask
+370	Riddle Scroll
+371	Gear
+372	Gold Jewel
+373	How did these Orcs get Timothy's coin sack?\r
+374	?? Orin!  It is true I tell you!  The rocks are alive!  I am leaving this accursed place. -Geof
+375	?? Geof, if you read this note, know that I am killed.  It is too dangerous to stay here.  Flee if you can. - Orin
+376	??\rBe it hereby known, to all subjects of Gladstone, that %n, being in the employ of His Highness, King Richard, is entitled to all privileges, access and transportation as he may deem necessary in the royal interests.\r\rGeron Arbroath
+377	Not enough health!\r
+378	weapon hand.
+379	shield hand.
+380	head.
+381	chest.
+382	neck.
+383	arm.
+384	feet.
+385	finger.
+386	Weapon Hand: Place weapons here.
+387	Shield Hand: Place shields here.
+388	Head: Place helmets and crowns here.
+389	Chest: Place armor here.
+390	Neck: Place necklaces here.
+391	Arm: Place bracers here.
+392	Feet: Place shoes and boots here.
+393	Finger: Place rings here.
+394	The %s can be placed on your %s
+395	The %s can be placed in your %s
+396	You can not equip this item.
+397	Forest Entrance
+398	Door
+399	Fountain
+400	King Throne
+401	Gerons
+402	Victors
+403	Nates
+404	Bezel Cup
+405	Azure Key
+406	Opal Key
+407	Ebony Key
+408	Gold Key
+409	Xeob Key
+410	Knowle Key
+411	Silver Key
+412	Copper Key
+413	Ivory Key
+414	Zinc Key
+415	Dawn's Key
+416	Talba Key
+417	Amber Gem
+418	Amber Ring
+419	Magic Pyramid
+420	Jade Necklace
+421	Diamond
+422	Flesh Vial
+423	Swamp Vial
+424	Honey
+425	Earth Vial
+426	Elixer Vial
+427	Dark Gauntlet
+428	Statuette
+429	Gold Ingot
+430	Copper Ingot
+431	Silver Ingot
+432	Psi Necklace
+433	Stone Key
+434	Geron's Key
+435	Paulson's Key
+436	Nathanial's Key
+437	Bannon's reserve
+438	Ice Bolt
+439	Spike
+440	Mystic Key
+441	Ceremonial Mask
+442	Crucible of Faith
+443	Talba Ring
+444	Ice Bolt
+445	Spike
+446	Blue Key
+447	Yellow Key
+448	Small Key
+449	Speckled Key
+450	Jade Key
+451	?? Dawn\rYvel is under attack! Someone has stolen my key!  I suspect the thief has sought refuge in the Catwalk Caverns!  A passage may exist near Bruno's Lodge.\r     Geron\r                                   \t\t\t\t\t\t
+452	Let's find those caverns then!  Perhaps Nathaniel will be there to lend additional help.
+453	Nothing happens.
+454	Wand of Fireballs
+455	Wand of Lightning
+456	Wand of Death
+457	Vaelan's Cube
+458	Vaelan's Cube
+459	Bag with horns
+460	Green Skull
+461	Swarm
+462	Broken Honeycomb
+463	Guardian
+464	FOUNTAIN
+465	THRONE ROOM
+466	GERON'S OFFICE
+467	VICTOR'S ARMS
+468	NATHANIEL'S HERBS
+469	GLADSTONE KEEP
+470	THUG'S CAVE
+471	MARINA
+472	DRARACLE'S CAVE
+473	LAKE DREAD
+474	ROLAND'S MANOR
+475	GREY EAGLE INN
+476	BUCK'S SKINS
+477	SIR ROLAND
+478	FOREST
+479	POD ROOM
+480	DRARACLE'S LAIR
+481	SWAMP
+482	BEGGAR
+483	DROEK'S WAGON
+484	URBISH MINES
+485	FLETCHER
+486	GORKHA CHIEFTAIN
+487	WITCH DOCTOR
+488	BLACKSMITH
+489	MACHINE
+490	CLERK OFFICE
+491	INVALID LOCATION
+492	GAS SMELL
+493	MINE CAR
+494	HIDEOUT
+495	ORIN'S GHOST
+496	SCOTIA'S BARRIER
+497	WHITE TOWER
+498	YVEL CAVE
+499	QUEEN JANA
+500	ALTAR DE BLANCA
+501	LYLE'S CELL
+502	OLD WOMAN
+503	WARNING SPIRIT
+504	SADIE'S SHOP
+505	YVEL'S COUNCIL
+506	BRUNO'S LODGE
+507	COMMANDER'S AREA
+508	XEOBS SYMBOL
+509	KNOWLES SYMBOL
+510	THE SUMMONING
+511	YVEL
+512	VULTURE'S CHASM
+513	CASTLE CIMMERIA
+514	GORTESH
+515	XEOB HOME
+516	CRYSTAL BALL
+517	KING RICHARD
+518	SCOTIA
+519	Niche
+520	Stairs Up
+521	Stairs Down
+522	Door
+523	Plate
+524	Pit
+525	Button/lever
+526	Secret Wall
+527	Spin Square
+528	Teleporter
+529	Gladstone Keep
+530	Northland Forest
+531	Southland Forest
+532	Roland's Manor
+533	Thug's Hideout
+534	Caves Level 1
+535	Caves Level 2
+536	Caves Level 3
+537	Caves Level 4
+538	Opinwood
+539	Gorkha Swamp
+540	Urbish Mining Co.
+541	Mines Level 1
+542	Mines Level 2
+543	Mines Level 3
+544	Mines Level 4
+545	Upper Opinwood
+546	Tower Level 1
+547	Tower Sub-level
+548	Tower Level 2
+549	Tower Level 3
+550	City of Yvel
+551	Catwalk Caves 1
+552	Yvel Woods
+553	Catwalk Caves 2
+554	Dungeons
+555	Castle Level 1
+556	Castle Level 2
+557	Castle Level 3
+558	Pain
+559	Shards
+560	Spikes
+561	Dispell
+562	Poison
+563	Death Key
+564	Cobra figurine
+565	Humanoid figurine
+566	Dragon figurine
+567	Unicorn figurine
+568	Noir key
+569	Dull key
+570	Oily key
+571	Adder key
+572	Carrion key
+573	Cloud ring
+574	Zephyr ring
+575	Blood key
+576	Ace of Infinity
+577	Ace of Oblivion
+578	Ace of Dominion
+579	Shurikan
+580	Shiney key
+581	Rusty key
+582	Muck
+583	Spit
+584	Start a new game
+585	Introduction
+586	Exit Game
+587	You already have full magic.
+588	I've been poisoned.
+589	I've been slept.
+590	I've been stunned.
+591	Caustic fog
+592	Yech!
+593	Chest
+594	Bloodstone
+595	M
+596	H
+597	Emerald blade
+598	?? \r\rDagger in... Dagger out.\r
+599	Too close to cast spell.\r
+600	Already at full health.\r
+601	Note
+602	?? Activate and replicate.
+603	The compass appears to be broken.
+604	Unable to load save games from previous versions!
+605	Unable to load save game.  File may be damaged.
+606	OK
+607	Shard of truth
+608	Bracers
+609	Steel Bracers
+610	Bracers of Defense
+611	 You may find it on page %d, line %d word %d of the Game Manual (count all lines including titles).\r
+612	 You may find it on page %d, line %d word %d of the Book of Lore (count all lines including titles).\r
+613	view
+614	finding
+615	dungeons
+616	exploring
+617	adventure
+618	character
+619	abilities
+620	advancing
+621	combat
+622	health
+623	click
+624	portrait
+625	view
+626	valuable
+627	doors
+628	clues
+629	tricky
+630	possible
+631	dark
+632	below
+633	bring
+634	skill
+635	screen
+636	shows
+637	reflect
+638	armament
+639	weapons
+640	fighter
+641	a
+642	bar
+643	character
+644	requires
+645	status
+646	stunned
+647	decide
+648	fight
+649	the
+650	decrease
+651	health
+652	weapon
+653	combat
+654	crushing
+655	acquire
+656	spark
+657	cast
+658	shop
+659	item
+660	purchased
+661	disk
+662	menu
+663	state
+664	sentient
+665	races
+666	little
+667	felines
+668	there
+669	accident
+670	maintain
+671	ascendant
+672	pride
+673	brotherhood
+674	dies
+675	known
+676	powers
+677	topic
+678	heretics
+679	foil
+680	books
+681	wars
+682	spanned
+683	warring
+684	seeds
+685	golden
+686	early
+687	twice
+688	muck
+689	metal
+690	pentrogs
+691	magic
+692	spellbook
+693	spells
+694	mining
+695	generations
+696	house
+697	claimed
+698	mines
+699	rich
+700	ruin
+701	ancient
+702	mask
+703	served
+704	advice
+705	survive
+706	were
+707	mouth
+708	secret
+709	laird
+710	located
+711	course
+712	caves
+713	The Whole Truth
+714	HORNET NEST
+715	That doesn't appear to be how you use it.
+716	What are we doing wrong?
+717	I say, this isn't working...
+718	?? Ring for admittance.
+719	Insufficient disk space.  500,000 bytes required.
+720	You already have that spell!
+721	FOREST
+722	Text is
+723	Speech is
+724	With text
+725	Language is
+726	English
+727	French
+728	German
+729	Audio controls
+730	Sound volume
+731	Music volume
+732	Talking volume
+733	Lore of the Lands

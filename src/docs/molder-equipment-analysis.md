@@ -1,0 +1,9 @@
+# LEVEL17.INI, call 77 (Floppy)
+
+Opcode 3 is olol_rollDice(times,pips); both dice calls at 54 and 61 use (1,2). The local at BP-1 is assigned 1 or 2 on all three branches (29,44,57). BP-2 is 3 times rollDice(1,2), hence 3 or 6. At initMonster call 77, slots 7,8,9 are BP-1, BP-2, 0 respectively. Candidate sequences are (1,3), (2,3), (1,6), (2,6). The latter two require investigation: the resource contains only three complete 16-frame decoration groups. Do not silently substitute slot 6 or treat these candidates as confirmed renderable equipment. The fourth slot is not used after zero. No automatic composition change in this release.
+
+## 0.6.57: decoration array addressing
+ScummVM sprites_lol.cpp loads four groups per shape index, each 48 pointers, and draws at shapeIndex*192+(slot-1)*48+frame*3. Slot 6 therefore aliases group 2 of the next shape index (if allocated). MOLDER has shape index 1 in the LEVEL17 property catalog; the resulting index is 432+3*frame, within the 576-pointer allocation but in shape index 2. No LEVEL17 resource for index 2 is established by the current catalog. This does not establish DOS behavior or whether that pointer is populated. Do not substitute another resource. The compositor now explicitly rejects out-of-group slots and audits both dynamic slot-6 candidates.
+
+## 0.6.61: translation audit
+The first 16 reference cells were compared with same-index base frames and each available single decoration slot, translated by -4..4 pixels on each axis. All 16 optimal results were unshifted (slot 1 for 15 cells, base only for cell 15). This rules out a small single-layer translation as an improvement for these cells, not arbitrary offsets or multi-layer combinations. The remaining mismatch requires pixel-level investigation. No rendering change is justified yet.

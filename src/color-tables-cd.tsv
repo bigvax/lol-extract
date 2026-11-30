@@ -1,0 +1,7 @@
+resource	bytes	sha256	status	distinct_indices	symmetric_cells	identity_diagonal	rgb_triples
+DATA/ENG/BLEND.TAB	65536	f709c1f4f765bd123cf4e0311b4b3f9e013c349e02e48a3602e00e87cb0bcc07	indexed lookup candidate	238	2238	131	
+DATA/ENG/BLEND2.TAB	65536	ff3043ebbc274a5ae80aaeafb3a15a8a4aa1155aa0ed248ad3e914e8b7749e85	indexed lookup candidate	214	3528	85	
+DATA/FRE/BLEND.TAB	65536	f709c1f4f765bd123cf4e0311b4b3f9e013c349e02e48a3602e00e87cb0bcc07	indexed lookup candidate	238	2238	131	
+DATA/FRE/BLEND2.TAB	65536	ff3043ebbc274a5ae80aaeafb3a15a8a4aa1155aa0ed248ad3e914e8b7749e85	indexed lookup candidate	214	3528	85	
+DATA/GER/BLEND.TAB	65536	f709c1f4f765bd123cf4e0311b4b3f9e013c349e02e48a3602e00e87cb0bcc07	indexed lookup candidate	238	2238	131	
+DATA/GER/BLEND2.TAB	65536	ff3043ebbc274a5ae80aaeafb3a15a8a4aa1155aa0ed248ad3e914e8b7749e85	indexed lookup candidate	214	3528	85	

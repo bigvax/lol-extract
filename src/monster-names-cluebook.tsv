@@ -1,0 +1,48 @@
+resource	profile	name_en	name_ru	name_source	source_image	source_section
+AMAZON.SHP		Amazon	Амазонка	cluebook-upd-spell-scroll.zip:lol-cluebook.html	amazon.webp	monster-card heading
+APARITIN.SHP		Apparition	Призрак	cluebook-upd-spell-scroll.zip:lol-cluebook.html	aparitint.webp	monster-card heading
+ARCHRSLG.SHP		Archer Slug	Слизень-стрелок	cluebook-upd-spell-scroll.zip:lol-cluebook.html	archrslg.webp	monster-card heading
+AVIANWRM.SHP		Avian Worm	Летающий червь	cluebook-upd-spell-scroll.zip:lol-cluebook.html	avianwrm.webp	monster-card heading
+BANDIT.SHP		Bandit	Бандит	cluebook-upd-spell-scroll.zip:lol-cluebook.html	bandit.webp	monster-card heading
+BOAR.SHP		Boar	Кабан	cluebook-upd-spell-scroll.zip:lol-cluebook.html	boar.webp	monster-card heading
+CABAL.SHP		Cabal Warrior	Воин Кабала	cluebook-upd-spell-scroll.zip:lol-cluebook.html	cabal.webp	monster-card heading
+CAVEDWLR.SHP		Cave Dweller	Пещерный житель	cluebook-upd-spell-scroll.zip:lol-cluebook.html	cavedwlr.webp	monster-card heading
+DETHDISK.SHP		Death Disk	Диск смерти	cluebook-upd-spell-scroll.zip:lol-cluebook.html	dethdisk.webp	monster-card heading
+DRKCMNDR.SHP		Dark Commander	Тёмный командир	cluebook-upd-spell-scroll.zip:lol-cluebook.html	drkcmndr.webp	monster-card heading
+EXECTNR.SHP		Executioner	Палач	cluebook-upd-spell-scroll.zip:lol-cluebook.html	exectnr.webp	monster-card heading
+FLSPIDER.SHP		Flying Spider	Летающий паук	cluebook-upd-spell-scroll.zip:lol-cluebook.html	flspider.webp	monster-card heading
+GIMLET.SHP		Gimlet	Гимлет	cluebook-upd-spell-scroll.zip:lol-cluebook.html	gimlet.webp	monster-card heading
+GRTORC.SHP		Great Orc	Большой орк	cluebook-upd-spell-scroll.zip:lol-cluebook.html	grtorc.webp	monster-card heading
+GUARD.SHP		Keep Guard	Страж крепости	cluebook-upd-spell-scroll.zip:lol-cluebook.html	keepguard.webp	monster table
+HAG.SHP		Scotia	Скотия	cluebook-upd-spell-scroll.zip:lol-cluebook.html	hag.webp	monster-card heading
+HATCHETS.SHP		Hachuck	Хачак	cluebook-upd-spell-scroll.zip:lol-cluebook.html	hatchets.webp	monster-card heading
+HORNET.SHP		Giant Hornet	Гигантский шершень	cluebook-upd-spell-scroll.zip:lol-cluebook.html	hornet.webp	monster-card heading
+HURZELL.SHP		Hurzell	Хурзелл	cluebook-upd-spell-scroll.zip:lol-cluebook.html	hurzell.webp	monster-card heading
+IRONGRZR.SHP		Iron Grazer	Железоед	cluebook-upd-spell-scroll.zip:lol-cluebook.html	irongrzr.webp	monster-card heading
+KNOWLES.SHP		Knowles	Ноулз	cluebook-upd-spell-scroll.zip:lol-cluebook.html	knowles.webp	monster-card heading
+LARKHON.SHP		Larkhon	Лархон	cluebook-upd-spell-scroll.zip:lol-cluebook.html	larkhon.webp	monster-card heading
+LIZARD.SHP		Giant Lizard	Гигантская ящерица	cluebook-upd-spell-scroll.zip:lol-cluebook.html	lizard.webp	monster-card heading
+MAGICMIR.SHP		Magic Mirror	Волшебное зеркало	cluebook-upd-spell-scroll.zip:lol-cluebook.html	magicmir.webp	monster-card heading
+MANTHA.SHP		Mantha	Манта	cluebook-upd-spell-scroll.zip:lol-cluebook.html	mantha.webp	monster-card heading
+MINOTAUR.SHP		Minotaur	Минотавр	cluebook-upd-spell-scroll.zip:lol-cluebook.html	minotaur.webp	monster-card heading
+MOLDER.SHP		Molder	Молдер	cluebook-upd-spell-scroll.zip:lol-cluebook.html	molder.webp	monster-card heading
+MORIBUND.SHP		Moribund	Морибунд	cluebook-upd-spell-scroll.zip:lol-cluebook.html	moribund.webp	monster-card heading
+MULTIPD.SHP		Greater Multipede	Большая многоножка	cluebook-upd-spell-scroll.zip:lol-cluebook.html	multipd.webp	monster-card heading
+NECROSAP.SHP		Necrosap	Некросап	cluebook-upd-spell-scroll.zip:lol-cluebook.html	necrosap1.webp	monster-card heading
+ORC.SHP		Orc	Орк	cluebook-upd-spell-scroll.zip:lol-cluebook.html	orc.webp	monster-card heading
+ORCLDR.SHP		Orc Leader	Вожак орков	cluebook-upd-spell-scroll.zip:lol-cluebook.html	orcldr.webp	monster-card heading
+PENTROG.SHP		Pentrog	Пентрог	cluebook-upd-spell-scroll.zip:lol-cluebook.html	pentrog.webp	monster-card heading
+RATMAN.SHP		Ratman	Крысочеловек	cluebook-upd-spell-scroll.zip:lol-cluebook.html	ratman.webp	monster-card heading
+ROCKLING.SHP		Rockling	Каменное существо	cluebook-upd-spell-scroll.zip:lol-cluebook.html	rockling.webp	monster-card heading
+SCAVNGR.SHP		Scavenger	Падальщик	cluebook-upd-spell-scroll.zip:lol-cluebook.html	scavngr.webp	monster-card heading
+STARK.SHP		Stark	Старк	cluebook-upd-spell-scroll.zip:lol-cluebook.html	stark.webp	monster-card heading
+SWAMPCIT.SHP		Gorkha	Горха	cluebook-upd-spell-scroll.zip:lol-cluebook.html	swampcitw.webp	monster-card heading
+SWAMPMON.SHP		Boglyte	Боглайт	cluebook-upd-spell-scroll.zip:lol-cluebook.html	swampmon.webp	monster-card heading
+TCABAL.SHP		Ethereal Warrior	Эфирный воин	cluebook-upd-spell-scroll.zip:lol-cluebook.html	tcabalt.webp	monster-card heading
+THUG.SHP		Thug	Разбойник	cluebook-upd-spell-scroll.zip:lol-cluebook.html	thug.webp	monster-card heading
+TOAD.SHP		Toadulus	Тоадулус	cluebook-upd-spell-scroll.zip:lol-cluebook.html	toad.webp	monster-card heading
+TREZ.SHP		Trez	Трез	cluebook-upd-spell-scroll.zip:lol-cluebook.html	trez.webp	monster-card heading
+VIPER.SHP		Serpentis	Серпентис	cluebook-upd-spell-scroll.zip:lol-cluebook.html	viper.webp	monster-card heading
+WRAITH.SHP		Wraith	Дух	cluebook-upd-spell-scroll.zip:lol-cluebook.html	wraitht.webp	monster-card heading
+XEOB.SHP		Xeob	Ксеоб	cluebook-upd-spell-scroll.zip:lol-cluebook.html	xeob.webp	monster-card heading
+AMAZON.SHP	amazonq	Amazon Queen	Королева амазонок	cluebook-upd-spell-scroll.zip:lol-cluebook.html	amazonq.webp	monster-card heading
